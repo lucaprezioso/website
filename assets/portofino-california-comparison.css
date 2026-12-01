@@ -1,0 +1,25 @@
+#articleBody .gtPhotoPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+#articleBody .gtPhotoPair figure {
+  min-width: 0;
+  margin: 0;
+}
+#articleBody .gtPhotoPair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #111;
+}
+.gtPhotoPair figcaption strong,
+.gtPhotoPair figcaption small {
+  display: block;
+}
+@media (max-width: 600px) {
+  #articleBody .gtPhotoPair { grid-template-columns: 1fr; }
+}

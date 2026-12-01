@@ -2,7 +2,7 @@
 
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel" lang="en">
 <head>
-<script defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link href="/assets/lo.consent-d58d3ef807f9.css?v=7291af9302eb" rel="stylesheet"/>
 
 <meta charset="utf-8"/>
@@ -48,7 +48,7 @@
 <link href="assets/lo.css" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lo.site-consistency.css?v=a1d730ba180f"/>
 
-<script defer="" src="assets/lo.js?v=9df03e74d6fe"></script>
+<script defer="" src="assets/lo.js?v=header-pickers-2"></script>
 <style>
     /* Legal pages: show only the selected language block */
     .langBlock{ display:none; }
@@ -127,6 +127,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
+<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
 </head>
 <body>
 <a class="loSkipLink" href="#main-content">Skip to content</a>
@@ -144,17 +145,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
 <a href="/en/journal" id="navBlog">Journal</a>
 <a href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" href="/en/#request" id="navRequest">Request</a>
+
 </nav>
-<div aria-label="Language" class="langSelect">
+<a class="navCta" href="/en/#request" id="navRequest">Request</a><div class="carSelect" data-label="Our cars"><button type="button" aria-expanded="false" class="langToggle carToggle" aria-label="Our cars · Ferrari 458 Italia" aria-controls="carChoices"><span class="carIcon" data-car="458" aria-hidden="true"></span><span class="langChevron" aria-hidden="true">▾</span></button><div class="carChoices" hidden id="carChoices"><a href="/en/ferrari-rental-zurich" data-model-link="" data-car-choice="458" aria-current="true"><span class="carIcon" data-car="458" aria-hidden="true"></span><span>Ferrari 458 Italia</span></a><a href="/en/ferrari-portofino-rental-zurich" data-model-link="" data-car-choice="portofino"><span class="carIcon" data-car="portofino" aria-hidden="true"></span><span>Ferrari Portofino</span></a></div></div><div aria-label="Language" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Current language" id="langCode">EN</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Select language" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/privacy-policy" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/datenschutz" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/informativa-privacy" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -174,6 +175,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Purposes and legal basis</h3><div class="pageProse"><p>We process personal data to answer inquiries, prepare and confirm bookings, conclude and perform the rental contract, provide customer support, comply with legal obligations and protect our rights and assets.</p></div></article>
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Vehicle security and tracking</h3><div class="pageProse"><p>For theft prevention and asset protection, the rental vehicle may be equipped with security devices such as a GPS tracker and, where applicable, a dash camera. If such devices are in use, we process the related data only for security, incident handling and enforcement of contractual and legal claims.</p></div></article>
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Cookies and similar technologies</h3><div class="pageProse"><p>On your first visit, you can decide which optional cookies and storage functions may be used. Google tags load with storage denied by default. Without your consent, they do not read or set analytics or advertising cookies; however, they send cookieless measurement signals for aggregate reporting and modeling.</p><ul><li><strong>Essential storage</strong>: We store your language preference and cookie choice in local storage and use a necessary first-party cookie as a fallback. Session storage can retain the choice during the current browser session. We ask you to renew your cookie choice after 180 days.</li><li><strong>Cookieless measurement</strong>: Without consent, information such as consent status, timestamp, browser and device details, referral source, page viewed, full page URL, a random number generated for each page load and, where present, ad-click parameters such as GCLID or WBRAID may be sent to Google. Analytics and advertising cookies are not read or written.</li><li><strong>Analytics</strong>: With your consent, we use Google Analytics 4 with Analytics cookies to understand website usage and improve our services.</li><li><strong>Advertising</strong>: With your consent, we use Google Ads Conversion Tracking with advertising storage to measure and optimize our advertising. Depending on the Google Ads account settings, data may also be used for audience measurement and ad personalization.</li><li><strong>Third-party content</strong>: Embedded or external services may receive technical data and set cookies or similar identifiers when they are loaded or when you interact with them.</li></ul><h4 class="cardTitle legalSubTitle">Google Analytics and Google Ads</h4><p>Google Analytics and Google Ads are services provided by Google Ireland Limited. The cookieless signals described above may be processed even without consent. After you consent, additional information such as pages viewed, device and browser data, referral source, interactions, cookie identifiers and conversion events may be processed. Google may transfer and store information on servers outside Switzerland and the European Economic Area, including in the United States.</p><p>We use the advanced implementation of Google Consent Mode v2. All storage and advertising purposes are denied by default and enabled only according to your choice. To improve advertising measurement while advertising storage is denied, URL passthrough may carry ad-click information in parameters between pages on the same domain. We do not enable additional ads-data redaction, so the full page URL and any ad-click parameters may be included in cookieless measurement requests even though analytics and advertising cookies remain disabled.</p><p>You can change or withdraw your consent at any time through “Cookie settings” in the footer. When consent is withdrawn, existing Google cookies are deleted where technically possible; for future processing, Google tags return to the cookieless, denied state.</p><p>For more information about Google’s data processing, please see the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>. You can also manage cookies through your browser settings.</p></div></article>
+<article class="legalCard"><h3 class="cardTitle legalSubTitle">Microsoft Clarity</h3><div class="pageProse"><p><strong>Your choices.</strong> Recording starts only if you choose an analysis option. Before you choose, or if you decline behavioural analytics, we do not load Microsoft Clarity. Google may still receive the limited cookieless signals described above. Our hosting provider, Netlify, processes requests to deliver pages. We can use totals of pages served and count accepted enquiries separately without connecting the two to an individual visitor.</p><p><strong>Single-page analysis.</strong> With this option and advertising turned off, Clarity can create heatmaps and masked recordings of interactions on the current page. Each new page starts a separate observation. We ask Clarity to use neither analytics nor advertising storage in this mode, and we do not use a visitor identifier to join these observations. Google Analytics storage stays off. If you also allow advertising, we keep this recording option paused. Your Google Ads choice still applies. Your browser may send Microsoft cookies from earlier visits when it loads Clarity.</p><p><strong>Full analysis.</strong> If you choose full analysis, we use Google Analytics 4 and Microsoft Clarity. Clarity’s first-party cookies <code>_clsk</code> and <code>_clck</code> can link page views within a session and recognise the same browser on a later visit. You choose separately whether to allow advertising storage.</p><p><strong>What we measure.</strong> We use fixed event labels to understand, for example, which Ferrari a visitor selects, whether the film plays and how far visitors get with an enquiry. Clarity can process clicks, scrolling, device and browser details, and the addresses of the page visited and the referring page. On an eligible advertising link these addresses may contain campaign details or an ad click identifier, even when advertising storage is off. We mask entries in the rental and voucher forms and do not send those entries in our event labels.</p><p>You can withdraw consent at any time in Cookie settings. Microsoft may process data outside Switzerland and the EEA, including in the United States. Microsoft ordinarily retains recordings for 30 days. Labelled or favourited recordings, heatmap data and click data are retained for up to nine months.</p><p><a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a> · <a href="https://learn.microsoft.com/clarity/setup-and-installation/data-retention">Clarity retention periods</a></p></div></article>
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Third party services and transfers abroad</h3><div class="pageProse"><p>Depending on how you use the site, personal data may be processed by third parties, potentially outside Switzerland. This includes Google Maps, YouTube, OpenStreetMap and Leaflet resources delivered through unpkg, WhatsApp, hosting and security providers.</p></div></article>
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Retention</h3><div class="pageProse"><p>We store inquiry and booking related communication for as long as needed to handle your request and to comply with legal and accounting requirements. We delete or anonymize data when it is no longer required.</p></div></article>
 <article class="legalCard"><h3 class="cardTitle legalSubTitle">Your rights</h3><div class="pageProse"><p>Depending on applicable law, you may have rights to access, correct, delete or restrict processing of your personal data. To exercise your rights, please contact us using the details above.</p></div></article>
@@ -184,7 +186,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Currently available: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Switzerland</span>

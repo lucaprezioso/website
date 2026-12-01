@@ -5,7 +5,7 @@
 
    window.__LO_LOCATION_PAGE__ = {
      mapsQuery: "Zurich, Switzerland",
-     heroImage: "/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp",
+     heroImage: "/media/unwatermarked/ferrari-458-italia-front-1080.webp",
      heroImageAlt: "Ferrari 458 Italia",
      badgeRight: "Switzerland",
      i18n: {
@@ -119,7 +119,7 @@
       ctaBtnRates: "See rates",
 
       quoteOpen: "Requests open",
-      footerCenter: "Currently available: Ferrari 458 Italia.",
+      footerCenter: "Ferrari 458 Italia · Ferrari Portofino",
 
       eyebrow: "Zurich, Switzerland",
       heroTitleA: "Ferrari 458 Italia",
@@ -136,7 +136,7 @@
       ctaRequest: "Request availability",
 
       heroNoteLine1: "Currently available: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Request a date and we will reply quickly.",
+      heroNoteLine2: "Drives are expected to resume in late February or early March 2027. We’ll confirm the handover and delivery fee for your date.",
 
       locTitle: "Ferrari pickup in Zurich",
       locSub: "A refined handover in the city, then a seamless exit toward the lake and beyond.",
@@ -187,7 +187,7 @@
       ctaBtnRates: "Tarife ansehen",
 
       quoteOpen: "Anfragen offen",
-      footerCenter: "Aktuell verfügbar: Ferrari 458 Italia.",
+      footerCenter: "Ferrari 458 Italia · Ferrari Portofino",
 
       eyebrow: "Zürich, Schweiz",
       heroTitleA: "Ferrari 458 Italia",
@@ -204,7 +204,7 @@
       ctaRequest: "Verfügbarkeit anfragen",
 
       heroNoteLine1: "Jetzt verfügbar: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Datum anfragen, wir melden uns schnell zurück.",
+      heroNoteLine2: "Saisonstart voraussichtlich Ende Februar oder Anfang März 2027. Übergabe und Liefergebühr bestätigen wir für deinen Termin.",
 
       locTitle: "Ferrari Abholung in Zürich",
       locSub: "Eine elegante Übergabe in der Stadt, danach nahtlos hinaus Richtung See und Land.",
@@ -234,11 +234,11 @@
     it: {
       navRates: "Tariffe",
       navPhilosophy: "La nostra filosofia",
-      navExperiences: "Occasioni",
+      navExperiences: "Esperienze",
       navBlog: "Journal",
-      navContact: "Contatto",
+      navContact: "Contatti",
       navRequest: "Richiesta",
-      navImpressum: "Impressum",
+      navImpressum: "Note legali",
 
       aboutTitle: "Informazioni su Luxury Obsession",
       aboutSub: "Noleggio Ferrari esclusivo, con standard di qualità costantemente elevati.",
@@ -255,7 +255,7 @@
       ctaBtnRates: "Vedi tariffe",
 
       quoteOpen: "Richieste aperte",
-      footerCenter: "Attualmente disponibile: Ferrari 458 Italia.",
+      footerCenter: "Ferrari 458 Italia · Ferrari Portofino",
 
       eyebrow: "Zurigo, Svizzera",
       heroTitleA: "Ferrari 458 Italia",
@@ -272,7 +272,7 @@
       ctaRequest: "Richiedi disponibilità",
 
       heroNoteLine1: "Disponibile ora: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Richiedi una data e rispondiamo rapidamente.",
+      heroNoteLine2: "Prevediamo di riprendere le uscite tra fine febbraio e inizio marzo 2027. Confermeremo luogo e costo della consegna per la tua data.",
 
       locTitle: "Ritiro Ferrari a Zurigo",
       locSub: "Consegna curata in città, poi uscita fluida verso lago e strade più aperte.",
@@ -302,7 +302,7 @@
 
   const DEFAULT_CONFIG = {
     mapsQuery: "Zurich, Switzerland",
-    heroImage: "/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp",
+    heroImage: "/media/unwatermarked/ferrari-458-italia-front-1080.webp",
     heroImageAlt: "Ferrari 458 Italia",
     badgeRight: "Switzerland",
     i18n: DEFAULT_I18N

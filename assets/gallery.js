@@ -6,6 +6,9 @@
     const items=Array.from(page.querySelectorAll("[data-gallery-item]"));
     const subjectInputs=Array.from(page.querySelectorAll('input[name="subject"]'));
     const locationInputs=Array.from(page.querySelectorAll('input[name="location"]'));
+    const portofinoPhotos = items.filter(item => item.hasAttribute("data-portofino-photo"));
+    const italiaPhotos = items.filter(item => !item.hasAttribute("data-portofino-photo"));
+    function isPortofino(){ return document.documentElement.dataset.model === "portofino"; }
     const count=document.getElementById("galleryCount");
     const more=document.getElementById("galleryMore");
     const empty=document.getElementById("galleryEmpty");
@@ -15,7 +18,7 @@
     function selected(inputs){ return new Set(inputs.filter(i=>i.checked).map(i=>i.value)); }
     function matching(){
       const subjects=selected(subjectInputs), locations=selected(locationInputs);
-      return items.filter(item=>subjects.has(item.dataset.subject) && locations.has(item.dataset.location));
+      return (isPortofino() ? portofinoPhotos : italiaPhotos).filter(item=>subjects.has(item.dataset.subject) && locations.has(item.dataset.location));
     }
     function render(){
       const matches=matching();
@@ -24,7 +27,7 @@
       matches.forEach((item,index)=>{ item.hidden=index>=limit; });
       const shown=Math.min(limit,matches.length);
       const template=page.dataset.showingTemplate || "Showing {shown} of {total} photos";
-      count.textContent=template.replace("{shown}",String(shown)).replace("{total}",String(matches.length));
+      count.textContent=template.replace("{shown}",String(shown)).replace("{total}",String(isPortofino() ? portofinoPhotos.length : italiaPhotos.length));
       empty.hidden=matches.length!==0;
       if(matches.length<=initial){ more.hidden=true; }
       else { more.hidden=false; more.textContent=limit>=matches.length ? page.dataset.lessLabel : page.dataset.moreLabel; }
@@ -35,12 +38,24 @@
     const lb=document.getElementById("lightbox"), lbImg=document.getElementById("lbImg"), lbCap=document.getElementById("lbCap");
     const prev=lb.querySelector(".lbPrev"), next=lb.querySelector(".lbNext");
     let lightboxItems=[], index=0, lastFocus=null;
+
+    const background = [];
+    function isolateViewer(){
+      for(let parent = lb; parent.parentElement && parent !== document.body; parent = parent.parentElement){
+        for(const sibling of parent.parentElement.children){
+          if(sibling === parent || sibling.inert) continue;
+          sibling.inert = true;
+          background.push(sibling);
+        }
+      }
+    }
     function refreshLightboxItems(){ lightboxItems=matching(); }
     function openAt(i){
       refreshLightboxItems(); if(!lightboxItems.length) return;
       index=(i+lightboxItems.length)%lightboxItems.length;
       const item=lightboxItems[index], img=item.querySelector("img");
-      if(!lb.classList.contains("open")) lastFocus=document.activeElement;
+      const opening = !lb.classList.contains("open");
+      if(opening){ lastFocus=item; isolateViewer(); }
       // Reuse the existing image family; let the browser choose for this lightbox.
       const candidates=item.getAttribute("data-photo-srcset") || img.getAttribute("srcset");
       const width=Number(img.getAttribute("width")), height=Number(img.getAttribute("height"));
@@ -51,18 +66,26 @@
       lbImg.src=item.dataset.full || img.currentSrc || img.src;
       lbImg.alt=img.alt || "Gallery image";
       lbCap.textContent=[item.dataset.caption, `${index+1} / ${lightboxItems.length}`].filter(Boolean).join(" · ");
-      lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.classList.add("galleryLightboxOpen"); lb.focus();
+      lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.body.classList.add("galleryLightboxOpen"); lb.setAttribute("aria-modal","true"); if(opening) lb.querySelector(".lbClose").focus();
     }
-    function close(){ lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.body.classList.remove("galleryLightboxOpen"); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+    function close(){ background.splice(0).forEach(el => { el.inert=false; }); lb.removeAttribute("aria-modal"); lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.body.classList.remove("galleryLightboxOpen"); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
     function move(delta){ openAt(index+delta); }
     items.forEach(item=>item.addEventListener("click",()=>{refreshLightboxItems();openAt(lightboxItems.indexOf(item));}));
     prev.addEventListener("click",()=>move(-1)); next.addEventListener("click",()=>move(1));
     lb.querySelectorAll("[data-lb-close]").forEach(el=>el.addEventListener("click",close));
     lbImg.addEventListener("click",()=>move(1));
-    document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") move(-1); else if(e.key==="ArrowRight") move(1); });
+    document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="Tab"){
+      const controls=Array.from(lb.querySelectorAll("button:not([disabled])"));
+      const edge=e.shiftKey ? controls[0] : controls.at(-1);
+      if(document.activeElement===edge){ e.preventDefault(); (e.shiftKey ? controls.at(-1) : controls[0]).focus(); }
+    } else if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") move(-1); else if(e.key==="ArrowRight") move(1); });
     let startX=null,startY=null;
     lb.addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];if(t){startX=t.clientX;startY=t.clientY;}},{passive:true});
     lb.addEventListener("touchend",e=>{if(startX===null)return;const t=e.changedTouches&&e.changedTouches[0];if(!t)return;const dx=t.clientX-startX,dy=t.clientY-startY;startX=startY=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx>0?-1:1);},{passive:true});
+    document.addEventListener("lo:modelchange", () => {
+      if(lb.classList.contains("open")) close();
+      render();
+    });
     const year=document.getElementById("year"); if(year) year.textContent=String(new Date().getFullYear());
     render();
   }

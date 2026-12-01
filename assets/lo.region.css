@@ -1,0 +1,15 @@
+.regionChoice:not(.seoMain .regionChoice){padding:clamp(2rem,5vw,4rem) 0}
+.regionLabel{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.regionLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center}
+.regionLayout article+article{margin-top:1.25rem}
+.regionLayout h3{margin:0}
+.regionLayout p{margin:.4rem 0 .65rem}
+.regionPhotos img{display:block;width:100%;height:auto;border-radius:16px}
+@media(max-width:700px){.regionLayout{grid-template-columns:1fr}}
+.regionLabel{margin:1rem 0}.regionLabel select{font:inherit;color:inherit;background:#191819;border:1px solid #777;border-radius:9px;padding:.6rem}
+html:not([data-region-model="portofino"]) [data-region-panel="portofino"],html[data-region-model="portofino"] [data-region-panel="458"]{display:none}
+
+a.ratesPreviewCard {color:inherit;text-decoration:none}
+a.ratesPreviewCard:hover .ratesPreviewName,
+a.ratesPreviewCard:focus-visible .ratesPreviewName {text-decoration:underline;text-underline-offset:.18em}
+a.ratesPreviewCard:focus-visible {outline:2px solid #e8d8ba;outline-offset:3px}

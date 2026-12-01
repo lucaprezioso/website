@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel tableWrap" lang="it">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-f5069ba4b3a0.css"/>
 
 <meta charset="utf-8"/>
@@ -110,6 +110,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -194,7 +195,7 @@
   box-shadow:none !important;
 }
 </style>
-<script defer src="/assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="/assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "it");
   const u = new URL(window.location.href);
@@ -228,7 +229,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<link rel="stylesheet" href="/assets/huracan-comparison-20261022.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Ferrari F8 Tributo: quando le prestazioni non sono tutto", "description": "Una F8 eccezionale all’ombra della 458 Italia: prestazioni, sound e design attraverso la prova di Throttle House con Thomas e James.", "image": ["https://luxuryobsession.ch/media/f8-review/blue-1280.webp", "https://luxuryobsession.ch/media/f8-review/red-1280.webp"], "author": {"@type": "Organization", "name": "Luxury Obsession"}, "publisher": {"@type": "Organization", "name": "Luxury Obsession", "logo": {"@type": "ImageObject", "url": "https://luxuryobsession.ch/media/brand-icon-180.webp"}}, "datePublished": "2026-11-01", "dateModified": "2026-11-01", "inLanguage": "it", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://luxuryobsession.ch/it/ferrari-f8-tributo-recensione"}, "citation": ["https://www.youtube.com/watch?v=62Wf3GMJzpQ", "https://cdn.ferrari.com/cms/network/media/pdf/cs_reveal_ferrari_f8_tributo_gbr.pdf"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://luxuryobsession.ch/it/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://luxuryobsession.ch/it/blog"}, {"@type": "ListItem", "position": 3, "name": "Ferrari F8 Tributo: quando le prestazioni non sono tutto", "item": "https://luxuryobsession.ch/it/ferrari-f8-tributo-recensione"}]}]}</script><link rel="stylesheet" href="/assets/f8-review-20261101.css"><link rel="stylesheet" href="/assets/journal-film.css"><script defer src="/assets/journal-film.js"></script></head>
+<link rel="stylesheet" href="/assets/huracan-comparison-20261022.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Ferrari F8 Tributo: quando le prestazioni non sono tutto", "description": "Una F8 eccezionale all’ombra della 458 Italia: prestazioni, sound e design attraverso la prova di Throttle House con Thomas e James.", "image": ["https://luxuryobsession.ch/media/f8-review/blue-1280.webp", "https://luxuryobsession.ch/media/f8-review/red-1280.webp"], "author": {"@type": "Organization", "name": "Luxury Obsession"}, "publisher": {"@type": "Organization", "name": "Luxury Obsession", "logo": {"@type": "ImageObject", "url": "https://luxuryobsession.ch/media/brand-icon-180.webp"}}, "datePublished": "2026-11-01", "dateModified": "2026-11-01", "inLanguage": "it", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://luxuryobsession.ch/it/ferrari-f8-tributo-recensione"}, "citation": ["https://www.youtube.com/watch?v=62Wf3GMJzpQ", "https://cdn.ferrari.com/cms/network/media/pdf/cs_reveal_ferrari_f8_tributo_gbr.pdf"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://luxuryobsession.ch/it/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://luxuryobsession.ch/it/blog"}, {"@type": "ListItem", "position": 3, "name": "Ferrari F8 Tributo: quando le prestazioni non sono tutto", "item": "https://luxuryobsession.ch/it/ferrari-f8-tributo-recensione"}]}]}</script><link rel="stylesheet" href="/assets/f8-review-20261101.css"><link rel="stylesheet" href="/assets/journal-film.css"><script defer src="/assets/journal-film.js"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Vai al contenuto</a>
 <header>
@@ -245,18 +247,18 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_philosophy" href="/it/philosophy" id="navPhilosophy">La nostra filosofia</a>
 <a data-i18n="nav_experiences" href="/it/experiences" id="navExperiences">Esperienze</a><a href="/it/buono-regalo-ferrari-zurigo" id="navVoucher">Buono regalo</a>
 <a data-i18n="nav_journal" href="/it/blog" id="navBlog">Journal</a>
-<a data-i18n="nav_contact" href="/it/#contact" id="navContact">Contatto</a>
-<a class="navCta" data-i18n="nav_request" href="/it/#request" id="navRequest">Richiesta</a>
+<a data-i18n="nav_contact" href="/it/#contact" id="navContact">Contatti</a>
+
 </nav>
-<div aria-label="Lingua" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/it/#request" id="navRequest">Richiesta</a><div aria-label="Lingua" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Lingua attuale" id="langCode">IT</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Seleziona lingua" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/ferrari-f8-tributo-review" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/ferrari-f8-tributo-test" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/ferrari-f8-tributo-recensione" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -318,12 +320,12 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <p><strong>La F8 alza il limite delle prestazioni. In questa discussione, la 458 continua a fissare il riferimento emotivo.</strong></p>
 <p>Per chi si riconosce nel carattere di quel motore aspirato, il nostro <a href="/it/noleggio-ferrari-zurigo">noleggio Ferrari 458 Italia vicino a Zurigo</a> offre l’opportunità di vivere il modello in prima persona.</p>
 <aside class="comparisonNote"><h2>Fonti e riferimenti temporali</h2><p>Throttle House, <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ" target="_blank" rel="noopener noreferrer">Ferrari F8 Tributo Review // Hold Me Closer</a> (06.04.2022): <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ&amp;t=180s">3:00 – Motore e sound</a>; <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ&amp;t=505s">8:25 – Discussione sul design</a>; <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ&amp;t=842s">14:02 – Confronto con il motore della 458</a>. <a href="https://cdn.ferrari.com/cms/network/media/pdf/cs_reveal_ferrari_f8_tributo_gbr.pdf" target="_blank" rel="noopener noreferrer">Ferrari F8 Tributo: Dati del costruttore</a>.</p></aside>
-<section class="f8VideoSection" aria-labelledby="video"><h2 id="video">La prova completa di Throttle House</h2><div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=62Wf3GMJzpQ" data-video="62Wf3GMJzpQ" aria-label="Riproduci il video · Throttle House · Ferrari F8 Tributo"><img src="/media/journal-video/62Wf3GMJzpQ.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Riproduci il video</span></a></div><p class="comparisonNote">Caricando il player viene stabilita una connessione con YouTube. <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ" target="_blank" rel="noopener noreferrer">Guarda su YouTube</a>.</p></section>
+<section class="f8VideoSection" aria-labelledby="video"><h2 id="video">La prova completa di Throttle House</h2><div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=62Wf3GMJzpQ" data-video="62Wf3GMJzpQ" aria-label="Riproduci il video · Throttle House · Ferrari F8 Tributo"><img width="960" height="540" src="/media/journal-video/62Wf3GMJzpQ.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Riproduci il video</span></a></div><p class="comparisonNote">Caricando il player viene stabilita una connessione con YouTube. <a href="https://www.youtube.com/watch?v=62Wf3GMJzpQ" target="_blank" rel="noopener noreferrer">Guarda su YouTube</a>.</p></section>
 </div></div></section></main>
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Disponibile ora: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Svizzera</span>
@@ -385,6 +387,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();

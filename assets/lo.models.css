@@ -1,0 +1,25 @@
+.fleetChoice{max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,72px) 20px;color:#f4f1ea}
+.fleetPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.fleetCar{border-top:1px solid #a88b56;padding:20px 0 8px;min-width:0}
+.fleetCar h2,.fleetCar h3{font:500 clamp(1.55rem,3vw,2.5rem)/1.15 Georgia,serif;margin:0 0 .65rem;color:inherit}
+.fleetCar p,.fleetStory p{max-width:68ch;line-height:1.65}
+.fleetActions{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1rem}
+.fleetActions a{color:#e6ce9e;text-decoration:underline;text-underline-offset:.24em}
+.fleetField{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin:1rem 0;font-weight:600}
+.fleetField select{font:inherit;color:#f5f2ed;background:#191b20;border:1px solid #80735e;border-radius:7px;padding:.65rem 2rem .65rem .8rem;min-height:44px;max-width:100%}
+.fleetField select:focus-visible,.fleetActions a:focus-visible{outline:2px solid #efc777;outline-offset:3px}
+.fleetStory{max-width:970px;margin:0 auto;padding:clamp(34px,6vw,80px) 20px}
+.fleetStory h1{font:500 clamp(2.4rem,5vw,4.2rem)/1.1 Georgia,serif}
+.fleetStory h2{margin-top:2rem}.fleetScene{margin:1.2rem 0}.fleetScene img{width:100%;height:auto;border-radius:8px}.fleetScene figcaption{margin-top:.4rem;font-size:.85rem}
+html:not([data-model="portofino"]) [data-only-model="portofino"]{display:none!important}
+html[data-model="portofino"] [data-only-model="458"]{display:none!important}
+
+@media(max-width:680px){.fleetPair{grid-template-columns:1fr}.fleetChoice{padding-block:24px}.fleetCar{padding-top:14px}}
+html .fleetHero .heroGrid{display:block;max-width:1160px}
+.fleetHero .heroTitle br,.fleetHero #heroTitleB:empty{display:none}
+html .fleetHero{padding-bottom:0}
+.fleetHero .heroSubtitle{max-width:78ch}
+
+.fleetHero .heroPills[hidden],.fleetHero .heroNote[hidden]{display:none!important}
+.fleetCar{display:flex;flex-direction:column}.fleetCar .fleetActions{margin-top:auto;padding-top:.45rem}
+.fleetHero+.fleetChoice{padding-top:clamp(18px,2.8vw,40px)}

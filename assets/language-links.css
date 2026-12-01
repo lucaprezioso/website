@@ -1,0 +1,7 @@
+header a.langOption, header a.mobileLangBtn { display: block; text-decoration: none; }
+header a.mobileLangBtn[aria-current="true"] { border-color: currentColor; }
+@media (scripting: none) {
+  header .langSelect { display: inline-flex !important; }
+  header .langSelect:focus-within .langMenu[hidden],
+  header .langSelect:hover .langMenu[hidden] { display: block !important; }
+}

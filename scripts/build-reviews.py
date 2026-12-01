@@ -9,7 +9,7 @@ labels={
 'en':['See more','Show less','See original','Translate','Read the original on Google','5 out of 5 stars'],
 'it':['Mostra altro','Mostra meno','Mostra originale','Traduci','Leggi l’originale su Google','5 stelle su 5']}
 e=html.escape
-for f,lang in [('index.html','de'),('de/index.html','de'),('en/index.html','en'),('it/index.html','it')]:
+for f,lang in [('index.html','de'),('en/index.html','en'),('it/index.html','it')]:
  cards=[];more,less,orig,translate,source,stars=labels[lang]
  for r in reviews:
   if r['status']!='verified':continue

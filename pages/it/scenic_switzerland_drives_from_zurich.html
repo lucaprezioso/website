@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel" lang="it">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-22069638075f.css"/>
 
 <meta charset="utf-8"/>
@@ -104,6 +104,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -145,7 +146,7 @@
   </script>
 <link rel="stylesheet" href="/assets/lo.bundle-5b7a4e72291d.css"/>
 
-<script defer src="../assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="../assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "it");
   const u = new URL(window.location.href);
@@ -180,6 +181,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 
 
 <link rel="stylesheet" href="/assets/scenic-guide-20261021.css">
+<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
 </head>
 <body>
 <a class="loSkipLink" href="#main-content">Vai al contenuto</a>
@@ -197,18 +199,18 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_philosophy" data-withlang="1" href="/it/philosophy" id="navPhilosophy">La nostra filosofia</a>
 <a data-i18n="nav_experiences" data-withlang="1" href="/it/experiences" id="navExperiences">Esperienze</a><a href="/it/buono-regalo-ferrari-zurigo" id="navVoucher">Buono regalo</a>
 <a data-i18n="nav_journal" data-withlang="1" href="/it/blog" id="navBlog">Journal</a>
-<a data-i18n="nav_contact" href="/it/#contact" id="navContact">Contatto</a>
-<a class="navCta" data-i18n="nav_request" href="/it/#request" id="navRequest">Richiesta</a>
+<a data-i18n="nav_contact" href="/it/#contact" id="navContact">Contatti</a>
+
 </nav>
-<div aria-label="Lingua" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/it/#request" id="navRequest">Richiesta</a><div aria-label="Lingua" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Lingua attuale" id="langCode">IT</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Seleziona lingua" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/scenic-switzerland-drives-from-zurich" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/schoene-strecken-schweiz-ab-zuerich" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/strade-panoramiche-svizzera-da-zurigo" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -261,7 +263,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <h2 id="rental-planning">Scegliere il pacchetto Ferrari e il punto di consegna</h2>
 <p>La nostra sede è a Nänikon, vicino a Zurigo. Guidi personalmente la nostra Ferrari 458 Italia a due posti. La spiegazione dei comandi e una breve prova accompagnata avvengono prima dell'inizio del tempo di noleggio. Consulta i <a href="/it/pricing">pacchetti e prezzi attuali</a> e inviaci il percorso che hai in mente, così possiamo verificarne la durata insieme.</p>
 <ul><li><strong>Tre ore:</strong> un'uscita locale con una sosta, da CHF 440 con chilometri illimitati.</li><li><strong>Sei ore:</strong> una versione ridotta del percorso sul lago, da CHF 780 con 200 km oppure CHF 830 con chilometri illimitati.</li><li><strong>Dodici ore:</strong> più tempo per Lucerna, il lago di Brienz o itinerari alpini adatti. Sono disponibili opzioni da 300 km, 500 km e chilometri illimitati.</li></ul>
-<p>Il ritiro a Nänikon è incluso. Nell'offerta 2026, la consegna all'aeroporto di Zurigo è inclusa da sei ore; per il pacchetto di tre ore costa CHF 50. La consegna nella città di Zurigo è inclusa da dodici ore; per tre e sei ore il costo è CHF 80. Confermiamo consegna, riconsegna e servizi separati prima della prenotazione. Consulta i <a href="/it/noleggio-ferrari-aeroporto-zurigo">dettagli per l'aeroporto</a> e le <a href="/it/locations">altre località</a>.</p>
+<p>Il ritiro a Nänikon è incluso. Nell'offerta 2027, la consegna all'aeroporto di Zurigo è inclusa da sei ore; per il pacchetto di tre ore costa CHF 50. La consegna nella città di Zurigo è inclusa da dodici ore; per tre e sei ore il costo è CHF 80. Confermiamo consegna, riconsegna e servizi separati prima della prenotazione. Consulta i <a href="/it/noleggio-ferrari-aeroporto-zurigo">dettagli per l'aeroporto</a> e le <a href="/it/locations">altre località</a>.</p>
 <h2>Come preparare il tuo viaggio panoramico in Svizzera</h2>
 <ul><li><strong>Lascia margine per il ritorno.</strong> Il traffico attorno a Zurigo e Lucerna può cambiare il programma. Non fissare l'ultima visita a ridosso della riconsegna.</li><li><strong>Scegli parcheggi adatti.</strong> Controlla rampe ripide, cordoli e spazio prima di entrare con un'auto sportiva bassa. Se necessario, raggiungi il punto panoramico a piedi.</li><li><strong>Viaggia leggero.</strong> Parlaci dei bagagli prima dell'arrivo. Piccole borse morbide sono più facili da sistemare di varie valigie rigide.</li><li><strong>Organizzati da fermo.</strong> Imposta le tappe prima di partire, controlla il carburante e rispetta la segnaletica. I percorsi panoramici sono strade pubbliche, non luoghi dove provare i limiti dell'auto.</li></ul>
 <h2 id="questions">Domande frequenti sui percorsi panoramici da Zurigo</h2>
@@ -284,7 +286,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Disponibile ora: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Svizzera</span>
@@ -299,7 +301,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 </div>
 </footer>
 <script>(function(){
-  const I18N = {"en": {"navRates": "Rates", "navPhilosophy": "Our Philosophy", "navExperiences": "Experiences", "navBlog": "Journal", "navContact": "Contact", "navRequest": "Request", "navImpressum": "Imprint", "back": "Back to journal", "request": "Request availability", "footerCenter": "Currently available: Ferrari 458 Italia", "pageTitle": "Scenic Drives from Zurich: 3 Lake & Alpine Routes", "metaDesc": "Plan three scenic drives from Zurich: Lake Zurich, Lake Brienz and Susten–Grimsel–Furka. Compare distances, time, seasons and Ferrari rental options.", "ogDesc": "Plan three scenic drives from Zurich: Lake Zurich, Lake Brienz and Susten–Grimsel–Furka. Compare distances, time, seasons and Ferrari rental options.", "eyebrow": "Luxury Obsession", "titleA": "Scenic drives", "titleB": "from Zurich", "deck": "Three routes, from lakeside stops to a full Alpine day. Compare realistic time allowances, distances and rental options before you set off."}, "de": {"navRates": "Preise", "navPhilosophy": "Unsere Philosophie", "navExperiences": "Erlebnisse", "navBlog": "Journal", "navContact": "Kontakt", "navRequest": "Anfragen", "navImpressum": "Impressum", "back": "Zurück zum Journal", "request": "Verfügbarkeit anfragen", "footerCenter": "Aktuell verfügbar: Ferrari 458 Italia", "pageTitle": "Schöne Autostrecken ab Zürich: 3 Panorama-Routen", "metaDesc": "Drei Panoramarouten ab Zürich: Zürichsee, Brienzersee und Susten–Grimsel–Furka. Vergleiche Distanzen, Fahrzeiten, Saison und passende Ferrari-Pakete.", "ogDesc": "Drei Panoramarouten ab Zürich: Zürichsee, Brienzersee und Susten–Grimsel–Furka. Vergleiche Distanzen, Fahrzeiten, Saison und passende Ferrari-Pakete.", "eyebrow": "Luxury Obsession", "titleA": "Schöne Autostrecken", "titleB": "ab Zürich", "deck": "Drei Routen zwischen Seepausen und einem ganzen Tag in den Alpen. Vergleiche Zeitbedarf, Distanzen und Mietoptionen vor deiner Fahrt."}, "it": {"navRates": "Tariffe", "navPhilosophy": "La nostra filosofia", "navExperiences": "Esperienze", "navBlog": "Journal", "navContact": "Contatti", "navRequest": "Richiedi", "navImpressum": "Note legali", "back": "Torna al Journal", "request": "Richiedi disponibilità", "footerCenter": "Attualmente disponibile: Ferrari 458 Italia", "pageTitle": "Itinerari panoramici da Zurigo: 3 percorsi tra laghi e Alpi", "metaDesc": "Tre itinerari in auto da Zurigo: lago di Zurigo, Brienz e Susten–Grimsel–Furka. Confronta distanze, tempi, stagioni e pacchetti Ferrari.", "ogDesc": "Tre itinerari in auto da Zurigo: lago di Zurigo, Brienz e Susten–Grimsel–Furka. Confronta distanze, tempi, stagioni e pacchetti Ferrari.", "eyebrow": "Luxury Obsession", "titleA": "Itinerari panoramici", "titleB": "da Zurigo", "deck": "Tre percorsi, dalle soste sul lago a una giornata intera sulle Alpi. Confronta tempi realistici, distanze e opzioni di noleggio prima di partire."}};
+  const I18N = {"en": {"navRates": "Rates", "navPhilosophy": "Our Philosophy", "navExperiences": "Experiences", "navBlog": "Journal", "navContact": "Contact", "navRequest": "Request", "navImpressum": "Imprint", "back": "Back to journal", "request": "Request availability", "footerCenter": "Ferrari 458 Italia · Ferrari Portofino", "pageTitle": "Scenic Drives from Zurich: 3 Lake & Alpine Routes", "metaDesc": "Plan three scenic drives from Zurich: Lake Zurich, Lake Brienz and Susten–Grimsel–Furka. Compare distances, time, seasons and Ferrari rental options.", "ogDesc": "Plan three scenic drives from Zurich: Lake Zurich, Lake Brienz and Susten–Grimsel–Furka. Compare distances, time, seasons and Ferrari rental options.", "eyebrow": "Luxury Obsession", "titleA": "Scenic drives", "titleB": "from Zurich", "deck": "Three routes, from lakeside stops to a full Alpine day. Compare realistic time allowances, distances and rental options before you set off."}, "de": {"navRates": "Preise", "navPhilosophy": "Unsere Philosophie", "navExperiences": "Erlebnisse", "navBlog": "Journal", "navContact": "Kontakt", "navRequest": "Anfragen", "navImpressum": "Impressum", "back": "Zurück zum Journal", "request": "Verfügbarkeit anfragen", "footerCenter": "Ferrari 458 Italia · Ferrari Portofino", "pageTitle": "Schöne Autostrecken ab Zürich: 3 Panorama-Routen", "metaDesc": "Drei Panoramarouten ab Zürich: Zürichsee, Brienzersee und Susten–Grimsel–Furka. Vergleiche Distanzen, Fahrzeiten, Saison und passende Ferrari-Pakete.", "ogDesc": "Drei Panoramarouten ab Zürich: Zürichsee, Brienzersee und Susten–Grimsel–Furka. Vergleiche Distanzen, Fahrzeiten, Saison und passende Ferrari-Pakete.", "eyebrow": "Luxury Obsession", "titleA": "Schöne Autostrecken", "titleB": "ab Zürich", "deck": "Drei Routen zwischen Seepausen und einem ganzen Tag in den Alpen. Vergleiche Zeitbedarf, Distanzen und Mietoptionen vor deiner Fahrt."}, "it": {"navRates": "Tariffe", "navPhilosophy": "La nostra filosofia", "navExperiences": "Esperienze", "navBlog": "Journal", "navContact": "Contatti", "navRequest": "Richiedi", "navImpressum": "Note legali", "back": "Torna al Journal", "request": "Richiedi disponibilità", "footerCenter": "Ferrari 458 Italia · Ferrari Portofino", "pageTitle": "Itinerari panoramici da Zurigo: 3 percorsi tra laghi e Alpi", "metaDesc": "Tre itinerari in auto da Zurigo: lago di Zurigo, Brienz e Susten–Grimsel–Furka. Confronta distanze, tempi, stagioni e pacchetti Ferrari.", "ogDesc": "Tre itinerari in auto da Zurigo: lago di Zurigo, Brienz e Susten–Grimsel–Furka. Confronta distanze, tempi, stagioni e pacchetti Ferrari.", "eyebrow": "Luxury Obsession", "titleA": "Itinerari panoramici", "titleB": "da Zurigo", "deck": "Tre percorsi, dalle soste sul lago a una giornata intera sulle Alpi. Confronta tempi realistici, distanze e opzioni di noleggio prima di partire."}};
   const lang = "it";
   document.documentElement.lang = lang;
   localStorage.setItem("lo_lang", lang);
@@ -357,6 +359,7 @@ setLocalizedHref("reqQuote", "/it/#request");
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -545,6 +548,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var buttons = document.querySelectorAll(".langOption");
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       var code = (btn.getAttribute("data-lang") || "en").toLowerCase();
@@ -598,6 +602,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     btn.addEventListener("click", function(e){
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       if(typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();

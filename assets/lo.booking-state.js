@@ -4,7 +4,7 @@
   if (window.LOBookingState) return;
 
   const occasions = [
-    {values: ['hochzeit', 'wedding', 'matrimonio'], labels: {de: 'Hochzeit', en: 'Wedding', it: 'Matrimonio'}},
+    {type: 'wedding', values: ['hochzeit', 'wedding', 'matrimonio'], labels: {de: 'Hochzeit', en: 'Wedding', it: 'Matrimonio'}},
     {values: ['geburtstag', 'birthday', 'compleanno'], labels: {de: 'Geburtstag', en: 'Birthday', it: 'Compleanno'}},
     {values: ['passfahrt', 'mountain-drive', 'passo-alpino'], labels: {de: 'Passfahrt', en: 'Mountain drive', it: 'Passo alpino'}},
     {values: ['firmenanlass', 'corporate-event', 'evento-aziendale'], labels: {de: 'Firmenanlass', en: 'Corporate event', it: 'Evento aziendale'}},
@@ -16,14 +16,14 @@
     try { return decodeURIComponent(value || ''); } catch (_) { return ''; }
   };
   const fragmentState = hash => {
-    const value = hash.replace(/^#/, '');
-    const packageMatch = /^request-([^/]+)(?:\/experience-(.+))?$/.exec(value);
-    if (packageMatch) return {package: decode(packageMatch[1]), experience: decode(packageMatch[2])};
+    const value = window.LOFleet ? window.LOFleet.split(hash) : hash.replace(/^#/, '');
+    const packageMatch = /^request-([^/]+)(?:\/pickup-([^/]+))?(?:\/experience-(.+))?$/.exec(value);
+    if (packageMatch) return {package: decode(packageMatch[1]), pickup: decode(packageMatch[2]), experience: decode(packageMatch[3])};
     const occasionMatch = /^experience-(.+)$/.exec(value);
     return occasionMatch ? {experience: decode(occasionMatch[1])} : {};
   };
   const format = state => state.package
-    ? '#request-' + encodeURIComponent(state.package) + (state.experience ? '/experience-' + encodeURIComponent(state.experience) : '')
+    ? '#request-' + encodeURIComponent(state.package) + (state.pickup ? '/pickup-' + encodeURIComponent(state.pickup) : '') + (state.experience ? '/experience-' + encodeURIComponent(state.experience) : '')
     : '#experience-' + encodeURIComponent(state.experience);
 
   function init({lang} = {}) {
@@ -52,14 +52,17 @@
         lastApplied = '';
         return;
       }
-      const state = {package: selectedPackage, experience};
+      const pickupSelect = document.getElementById('pickupLocation');
+      const pickup = selectedPackage && Array.from(pickupSelect?.options || []).some(option => option.value === fragment.pickup)
+        ? fragment.pickup : '';
+      const state = {package: selectedPackage, experience, pickup};
       const key = JSON.stringify(state);
 
       // Remove only understood booking parameters; retain language and attribution.
       if (packageExists(oldPackage) || occasionFor(oldExperience)) {
         if (packageExists(oldPackage)) url.searchParams.delete('package');
         if (occasionFor(oldExperience)) url.searchParams.delete('experience');
-        url.hash = format(state);
+        url.hash = window.LOFleet?.current() === 'portofino' ? '#portofino/' + format(state).slice(1) : format(state);
         try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
       }
       if (key === lastApplied) return;
@@ -71,9 +74,16 @@
         packageSelect.dispatchEvent(new Event('input', {bubbles: true}));
         packageSelect.dispatchEvent(new Event('change', {bubbles: true}));
       }
+      if (pickup) {
+        pickupSelect.value = pickup;
+        pickupSelect.dispatchEvent(new Event('change', {bubbles: true}));
+      }
       if (experience) {
+        const occasion = occasionFor(experience);
+        if (occasion.type === 'wedding') form.dataset.enquiryOccasion = 'wedding';
+        else delete form.dataset.enquiryOccasion;
         const prefix = {de: 'Anlass', en: 'Occasion', it: 'Occasione'}[language];
-        const line = prefix + ': ' + occasionFor(experience).labels[language];
+        const line = prefix + ': ' + occasion.labels[language];
         let existing = notes.value;
         // Replace only our untouched first line; never discard user-entered notes.
         if (previousOccasionLine && existing === previousOccasionLine) existing = '';

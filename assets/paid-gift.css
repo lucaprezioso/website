@@ -1,0 +1,53 @@
+/* The gift purchaser chooses a drive and a way to hand it over. */
+.pg-hero {
+  max-width: 1320px; margin: auto; padding: clamp(32px,5vw,78px) 24px;
+  display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  grid-template-areas: "intro offers" "photo offers"; align-items: start;
+  gap: clamp(20px,3vw,44px) clamp(26px,4vw,62px);
+}
+.pg-intro { grid-area:intro; }
+.pg-hero .pg-eyebrow { font-size:.72rem; font-weight:650; letter-spacing:.17em; text-transform:uppercase; color:#dbcaac; margin:0 0 .72rem; }
+.pg-hero h1 { font-size:clamp(3rem,5.2vw,5.1rem); line-height:.98; font-weight:500; margin:0; text-wrap:balance; color:#f4ead9; }
+.pg-hero .pg-lead { max-width:48ch; line-height:1.55; color:#d4cfc7; margin:1rem 0 0; }
+.pg-offers { grid-area:offers; align-self:center; min-width:0; }
+.pg-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1vw,15px); }
+.pg-choice {
+  position:relative; display:flex; flex-direction:column; text-decoration:none; color:#f7f3ed;
+  overflow:hidden; border:1px solid #514b45; border-radius:10px; background:#141416;
+}
+.pg-choice[aria-current=true] { border-color:#d1b890; box-shadow:0 0 0 1px #d1b890; background:#201e1c; }
+.pg-choice::after {
+  content:""; position:absolute; top:.58rem; right:.6rem; display:grid; place-items:center; width:1.1rem; height:1.1rem;
+  border-radius:50%; border:1px solid #fff1d6; background:#25201cc9;
+}
+.pg-choice[aria-current=true]::after { content:"✓"; color:#271c12; background:#ecd8b4; font:700 .77rem/1 system-ui,sans-serif; }
+.pg-choice:focus-visible,.pg-actions a:focus-visible { outline:3px solid #e2c89c; outline-offset:3px; }
+.pg-choice .pg-car-photo { display:block; width:100%; height:auto; aspect-ratio:1.55; object-fit:cover; }
+.pg-choice[data-pg-model="458"] .pg-car-photo { object-position:50% 58%; }
+.pg-choice .pg-choice-copy { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:clamp(10px,1.2vw,17px); }
+.pg-choice strong,.pg-photo strong { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(1.2rem,2.15vw,1.8rem); line-height:1.05; }
+.pg-style { flex:1; font-size:.88rem; line-height:1.38; color:#d5cfc7; margin-top:.5em; }
+.pg-choice b { font-size:1.12rem; color:#ecd9ba; margin-top:.75em; }
+.pg-choice small { font-size:.81rem; line-height:1.45; }
+.pg-actions { display:flex; gap:8px 22px; flex-wrap:wrap; align-items:center; margin-top:20px; }
+.pg-actions>a:last-child { display:inline-flex; align-items:center; min-height:44px; color:#e7d6bd; text-underline-offset:4px; font-size:.9rem; font-weight:600; }
+.pg-photo { grid-area:photo; display:grid; grid-template-columns:minmax(80px,34%) 1fr; align-items:center; gap:16px; margin:0; padding-top:18px; border-top:1px solid #46413a; }
+.pg-photo img { display:block; width:100%; height:auto; border-radius:5px; }
+.pg-photo figcaption { margin:0; }
+.pg-photo strong { color:#e9d6ba; font-weight:600; font-size:clamp(1.15rem,1.6vw,1.45rem); }
+.pg-photo figcaption span { display:block; font-size:.85rem; line-height:1.5; color:#cfcbc5; margin-top:.45em; }
+.pg-driver-story .vg-pair { display:block; }
+.pg-driver-story .vg-photo { width:100%; aspect-ratio:1.4; }
+@media(max-width:760px) {
+  .pg-hero { padding:27px 18px 24px; grid-template-columns:1fr; grid-template-areas:"intro" "offers" "photo"; gap:17px; }
+  .pg-intro h1 { font-size:clamp(2.45rem,9.2vw,3.6rem); }
+  .pg-intro .pg-lead { font-size:.92rem; margin-top:.55rem; line-height:1.45; }
+  .pg-choice strong { font-size:clamp(1.08rem,4.65vw,1.42rem); }
+  .pg-style { font-size:.79rem; }
+  .pg-choice small { font-size:.74rem; }
+  .pg-choice .pg-car-photo { aspect-ratio:1.56; }
+  .pg-choice b { margin-top:.5em; }
+  .pg-actions { gap:4px 16px; margin-top:12px; }
+  .pg-photo { grid-template-columns:minmax(95px,33%) 1fr; gap:13px; padding-top:14px; }
+  .pg-photo figcaption span { font-size:.79rem; line-height:1.4; }
+}

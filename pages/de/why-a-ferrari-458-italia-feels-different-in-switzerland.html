@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel tableWrap" lang="de">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-f5069ba4b3a0.css"/>
 
 <meta charset="utf-8"/>
@@ -110,6 +110,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -194,7 +195,7 @@
   box-shadow:none !important;
 }
 </style>
-<script defer src="../assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="../assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "de");
   const u = new URL(window.location.href);
@@ -228,7 +229,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<link rel="stylesheet" href="/assets/swiss-experience-20261022.css"></head>
+<link rel="stylesheet" href="/assets/swiss-experience-20261022.css"><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Zum Inhalt springen</a>
 <header>
@@ -246,17 +248,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_experiences" data-withlang="1" href="/erlebnisse" id="navExperiences">Erlebnisse</a><a href="/ferrari-gutschein-zuerich" id="navVoucher">Gutschein</a>
 <a data-i18n="nav_journal" data-withlang="1" href="/journal" id="navBlog">Journal</a>
 <a data-i18n="nav_contact" href="/#contact" id="navContact">Kontakt</a>
-<a class="navCta" data-i18n="nav_request" href="/#request" id="navRequest">Anfrage</a>
+
 </nav>
-<div aria-label="Sprache" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/#request" id="navRequest">Anfrage</a><div aria-label="Sprache" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Aktuelle Sprache" id="langCode">DE</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Sprache auswählen" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/why-a-ferrari-458-italia-feels-different-in-switzerland" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/warum-ferrari-458-italia-in-der-schweiz-anders-ist" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/perche-ferrari-458-italia-in-svizzera-e-diversa" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -322,7 +324,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Aktuell verfügbar: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Schweiz</span>
@@ -384,6 +386,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();

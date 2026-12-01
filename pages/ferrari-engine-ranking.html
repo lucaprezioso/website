@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel tableWrap" lang="en">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-591e0ecefcd4.css"/>
 
 <meta charset="utf-8"/>
@@ -110,6 +110,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -194,7 +195,7 @@
   box-shadow:none !important;
 }
 </style>
-<script defer src="/assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="/assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "en");
   const u = new URL(window.location.href);
@@ -228,7 +229,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<link rel="stylesheet" href="/assets/huracan-comparison-20261022.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "15 Ferrari engines ranked from worst to best", "description": "Which Ferrari engine earns first place? We count down 15 road-car engines by maintenance, engineering and legacy, from engine-out belt services to 9,000 rpm.", "image": ["https://luxuryobsession.ch/media/ferrari-engine-ranking/348-960.webp", "https://luxuryobsession.ch/media/f430-pairs/engine-960.webp", "https://luxuryobsession.ch/media/ferrari-engine-ranking/f40-960.webp", "https://luxuryobsession.ch/media/article-updates/lo-engine-bay-960.webp"], "author": {"@type": "Organization", "name": "Luxury Obsession"}, "publisher": {"@type": "Organization", "name": "Luxury Obsession", "logo": {"@type": "ImageObject", "url": "https://luxuryobsession.ch/media/brand-icon-180.webp"}}, "datePublished": "2026-11-07", "dateModified": "2026-11-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://luxuryobsession.ch/en/best-ferrari-engines-ranked"}, "citation": ["https://www.youtube.com/watch?v=Ct9NPXc5GgM", "https://www.ferrari.com/en-EN/auto/348-tb", "https://www.ferrari.com/en-EN/auto/f50", "https://www.ferrari.com/en-EN/auto/f430", "https://www.ferrari.com/en-EN/auto/812-superfast", "https://www.ferrari.com/en-EN/auto/458-italia", "https://www.ferrari.com/en-EN/auto/458-speciale"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://luxuryobsession.ch/en/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://luxuryobsession.ch/en/journal"}, {"@type": "ListItem", "position": 3, "name": "15 Ferrari engines ranked from worst to best", "item": "https://luxuryobsession.ch/en/best-ferrari-engines-ranked"}]}]}</script><link rel="stylesheet" href="/assets/f8-review-20261101.css"><link rel="stylesheet" href="/assets/journal-film.css"><script defer src="/assets/journal-film.js"></script></head>
+<link rel="stylesheet" href="/assets/huracan-comparison-20261022.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "15 Ferrari engines ranked from worst to best", "description": "Which Ferrari engine earns first place? We count down 15 road-car engines by maintenance, engineering and legacy, from engine-out belt services to 9,000 rpm.", "image": ["https://luxuryobsession.ch/media/ferrari-engine-ranking/348-960.webp", "https://luxuryobsession.ch/media/f430-pairs/engine-960.webp", "https://luxuryobsession.ch/media/ferrari-engine-ranking/f40-960.webp", "https://luxuryobsession.ch/media/article-updates/lo-engine-bay-960.webp"], "author": {"@type": "Organization", "name": "Luxury Obsession"}, "publisher": {"@type": "Organization", "name": "Luxury Obsession", "logo": {"@type": "ImageObject", "url": "https://luxuryobsession.ch/media/brand-icon-180.webp"}}, "datePublished": "2026-11-07", "dateModified": "2026-11-07", "inLanguage": "en", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://luxuryobsession.ch/en/best-ferrari-engines-ranked"}, "citation": ["https://www.youtube.com/watch?v=Ct9NPXc5GgM", "https://www.ferrari.com/en-EN/auto/348-tb", "https://www.ferrari.com/en-EN/auto/f50", "https://www.ferrari.com/en-EN/auto/f430", "https://www.ferrari.com/en-EN/auto/812-superfast", "https://www.ferrari.com/en-EN/auto/458-italia", "https://www.ferrari.com/en-EN/auto/458-speciale"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://luxuryobsession.ch/en/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://luxuryobsession.ch/en/journal"}, {"@type": "ListItem", "position": 3, "name": "15 Ferrari engines ranked from worst to best", "item": "https://luxuryobsession.ch/en/best-ferrari-engines-ranked"}]}]}</script><link rel="stylesheet" href="/assets/f8-review-20261101.css"><link rel="stylesheet" href="/assets/journal-film.css"><script defer src="/assets/journal-film.js"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Skip to content</a>
 <header>
@@ -246,17 +248,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_experiences" href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
 <a data-i18n="nav_journal" href="/en/journal" id="navBlog">Journal</a>
 <a data-i18n="nav_contact" href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a>
+
 </nav>
-<div aria-label="Language" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a><div aria-label="Language" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Current language" id="langCode">EN</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Select language" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/best-ferrari-engines-ranked" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/beste-ferrari-motoren-ranking" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/migliori-motori-ferrari-classifica" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -300,12 +302,12 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <h2 id="p2">2. 812 Superfast V12</h2>
 <p>The F140 returns, now displacing 6.5 litres. The 812 Superfast makes 800 CV at 8,500 rpm without forced induction. Be precise about the next number. The 9,500 rpm ceiling belongs to the later 812 Competizione, not the standard Superfast. With enough room to breathe, a big twelve can evidently do much more than deliver effortless torque. It finishes one place short in the video. Before the reveal, consider Ferrari’s Formula One V10. It has a powerful claim on sound and racing history, but it never powered a production road car. That leaves one engine.</p>
 <h2 id="p1">1. 458 Italia &amp; 458 Speciale 4.5-litre V8</h2>
-<p>First place goes to the naturally aspirated V8 of the Ferrari 458 Italia and 458 Speciale. The Italia makes 570 CV at 9,000 rpm. The Speciale reaches 605 CV at the same speed, roughly 135 CV per litre. Both numbers use metric horsepower. Behind the steering wheel, the remarkable part is the distance between those peak figures and the first touch of the accelerator. There is no turbo waiting to spool. The engine takes a small throttle input immediately and still has thousands of revs in reserve.</p><p>The flat-plane crank was already part of the F430 formula. What the 458 adds is direct injection, more displacement and a higher operating ceiling, while retaining chain-driven camshafts. It avoids a scheduled timing-belt change without adding two turbos and their plumbing. The early 458 fire recall mentioned in the video concerned the wheel-arch heat-shield attachment. It matters when checking a particular car’s history, but it tells us little about the V8’s internals.</p><p>Its place in Ferrari history completes the case. After the Speciale, the 488 GTB took the mid-engined V8 line into the turbo era. Change the weights and the Colombo could win on history or the F50 on engineering. Keep them as the video sets them, and the 458 wins for bringing so many of those qualities within reach of a road driver.</p><figure class="comparisonFigure"><img src="/media/article-updates/lo-engine-bay-960.webp" srcset="/media/article-updates/lo-engine-bay-480.webp 480w, /media/article-updates/lo-engine-bay-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="The engine bay of our Ferrari 458 Italia."><figcaption>The engine bay of our Ferrari 458 Italia. Luxury Obsession.</figcaption></figure><p>Explore the specifications and variants in our <a href="/en/ferrari-458-italia">Ferrari 458 Italia guide</a>.</p><aside class="comparisonNote"><h2>Ferrari specifications</h2><p><a href="https://www.ferrari.com/en-EN/auto/348-tb">348 tb</a> · <a href="https://www.ferrari.com/en-EN/auto/f50">F50</a> · <a href="https://www.ferrari.com/en-EN/auto/f430">F430</a> · <a href="https://www.ferrari.com/en-EN/auto/812-superfast">812 Superfast</a> · <a href="https://www.ferrari.com/en-EN/auto/458-italia">458 Italia</a> · <a href="https://www.ferrari.com/en-EN/auto/458-speciale">458 Speciale</a></p></aside><section class="f8VideoSection" aria-labelledby="video"><h2 id="video">Watch the original countdown</h2><div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=Ct9NPXc5GgM" data-video="Ct9NPXc5GgM" aria-label="Play video · 15 Ferrari engines ranked from worst to best"><img src="/media/journal-video/Ct9NPXc5GgM.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Play video</span></a></div><p class="comparisonNote">Loading the player connects to YouTube. <a href="https://www.youtube.com/watch?v=Ct9NPXc5GgM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p></section>
+<p>First place goes to the naturally aspirated V8 of the Ferrari 458 Italia and 458 Speciale. The Italia makes 570 CV at 9,000 rpm. The Speciale reaches 605 CV at the same speed, roughly 135 CV per litre. Both numbers use metric horsepower. Behind the steering wheel, the remarkable part is the distance between those peak figures and the first touch of the accelerator. There is no turbo waiting to spool. The engine takes a small throttle input immediately and still has thousands of revs in reserve.</p><p>The flat-plane crank was already part of the F430 formula. What the 458 adds is direct injection, more displacement and a higher operating ceiling, while retaining chain-driven camshafts. It avoids a scheduled timing-belt change without adding two turbos and their plumbing. The early 458 fire recall mentioned in the video concerned the wheel-arch heat-shield attachment. It matters when checking a particular car’s history, but it tells us little about the V8’s internals.</p><p>Its place in Ferrari history completes the case. After the Speciale, the 488 GTB took the mid-engined V8 line into the turbo era. Change the weights and the Colombo could win on history or the F50 on engineering. Keep them as the video sets them, and the 458 wins for bringing so many of those qualities within reach of a road driver.</p><figure class="comparisonFigure"><img src="/media/article-updates/lo-engine-bay-960.webp" srcset="/media/article-updates/lo-engine-bay-480.webp 480w, /media/article-updates/lo-engine-bay-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="The engine bay of our Ferrari 458 Italia."><figcaption>The engine bay of our Ferrari 458 Italia. Luxury Obsession.</figcaption></figure><p>Explore the specifications and variants in our <a href="/en/ferrari-458-italia">Ferrari 458 Italia guide</a>.</p><aside class="comparisonNote"><h2>Ferrari specifications</h2><p><a href="https://www.ferrari.com/en-EN/auto/348-tb">348 tb</a> · <a href="https://www.ferrari.com/en-EN/auto/f50">F50</a> · <a href="https://www.ferrari.com/en-EN/auto/f430">F430</a> · <a href="https://www.ferrari.com/en-EN/auto/812-superfast">812 Superfast</a> · <a href="https://www.ferrari.com/en-EN/auto/458-italia">458 Italia</a> · <a href="https://www.ferrari.com/en-EN/auto/458-speciale">458 Speciale</a></p></aside><section class="f8VideoSection" aria-labelledby="video"><h2 id="video">Watch the original countdown</h2><div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=Ct9NPXc5GgM" data-video="Ct9NPXc5GgM" aria-label="Play video · 15 Ferrari engines ranked from worst to best"><img width="960" height="540" src="/media/journal-video/Ct9NPXc5GgM.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Play video</span></a></div><p class="comparisonNote">Loading the player connects to YouTube. <a href="https://www.youtube.com/watch?v=Ct9NPXc5GgM" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p></section>
 </div></div></section></main>
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Currently available: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Switzerland</span>
@@ -367,6 +369,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();

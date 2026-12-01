@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel tableWrap" lang="en">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-591e0ecefcd4.css"/>
 
 <meta charset="utf-8"/>
@@ -110,6 +110,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -194,7 +195,7 @@
   box-shadow:none !important;
 }
 </style>
-<script defer src="/assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="/assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "en");
   const u = new URL(window.location.href);
@@ -232,7 +233,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 .trSocial figure,.prose .trSocial p{margin:0}.trSocial img{display:block;width:100%;height:auto;border-radius:12px}.trSocial figcaption{margin-top:.55rem;font-size:.84rem;line-height:1.6}
 @media(max-width:680px){.trSocial{grid-template-columns:1fr;gap:.7rem}.trSocial figure{width:100%;max-width:600px}}
 #articleBody .trComparison{padding:0;margin:1.35rem 0}#articleBody .trComparison h3{margin:0 0 .55rem}#articleBody .trComparison .tableWrap{margin:0}
-.f8VideoPlaceholder.trPoster{background:linear-gradient(to top,rgba(0,0,0,.75),transparent 52%),url(/media/testarossa-review/video-preview.webp) center/cover;justify-content:flex-end}.trPoster p{display:none}.trInstagram p{text-align:center}.comparisonFigure img{max-width:100%;height:auto}</style></head>
+.f8VideoPlaceholder.trPoster{background:linear-gradient(to top,rgba(0,0,0,.75),transparent 52%),url(/media/testarossa-review/video-preview.webp) center/cover;justify-content:flex-end}.trPoster p{display:none}.trInstagram p{text-align:center}.comparisonFigure img{max-width:100%;height:auto}</style><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Skip to content</a>
 <header>
@@ -250,17 +252,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_experiences" href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
 <a data-i18n="nav_journal" href="/en/journal" id="navBlog">Journal</a>
 <a data-i18n="nav_contact" href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a>
+
 </nav>
-<div aria-label="Language" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a><div aria-label="Language" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Current language" id="langCode">EN</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Select language" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/ferrari-testarossa-review" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/ferrari-testarossa-fahrbericht" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/ferrari-testarossa-recensione" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -277,7 +279,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Currently available: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Switzerland</span>
@@ -339,6 +341,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();

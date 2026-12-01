@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel loGuideTable tableWrap" lang="en">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-3ae03c312e16.css"/>
 
 <meta charset="utf-8"/>
@@ -108,6 +108,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -149,7 +150,7 @@
 </script>
 <link rel="stylesheet" href="/assets/lo.bundle-5b7a4e72291d.css"/>
 
-<script defer src="../assets/lo.js?v=link-audit-20261029"></script><script>
+<script defer src="../assets/lo.js?v=header-pickers-2"></script><script>
 try {
   localStorage.setItem("lo_lang", "en");
   const u = new URL(window.location.href);
@@ -186,7 +187,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <link rel="stylesheet" href="/assets/458-488-comparison-20261022.css"><link rel="stylesheet" href="/assets/journal-film.css"><script defer src="/assets/journal-film.js"></script><style media="screen">
 #articleBody section.comparisonPair{padding-block:0}
 #articleBody .comparisonGrid figcaption{font-size:.84rem;line-height:1.6;margin-top:.7rem}
-</style></head>
+</style><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Skip to content</a>
 <header>
@@ -204,17 +206,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_experiences" data-withlang="1" href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
 <a data-i18n="nav_journal" data-withlang="1" href="/en/journal" id="navBlog">Journal</a>
 <a data-i18n="nav_contact" href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a>
+
 </nav>
-<div aria-label="Language" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a><div aria-label="Language" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Current language" id="langCode">EN</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Select language" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/ferrari-458-vs-488" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/ferrari-458-vs-488" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/ferrari-458-vs-488" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -274,7 +276,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <h2 id="video">Keep the owner’s perspective: TheCarGuys’ 458 vs 488 video</h2>
 <p>TheCarGuys’ comparison remains part of this article because it asks the right question: would you actually prefer the newer car? Their episode brings the 488 GTB alongside Damian’s long-term 458 Italia and considers performance, sound, exterior design, interior and ownership. Both models featured in their collection at the time.</p>
 <p>The preference for the 458 in the video is an owner’s judgment, not a universal ranking. It is a useful companion to our own view that progress in performance does not settle the question of enjoyment. Watch the discussion, listen to the cars and decide which qualities matter to you.</p>
-<div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=i6jAD2p9Q2o" data-video="i6jAD2p9Q2o" aria-label="Play video · TheCarGuys — Ferrari 458 vs 488"><img src="/media/journal-video/i6jAD2p9Q2o.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Play video</span></a></div>
+<div class="journalFilm"><a class="filmLink" href="https://www.youtube.com/watch?v=i6jAD2p9Q2o" data-video="i6jAD2p9Q2o" aria-label="Play video · TheCarGuys — Ferrari 458 vs 488"><img width="640" height="360" src="/media/journal-video/i6jAD2p9Q2o.webp" alt="" loading="lazy" decoding="async"><span class="filmPlay"><span aria-hidden="true">▶</span> Play video</span></a></div>
 <p class="comparisonNote"><a href="https://www.youtube.com/watch?v=i6jAD2p9Q2o" target="_blank" rel="noopener noreferrer">Watch the original video on YouTube</a> · TheCarGuys, 2018, in English. The creators note that the performance figures in their comparison relate to their own cars. The specification table above uses manufacturer figures. This is an independent video, not an endorsement of Luxury Obsession.</p>
 <h2 id="value">458 vs 488 prices, ownership and collector appeal</h2>
 <p>“Newer” does not give you a reliable answer to which used Ferrari costs more. Body style, mileage, condition, service history and options can change the comparison considerably. A Speciale or Pista is not a substitute for a standard Italia or GTB when assessing prices.</p>
@@ -296,7 +298,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Currently available: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Switzerland</span>
@@ -368,6 +370,7 @@ setHref("reqQuote", "/en/#request");
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -415,6 +418,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   document.querySelectorAll(".langOption").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       var code = (btn.getAttribute("data-lang") || "en").toLowerCase();

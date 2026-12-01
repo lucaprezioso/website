@@ -1,0 +1,40 @@
+#showcase .mediaCaptionBox { pointer-events:auto; max-width: min(36rem, 94vw); }
+#showcase #showcaseMicro { display:block; margin:.35rem 0 .5rem; color:#eee; }
+.modelChoices { display:flex; flex-wrap:wrap; gap:0 1rem; align-items:center; margin:0 0 .7rem }
+.modelChoices button { color:#eee; font:inherit; font-size:.92rem; font-weight:600; line-height:1.25; border:0; border-bottom:1px solid #969490; padding:.5rem 0; min-height:44px; cursor:pointer; background:transparent }
+.modelChoices button[data-selected="true"] { color:#fff0d5; border-bottom:2px solid #e6c793 }
+.modelChoices button:hover,.modelChoices button:focus-visible {color:white;outline:1px solid #e8d6b9;outline-offset:3px}
+#showcase .modelDescription { color:#fff; font-size:.97rem; line-height:1.48; max-width:50ch; margin:.15rem 0 1rem; }
+#top .modelPortrait { min-width:0; align-self:center }
+#top .heroMediaCard { display:block; width:100%; min-height:0; aspect-ratio:3/2; height:auto; }
+#top .heroPhoto,#top .heroPhoto img { width:100%;height:100%;object-fit:cover }
+.modelCredit,.portIntro figcaption { margin-top:.45rem; color:#bdbbb5; font-size:.72rem;line-height:1.5; }
+.modelCredit a,.portIntro figcaption a { color:inherit; text-decoration:underline }
+.portIntro {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);margin-bottom:2.5rem}
+.portIntro h1 {margin:.4rem 0 1rem;text-wrap:balance}
+.portIntro figure {margin:0}
+.portIntro img {display:block;width:100%;height:auto;border-radius:16px}
+@media(max-width:760px){
+  #showcase .mediaCaptionBox {padding:.7rem 1rem .9rem; width:min(94%,25rem)}
+  #showcase .modelChoices {justify-content:center; gap:0 .85rem}
+  #showcase .modelDescription {text-align:left;font-size:.9rem}
+  #top .modelPortrait {width:100%;margin:1rem auto 0}
+  .portIntro {grid-template-columns:1fr}
+}
+.portSpecs {margin:1.75rem 0 .35rem; display:flex;gap:1rem 2rem;flex-wrap:wrap;padding:1rem 0;border-block:1px solid #615a50}
+.portSpecs dt {color:#c6bbaa;font-size:.82rem}
+.portSpecs dd {margin:.3rem 0 0;color:#fff}
+@media(max-width:760px){#showcase .modelChoices{justify-content:flex-start}}
+
+#showcase .filmDesktop{display:none}
+#top .offerLead + .offerLead{margin-top:.65rem}
+#top .heroPills{margin:1rem 0 1.5rem}
+@media(min-width:761px){
+  #showcase .filmDesktop{display:block}
+  #showcase .mediaCaptionBox{max-width:min(62rem,94vw)}
+  #showcase #showcaseTitle,#showcase #showcaseMicro,#showcase .modelChoices,#showcase .modelDescription{display:none}
+  #showcase .filmDesktop .mediaBody{display:block;max-width:68ch;margin:.75rem 0 1rem}
+}
+@media(min-width:761px){
+  #showcase .mediaFull{height:calc(100vh - 4rem)!important;min-height:calc(100vh - 4rem)!important;height:calc(100svh - 4rem)!important;min-height:calc(100svh - 4rem)!important}
+}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel" lang="en">
 <head>
-<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script data-lo-google-tracking defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link rel="stylesheet" href="/assets/lo.bundle-8919175bdd97.css"/>
 
 <meta charset="utf-8"/>
@@ -107,6 +107,7 @@
       const code = btn.getAttribute("data-lang");
       btn.setAttribute("aria-current", code === lang ? "true" : "false");
       btn.addEventListener("click", (e) => {
+        if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(code);
@@ -148,7 +149,7 @@
   </script>
 <link rel="stylesheet" href="/assets/lo.bundle-5b7a4e72291d.css"/>
 
-<script defer src="../assets/lo.js?v=link-audit-20261029"></script>
+<script defer src="../assets/lo.js?v=header-pickers-2"></script>
 <link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet"/>
 <script defer crossorigin="" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -168,47 +169,7 @@ try {
 } catch (e) {}
 </script>
 
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "AutoRental",
-  "@id": "https://luxuryobsession.ch/#business",
-  "name": "Luxury Obsession",
-  "url": "https://luxuryobsession.ch/",
-  "image": "https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-grand-front-1600.webp",
-  "telephone": "+41765870458",
-  "email": "info@luxuryobsession.ch",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Waldaustrasse 2",
-    "postalCode": "8606",
-    "addressLocality": "Nänikon",
-    "addressCountry": "CH"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Zurich"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Canton of Zurich"
-    },
-    {
-      "@type": "Country",
-      "name": "Switzerland"
-    }
-  ],
-  "priceRange": "CHF 440-4480",
-  "sameAs": [
-    "https://instagram.com/luxuryobsession.ch",
-    "https://www.tiktok.com/@luxuryobsession.ch",
-    "https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr",
-    "https://www.youtube.com/@luxuryobsessionch"
-  ],
-  "legalName": "Luxury Obsession by Anna Loi",
-  "logo": "https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent",
-  "description": "Ferrari only driving experiences in Switzerland with pickup in Zurich."
-}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","@id":"https://luxuryobsession.ch/#business","name":"Luxury Obsession","url":"https://luxuryobsession.ch/","image":"https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-grand-front-1600.webp","telephone":"+41765870458","email":"info@luxuryobsession.ch","address":{"@type":"PostalAddress","streetAddress":"Waldaustrasse 2","postalCode":"8606","addressLocality":"Nänikon","addressCountry":"CH"},"areaServed":[{"@type":"City","name":"Zurich"},{"@type":"AdministrativeArea","name":"Canton of Zurich"},{"@type":"Country","name":"Switzerland"}],"priceRange":"CHF 390-4480","sameAs":["https://instagram.com/luxuryobsession.ch","https://www.tiktok.com/@luxuryobsession.ch","https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr","https://www.youtube.com/@luxuryobsessionch"],"legalName":"Luxury Obsession by Anna Loi","logo":"https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent","description":"Ferrari only driving experiences in Switzerland with pickup in Zurich."}</script>
 <link href="/assets/lo.journal-back.css" rel="stylesheet"/><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://luxuryobsession.ch/en/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://luxuryobsession.ch/en/journal"}, {"@type": "ListItem", "position": 3, "name": "Car photo spots near Zurich and Uster: Kyburg, Bellerive and the Dolder Grand", "item": "https://luxuryobsession.ch/en/instagrammable-places-zurich-uster-part-1"}]}</script><style data-lo-accessibility>
 
 /* Keyboard access and booking details; initial hero layout is unchanged. */
@@ -236,6 +197,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 
 <style id="lo-photo-spots-20261025">#articleBody .photoSpot{margin:3rem 0;padding:0}#articleBody figure{margin:1.5rem 0}#articleBody figure img{display:block;width:100%;height:auto;border-radius:12px}#articleBody figcaption{font-size:.85rem;line-height:1.65;margin-top:.7rem;color:#bcbcbc}#articleBody .photoCredit{font-size:.75rem}#articleBody .photoTable{max-width:100%;overflow-x:auto}#articleBody table{width:100%;min-width:620px;border-collapse:collapse}#articleBody th,#articleBody td{text-align:left;padding:12px;border-bottom:1px solid #444}#articleBody dl{display:grid;grid-template-columns:170px 1fr;gap:14px 24px}#articleBody dt{font-weight:600}#articleBody dd{margin:0;line-height:1.75}#articleBody h2{scroll-margin-top:100px}#articleBody .photoSources{overflow-wrap:anywhere}#articleBody .photoCta{padding:22px;border:1px solid #6b5834;border-radius:12px;margin:2rem 0}@media(max-width:600px){#articleBody dl{grid-template-columns:1fr;gap:8px}#articleBody dd{margin-bottom:16px}}#articleBody .photoPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}#articleBody .photoReference{max-width:420px}#articleBody .photoPair figure{min-width:0}@media(max-width:700px){#articleBody .photoPair{grid-template-columns:1fr;gap:0}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Car photo spots near Zurich and Uster: Kyburg, Bellerive and the Dolder Grand", "description": "Where to photograph your Ferrari near Zurich and Uster: our Kyburg and Dolder Grand photos, Museum Bellerive, composition tips and practical access notes.", "inLanguage": "en", "mainEntityOfPage": "https://luxuryobsession.ch/en/instagrammable-places-zurich-uster-part-1", "datePublished": "2026-02-21", "dateModified": "2026-10-25", "author": {"@type": "Organization", "name": "Luxury Obsession", "url": "https://luxuryobsession.ch/"}, "publisher": {"@type": "Organization", "name": "Luxury Obsession"}, "image": ["https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp", "https://luxuryobsession.ch/media/kyburg-birthday-arrival-1600.webp", "https://luxuryobsession.ch/media/kyburg-birthday-side-1600.webp"]}</script>
+<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
 </head>
 <body>
 <a class="loSkipLink" href="#main-content">Skip to content</a>
@@ -254,17 +216,17 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a data-i18n="nav_experiences" data-withlang="1" href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
 <a data-i18n="nav_journal" data-withlang="1" href="/en/journal" id="navBlog">Journal</a>
 <a data-i18n="nav_contact" href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a>
+
 </nav>
-<div aria-label="Language" class="langSelect">
+<a class="navCta" data-i18n="nav_request" href="/en/#request" id="navRequest">Request</a><div aria-label="Language" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Current language" id="langCode">EN</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Select language" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/instagrammable-places-zurich-uster-part-1" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/de/instagram-spots-zuerich-uster-ferrari" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/luoghi-instagrammabili-zurigo-uster-ferrari" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -305,7 +267,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Currently available: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Switzerland</span>
@@ -550,6 +512,7 @@ window.__LO__renderPackages = async function(lang){
     }
 
     btn.addEventListener("click", (e) => {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -778,6 +741,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var buttons = document.querySelectorAll(".langOption");
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function (e) {
+      if (e.currentTarget.matches("a[hreflang]") && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
       e.preventDefault();
       e.stopPropagation();
       var code = (btn.getAttribute("data-lang") || "en").toLowerCase();

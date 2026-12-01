@@ -2,7 +2,7 @@
 
 <html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel" lang="it">
 <head>
-<script defer src="/assets/lo.consent.js?v=e2c9a33992b2"></script>
+<script defer src="/assets/lo.consent.js?v=698d1e402372"></script>
 <link href="/assets/lo.consent-d58d3ef807f9.css?v=7291af9302eb" rel="stylesheet"/>
 
 <meta charset="utf-8"/>
@@ -48,7 +48,7 @@
 <link href="assets/lo.css" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lo.site-consistency.css?v=a1d730ba180f"/>
 
-<script defer="" src="assets/lo.js?v=9df03e74d6fe"></script>
+<script defer="" src="assets/lo.js?v=header-pickers-2"></script>
 <style>
   /* Justify legal text */
   .pageProse p, .pageProse li{
@@ -123,34 +123,36 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
+<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
 </head>
 <body>
 <a class="loSkipLink" href="#main-content">Vai al contenuto</a>
 <header>
 <div class="container">
 <div class="navInner">
-<a aria-label="Luxury Obsession" class="brand" href="/en/" id="brandHome">
+<a aria-label="Luxury Obsession" class="brand" href="/it/" id="brandHome">
 <img alt="Luxury Obsession icon" class="brandIcon" src="/media/brand-icon-60.webp?v=logo-20261004-transparent" srcset="/media/brand-icon-120.webp?v=logo-20261004-transparent 2x, /media/brand-icon-180.webp?v=logo-20261004-transparent 3x" width="237" height="237"/>
 <span class="brandGold">Luxury Obsession</span>
 </a>
 <div class="navRight">
 <nav aria-label="Navigazione principale" class="navLinks">
-<a href="/en/pricing" id="navRates">Rates</a>
-<a href="/en/philosophy" id="navPhilosophy">Our Philosophy</a>
-<a href="/en/experiences" id="navExperiences">Experiences</a><a href="/en/ferrari-gift-voucher-zurich" id="navVoucher">Gift voucher</a>
-<a href="/en/journal" id="navBlog">Journal</a>
-<a href="/en/#contact" id="navContact">Contact</a>
-<a class="navCta" href="/en/#request" id="navRequest">Request</a>
+<a href="/it/pricing" id="navRates">Tariffe</a>
+<a href="/it/galleria" id="navGallery">Galleria</a>
+<a href="/it/philosophy" id="navPhilosophy">La nostra filosofia</a>
+<a href="/it/experiences" id="navExperiences">Esperienze</a><a href="/it/buono-regalo-ferrari-zurigo" id="navVoucher">Buono regalo</a>
+<a href="/it/blog" id="navBlog">Journal</a>
+<a href="/it/#contact" id="navContact">Contatti</a>
+
 </nav>
-<div aria-label="Lingua" class="langSelect">
+<a class="navCta" href="/it/#request" id="navRequest">Richiesta</a><div class="carSelect" data-label="Le nostre Ferrari"><button type="button" aria-expanded="false" class="langToggle carToggle" aria-label="Le nostre Ferrari · Ferrari 458 Italia" aria-controls="carChoices"><span class="carIcon" data-car="458" aria-hidden="true"></span><span class="langChevron" aria-hidden="true">▾</span></button><div class="carChoices" hidden id="carChoices"><a href="/it/noleggio-ferrari-zurigo" data-model-link="" data-car-choice="458" aria-current="true"><span class="carIcon" data-car="458" aria-hidden="true"></span><span>Ferrari 458 Italia</span></a><a href="/it/noleggio-ferrari-portofino-zurigo" data-model-link="" data-car-choice="portofino"><span class="carIcon" data-car="portofino" aria-hidden="true"></span><span>Ferrari Portofino</span></a></div></div><div aria-label="Lingua" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
-<span aria-label="Lingua attuale" id="langCode">EN</span>
+<span aria-label="Lingua attuale" id="langCode">IT</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Seleziona lingua" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/imprint" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/impressum" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/note-legali" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -168,7 +170,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Disponibile ora: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Svizzera</span>

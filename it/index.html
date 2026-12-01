@@ -1,19 +1,18 @@
 <!DOCTYPE html>
-
-<html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel pricingGrid" lang="it">
+<html data-lo-scrollbars="calPopup loConsentBanner__inner loConsentPanel pricingGrid" lang="it" data-fleet-page="home">
 <head>
-<script data-lo-google-tracking="" defer="" src="/assets/lo.consent-home-eba179b2cf0a.js"></script>
-<meta charset="utf-8"/>
+<script data-lo-google-tracking="" defer data-lo-defer-gtm src="/assets/lo.consent.js?v=698d1e402372"></script>
+<meta charset="utf-8">
 
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link rel="preload" href="/assets/fonts/cinzel-latin-09941fb1c1.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/assets/fonts/inter-latin-3100e775e8.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-d80df8ff5a.woff2" as="font" type="font/woff2" crossorigin/>
-<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_vertical_480.webp?v=85-susten-vertical" media="(max-width: 600px)" rel="preload" type="image/webp"/>
-<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_vertical_720.webp?v=85-susten-vertical" media="(width &gt; 600px) and (max-width: 760px)" rel="preload" type="image/webp"/>
-<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_1200.webp?v=84-susten" media="(width &gt; 760px) and (min-aspect-ratio: 5/6)" rel="preload" type="image/webp"/>
-<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_960.webp?v=84-susten" media="(width &gt; 760px) and (aspect-ratio &lt; 5/6)" rel="preload" type="image/webp"/>
-<meta content="2026-09-23-v85" name="lo-release"/>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<link rel="preload" href="/assets/fonts/cinzel-latin-09941fb1c1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-3100e775e8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-d80df8ff5a.woff2" as="font" type="font/woff2" crossorigin>
+<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_vertical_480.webp?v=85-susten-vertical" media="(max-width: 600px)" rel="preload" type="image/webp">
+<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_vertical_720.webp?v=85-susten-vertical" media="(width &gt; 600px) and (max-width: 760px)" rel="preload" type="image/webp">
+<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_1200.webp?v=84-susten" media="(width &gt; 760px) and (min-aspect-ratio: 5/6)" rel="preload" type="image/webp">
+<link as="image" data-lo-showcase-poster="" fetchpriority="high" href="/media/poster_960.webp?v=84-susten" media="(width &gt; 760px) and (aspect-ratio &lt; 5/6)" rel="preload" type="image/webp">
+<meta content="2026-09-23-v85" name="lo-release">
 <script id="lo-consent-prepaint">
 (function (d) {
   var values = [];
@@ -52,13 +51,14 @@
     if (!control || !banner || !banner.contains(control)) return;
 
     var action = control.getAttribute("data-lo-consent");
-    if (action !== "accept" && action !== "reject" && action !== "settings") return;
+    if (action !== "accept" && action !== "reject" && action !== "page" && action !== "settings") return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
 
     var api = window.__LO_CONSENT__;
     if (api) {
+      if (action === "page" && typeof api.allowPageAnalytics === "function") return api.allowPageAnalytics();
       if (action === "accept" && typeof api.acceptAll === "function") return api.acceptAll();
       if (action === "reject" && typeof api.rejectAll === "function") return api.rejectAll();
       if (action === "settings" && typeof api.openSettings === "function") return api.openSettings();
@@ -71,35 +71,35 @@
   }, true);
 })(document);
 </script>
-<meta content="telephone=no, email=no, address=no" name="format-detection"/>
-<meta content="nointentdetection" name="chrome"/>
-<title>Noleggio Ferrari Zurigo e Svizzera | 458 Italia da CHF 440</title>
-<meta content="Noleggio Ferrari a Zurigo e in Svizzera: Ferrari 458 Italia da CHF 440 per 3 ore, km illimitati. Ritiro a Nänikon incluso e consegna su richiesta." name="description"/>
-<meta content="index, follow, max-image-preview:large" name="robots"/>
-<meta content="Luxury Obsession" property="og:site_name"/>
-<meta content="it_CH" property="og:locale"/>
-<meta content="en_CH" property="og:locale:alternate"/>
-<meta content="de_CH" property="og:locale:alternate"/>
-<meta content="Noleggio Ferrari Zurigo e Svizzera | 458 Italia da CHF 440" property="og:title"/>
-<meta content="Noleggio Ferrari a Zurigo e in Svizzera: Ferrari 458 Italia da CHF 440 per 3 ore, km illimitati. Ritiro a Nänikon incluso e consegna su richiesta." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://luxuryobsession.ch/it/" property="og:url"/>
-<meta content="https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg" property="og:image"/>
-<meta content="1200" property="og:image:width"/>
-<meta content="1200" property="og:image:height"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Noleggio Ferrari Zurigo e Svizzera | 458 Italia da CHF 440" name="twitter:title"/>
-<meta content="Noleggio Ferrari a Zurigo e in Svizzera: Ferrari 458 Italia da CHF 440 per 3 ore, km illimitati. Ritiro a Nänikon incluso e consegna su richiesta." name="twitter:description"/>
-<meta content="https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg" name="twitter:image"/>
+<meta content="telephone=no, email=no, address=no" name="format-detection">
+<meta content="nointentdetection" name="chrome">
+<title>Noleggio Ferrari a Zurigo e in Svizzera da CHF 390</title>
+<meta content="Noleggio Ferrari a Zurigo. Tre ore in Portofino costano CHF 390 con 100 km, in 458 Italia CHF 440 con chilometri illimitati." name="description">
+<meta content="index, follow, max-image-preview:large" name="robots">
+<meta content="Luxury Obsession" property="og:site_name">
+<meta content="it_CH" property="og:locale">
+<meta content="en_CH" property="og:locale:alternate">
+<meta content="de_CH" property="og:locale:alternate">
+<meta content="Noleggio Ferrari a Zurigo e in Svizzera da CHF 390" property="og:title">
+<meta content="Noleggio Ferrari a Zurigo. Tre ore in Portofino costano CHF 390 con 100 km, in 458 Italia CHF 440 con chilometri illimitati." property="og:description">
+<meta content="website" property="og:type">
+<meta content="https://luxuryobsession.ch/it/" property="og:url">
+<meta content="https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="1200" property="og:image:height">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="Noleggio Ferrari a Zurigo e in Svizzera da CHF 390" name="twitter:title">
+<meta content="Noleggio Ferrari a Zurigo. Tre ore in Portofino costano CHF 390 con 100 km, in 458 Italia CHF 440 con chilometri illimitati." name="twitter:description">
+<meta content="https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg" name="twitter:image">
 
 
 
 
-<link href="/media/brand-icon-60.webp?v=logo-20261004-transparent" rel="icon" type="image/webp"/>
-<link href="/favicon.ico?v=logo-20261004-transparent" rel="icon" sizes="any"/>
-<link href="/favicon-32x32.png?v=logo-20261004-transparent" rel="icon" sizes="32x32" type="image/png"/>
-<link href="/favicon-48x48.png?v=logo-20261004-transparent" rel="icon" sizes="48x48" type="image/png"/>
-<link href="/apple-touch-icon.png?v=logo-20261004-transparent" rel="apple-touch-icon" sizes="180x180"/>
+<link href="/media/brand-icon-60.webp?v=logo-20261004-transparent" rel="icon" type="image/webp">
+<link href="/favicon.ico?v=logo-20261004-transparent" rel="icon" sizes="any">
+<link href="/favicon-32x32.png?v=logo-20261004-transparent" rel="icon" sizes="32x32" type="image/png">
+<link href="/favicon-48x48.png?v=logo-20261004-transparent" rel="icon" sizes="48x48" type="image/png">
+<link href="/apple-touch-icon.png?v=logo-20261004-transparent" rel="apple-touch-icon" sizes="180x180">
 <style id="lo-consent-critical">
 .loConsentBanner,
 .loConsentModal,
@@ -575,1801 +575,10 @@ html.loConsentBannerOpen .loLangSuggest {
 }
 </style>
 
-<style id="lo-home-critical">
+<link rel="stylesheet" href="/assets/home-base.css?v=planning-cards">
 
-/* Luxury Obsession shared stylesheet */
-:root{
-  font-family:"Inter", system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --bg:#050509;
-  --accent:#b1121d;
-  --accentSoft:rgba(177,18,29,0.14);
-
-  --champagne:#e7dcc6;
-  --titaniumA:rgba(252,252,253,0.92);
-  --titaniumB:rgba(176,176,186,0.70);
-  --hairline:rgba(231,220,198,0.18);
-  --carbonImage:url("/media/carbon.webp");
-  --text:#f5f5f5;
-  --muted:#a3a3a3;
-  --border:#262637;
-  --radius:18px;
-  --shadow:0 18px 45px rgba(0,0,0,0.4);
-  --max:1120px;
-  --logoSize: 60px;/*44px*/
-  --wordmarkH: 38px;/*34px*/
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#191621 0,var(--bg) 55%);color:var(--text)}
-a{color:inherit;text-decoration:none}
-header{
-  position:sticky;top:0;z-index:50;
-  position:relative;
-  backdrop-filter:blur(12px);
-  background:linear-gradient(to bottom,rgba(5,5,9,0.92),rgba(5,5,9,0.62),transparent);
-  border-bottom:1px solid rgba(255,255,255,0.03)
-}
-.container{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-.navInner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.50rem 0}/*0.75rem 0*/
-.brand{display:inline-flex;align-items:center;gap:0.65rem}
-.brandIcon{width:var(--logoSize);height:var(--logoSize);object-fit:contain;display:block}
-.brandWordmark{height:var(--wordmarkH);width:auto;object-fit:contain;display:block}
-.brandText{font-size:1.05rem;font-weight:850;letter-spacing:0.02em}
-
-/* Brand title in Cinzel with gold motif */
-.brandGold{
-  font-family:"Cinzel", serif;
-  font-weight:700;
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  font-size: clamp(1.05rem, 1.2vw + 0.9rem, 1.2rem);
-  line-height:1;
-  background:linear-gradient(135deg,
-    rgba(252,252,253,0.92),
-    rgba(231,220,198,0.96),
-    rgba(200,183,155,0.92),
-    rgba(231,220,198,0.96)
-  );
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  text-shadow:0 10px 30px rgba(0,0,0,0.35);
-  white-space:nowrap;
-}
-
-@media (max-width:640px){
-  .brandGold{font-size:0.90rem;letter-spacing:0.14em;}
-}
-
-@media (max-width:640px){
-  .brandIcon{width:34px;height:34px}
-  .brandWordmark{height:28px}
-  .brandText{font-size:0.98rem}
-}
-.navRight{display:flex;align-items:center;gap:0.65rem}
-.navLinks{display:flex;align-items:center;gap:0.8rem;font-size:0.9rem}
-.navLinks a{padding:0.35rem 0.65rem;border-radius:999px;color:var(--muted);transition:0.2s}
-.navLinks a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
-.navCta{
-  padding:0.45rem 0.9rem;border-radius:999px;background:var(--accent);
-  font-size:0.85rem;font-weight:800;color:#fff;box-shadow:0 10px 26px rgba(229,9,20,0.45)
-}
-.langPicker{display:inline-flex;align-items:center;gap:0.35rem}
-.flagBtn{
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(255,255,255,0.04);
-  border-radius:999px;padding:0.25rem 0.45rem;
-  cursor:pointer;line-height:1;opacity:0.75
-}
-.flagBtn.active{opacity:1;border-color:rgba(229,9,20,0.55);box-shadow:0 0 0 1px rgba(229,9,20,0.25)}
-.flagBtn svg{display:block}
-.hamburger{
-  display:none;width:42px;height:38px;border-radius:999px;
-  border:1px solid rgba(255,255,255,0.14);
-  background:rgba(255,255,255,0.04);
-  cursor:pointer;align-items:center;justify-content:center
-}
-.hamburgerLines{display:grid;gap:4px}
-.hamburgerLines span{width:18px;height:2px;border-radius:999px;background:rgba(245,245,245,0.92);display:block}
-.mobileMenu{
-  display:none;margin:0.65rem 0 0.95rem;padding:0.85rem;
-  border-radius:16px;background:rgba(5,5,9,0.92);
-  border:1px solid rgba(255,255,255,0.10);box-shadow:var(--shadow)
-}
-.mobileMenu a{display:flex;align-items:center;justify-content:space-between;padding:0.7rem 0.75rem;border-radius:12px}
-.mobileMenu a:hover{background:rgba(255,255,255,0.05)}
-.mobileMenuDivider{height:1px;background:rgba(255,255,255,0.08);margin:0.55rem 0}
-.mobileMenuCta{
-  display:flex;justify-content:center;padding:0.75rem 0.85rem;border-radius:14px;
-  background:linear-gradient(135deg, rgba(231,220,198,0.96), rgba(231,220,198,0.82));
-  border:1px solid rgba(0,0,0,0.18);
-  font-weight:700;color:#0a0a0b !important;
-  box-shadow:0 16px 40px rgba(0,0,0,0.35)
-}
-
-/* Header responsive behavior is handled by lo.js and the header patch at the end of this file. */
-
-/* Mobile menu open state */
-.mobileMenu[data-open="1"]{display:block}
-
-
-/* Mobile menu language block */
-.mobileLangBlock{display:grid;gap:0.55rem;padding:0.35rem 0}
-.mobileLangTitle{font-size:0.78rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
-.mobileLangList{display:flex;flex-wrap:wrap;gap:0.5rem}
-.mobileLangBtn{border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.04);color:var(--text);padding:0.45rem 0.65rem;border-radius:999px;cursor:pointer;font:inherit;font-size:0.88rem}
-.mobileLangBtn[aria-pressed="true"]{border-color:rgba(229,9,20,0.55);box-shadow:0 0 0 1px rgba(229,9,20,0.25)}
-
-main{padding-bottom:2.2rem}
-section{padding:3.4rem 0}
-.eyebrow{text-transform:uppercase;letter-spacing:0.24em;font-size:0.7rem;color:var(--muted);margin-bottom:0.75rem}
-.hero{padding-top:2.2rem}
-.heroGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2.4rem;align-items:center}
-.heroTitle{font-size:clamp(2.35rem,3.2vw + 1rem,3.55rem);line-height:1.05;margin:0 0 0.75rem}
-.heroHighlight{background:linear-gradient(to right, rgba(231,220,198,0.96), rgba(252,252,253,0.92));-webkit-background-clip:text;background-clip:text;color:transparent}
-.heroSubtitle{font-size:1.05rem;color:var(--muted);max-width:38rem;line-height:1.65;white-space:pre-line}
-.heroPills{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:0.6rem}
-.heroPill{border-radius:999px;padding:0.3rem 0.8rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);font-size:0.75rem;color:var(--muted)}
-.heroActions{margin-top:1.9rem;display:flex;flex-wrap:wrap;gap:0.9rem;align-items:center}
-.btn{
-  border-radius:999px;padding:0.8rem 1.25rem;border:none;outline:none;font-weight:800;
-  cursor:pointer;font-size:0.95rem;display:inline-flex;align-items:center;gap:0.45rem;white-space:nowrap
-}
-.btnPrimary{background:linear-gradient(135deg, rgba(231,220,198,0.96), rgba(231,220,198,0.82));color:#07070b;box-shadow:0 18px 45px rgba(0,0,0,0.45);border:1px solid rgba(0,0,0,0.18)}
-.btnSecondary{background:rgba(255,255,255,0.02);color:var(--muted);border:1px solid rgba(255,255,255,0.12)}
-.heroNote{margin-top:1.05rem;font-size:0.82rem;color:var(--muted);line-height:1.6}
-.heroMediaCard{
-  border-radius:32px;overflow:hidden;background:radial-gradient(circle at top left,#ff4949,#050509 52%);
-  box-shadow:var(--shadow);position:relative;min-height:300px;border:1px solid rgba(255,255,255,0.10)
-}
-.heroMediaCard video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);filter:saturate(1.06) contrast(1.05)}
-.heroBadge{
-  position:absolute;bottom:1.15rem;left:1.25rem;right:1.25rem;background:rgba(5,5,9,0.78);
-  padding:0.55rem 0.85rem;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:0.6rem;
-  border:1px solid rgba(255,255,255,0.16);font-size:0.75rem
-}
-.heroBadgeDot{width:9px;height:9px;border-radius:999px;background:#4ade80;box-shadow:0 0 12px rgba(74,222,128,0.9)}
-.sectionTitle{font-size:1.75rem;margin:0 0 0.4rem}
-.sectionSubtitle{font-size:0.95rem;color:var(--muted);max-width:52rem;margin:0}
-.card{
-  background:radial-gradient(circle at top left,#151520,#050509 55%);
-  border-radius:var(--radius);border:1px solid var(--border);padding:1.3rem;box-shadow:var(--shadow)
-}
-
-/* Allow popovers (calendar) to escape cards without being clipped */
-.formCard{overflow:visible}
-.formCard::before,.formCard::after{border-radius:var(--radius)}
-.formCard{isolation:isolate}
-
-.carbonPanel{
-  position:relative;
-  /* create a single stacking context so popovers can sit above all card content */
-  isolation:isolate;
-}
-.carbonPanel::before{
-  content:"";
-  position:absolute; inset:0;
-  display:none; /* carbon motif removed from panels */
-}
-
-.carbonPanel::after{
-  content:"";
-  position:absolute;inset:0;
-  background:radial-gradient(900px 500px at 25% 20%, rgba(231,220,198,0.10), rgba(0,0,0,0) 55%),
-             linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.22));
-  opacity:1;
-  pointer-events:none;
-  z-index:-1;
-}
-
-/* Ensure calendar popovers are not clipped by carbon panel on the form */
-.carbonPanel.formCard{overflow:visible !important;}
-/* Keep carbon overlay rounded even when overflow is visible */
-.carbonPanel.formCard::before,
-.carbonPanel.formCard::after{border-radius:var(--radius);}
-
-.carbonPanelTight::before{opacity:0.18;background-size:220px 220px;}
-
-.carbonDark::before{
-  opacity:0.22;
-  background-size:240px 240px;
-  mix-blend-mode:overlay;
-  filter:contrast(1.35) brightness(0.55);
-}
-.carbonDark::after{
-  background:
-    radial-gradient(900px 500px at 18% 18%, rgba(0,0,0,0.35), rgba(0,0,0,0) 58%),
-    linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.34));
-}
-.pickupFrame{margin-bottom:1.25rem;padding:1.05rem;border-radius:18px;border:1px solid rgba(231,220,198,0.14);}
-.pricingGrid{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
-.pricingCard h3{margin:0 0 0.25rem;font-size:1.05rem}
-.pricingPrice{display:flex;align-items:baseline;gap:0.2rem;margin:0.35rem 0 0.45rem}
-.pricingPrice span:first-child{font-size:1.55rem;font-weight:900}
-.pricingKm{font-size:0.82rem;color:var(--muted)}
-.pricingTag{display:inline-block;margin-top:0.35rem;font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:999px;background:var(--accentSoft);color:#ffb4b4}
-@media (hover:hover) and (min-width: 980px){
-  .pricingCard{cursor:pointer;transition:transform 0.18s, border-color 0.18s, box-shadow 0.18s, background 0.18s}
-  .pricingCard:hover{
-    transform:translateY(-6px) scale(1.03);
-    border-color:rgba(229,9,20,0.55);
-    box-shadow:0 22px 60px rgba(229,9,20,0.10), var(--shadow);
-    background:radial-gradient(circle at top left, rgba(229,9,20,0.18), #050509 58%);
-  }
-  .pricingCard:hover .pricingTag{
-    background:rgba(229,9,20,0.24);
-    color:#ffd1d1;
-  }
-}
-
-.pricingNote{font-size:0.8rem;color:var(--muted);margin-top:1.25rem}
-.requestLayout{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2rem}
-.ctaRow{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.75rem}
-.ctaBtn{
-  border-radius:14px;padding:0.75rem 1rem;border:1px solid rgba(255,255,255,0.12);
-  background:rgba(255,255,255,0.03);color:var(--text);cursor:pointer;font-weight:850;
-  display:inline-flex;gap:0.5rem;align-items:center
-}
-.ctaBtnPrimary{background:rgba(229,9,20,0.14);border-color:rgba(229,9,20,0.30)}
-.socialRow{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.85rem}
-.socialBtn{
-  border-radius:999px;padding:0.55rem 0.85rem;border:1px solid rgba(255,255,255,0.12);
-  background:rgba(255,255,255,0.03);color:var(--text);cursor:pointer;font-weight:850;
-  display:inline-flex;gap:0.45rem;align-items:center;font-size:0.88rem
-}
-.socialBtn:hover{background:rgba(255,255,255,0.06)}
-.socialBtn svg{width:18px;height:18px;display:block}
-.bookingForm{display:grid;gap:0.75rem;font-size:0.9rem}
-.fieldGroup{display:flex;flex-direction:column;gap:0.25rem}
-label{font-size:0.8rem;color:var(--muted)}
-input,select,textarea{
-  border-radius:10px;border:1px solid var(--border);background:rgba(10,10,18,0.9);
-  padding:0.55rem 0.7rem;color:var(--text);font-family:inherit;font-size:0.95rem;outline:none
-}
-input:focus,select:focus,textarea:focus{border-color:rgba(245,245,245,0.22);box-shadow:0 0 0 1px rgba(245,245,245,0.12)}
-textarea{min-height:90px;resize:vertical}
-.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0.75rem}
-.span-4{grid-column:span 4}
-.span-6{grid-column:span 6}
-.span-12{grid-column:span 12}
-@media(max-width:980px){
-  .heroGrid{grid-template-columns:1fr}
-  .heroMediaCard{max-width:640px;margin:0 auto}
-  .span-md-6{grid-column:span 6}
-  .span-md-12{grid-column:span 12}
-}
-@media(max-width:760px){
-  .navLinks{display:none}
-  .hamburger{display:inline-flex}
-  .container{padding:0 1rem}
-}
-@media(max-width:560px){
-  .pricingGrid{grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);grid-template-columns:unset;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:0.75rem}
-  .pricingCard{scroll-snap-align:start}
-  .span-sm-12{grid-column:span 12}
-}
-/* Calendar popover */
-.calWrap{position:relative;z-index:50;}
-.calPopup{
-  position:fixed;top:0;left:0;z-index: 2147483647;
-  width:min(320px, 92vw);
-  padding:0.85rem;border-radius:16px;
-  background:#050509;isolation:isolate;
-  border:1px solid rgba(255,255,255,0.10);
-  box-shadow:var(--shadow);
-  display:none;
-  pointer-events:auto;
-}
-.calPopup.open{display:block}
-.calHeader{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;margin-bottom:0.65rem}
-.calHeaderTitle{font-weight:900;text-transform:capitalize}
-.calNavGroup{display:flex;gap:0.35rem;align-items:center}
-.calNavBtn{
-  border:1px solid rgba(255,255,255,0.12);
-  background:rgba(255,255,255,0.03);
-  color:var(--text);
-  border-radius:10px;
-  padding:0.35rem 0.55rem;
-  cursor:pointer;
-  font-weight:900
-}
-.calWeekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:0.35rem;font-size:0.72rem;color:var(--muted);margin-bottom:0.35rem}
-.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:0.35rem}
-.calDay{
-  width:100%;
-  aspect-ratio:1/1;
-  border-radius:12px;
-  border:1px solid rgba(255,255,255,0.08);
-  background:rgba(255,255,255,0.03);
-  color:var(--text);
-  cursor:pointer;
-  font-weight:850;
-  font-size:0.85rem
-}
-.calDay:hover{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.05)}
-.calDayOff{opacity:0;pointer-events:none;border-color:transparent;background:transparent}
-.calDayDisabled{opacity:0.35;cursor:not-allowed}
-.calDaySelected{
-  border-color:rgba(229,9,20,0.65);
-  box-shadow:0 0 0 1px rgba(229,9,20,0.25);
-  background:rgba(229,9,20,0.14)
-}
-/* Contact map */
-.contactGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:1.2rem;margin-top:1.2rem;align-items:stretch}
-
-@media(max-width:1100px){
-  .contactGrid{grid-template-columns:1fr}
-  .mapFrame{min-height:320px}
-}
-.mapCard{padding:0.85rem}
-.mapFrame{width:100%;height:100%;min-height:340px;border:0;border-radius:14px}
-.contactList{list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.5rem}
-.contactList li{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.55rem 0.65rem;border-radius:12px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.07)}
-.contactList li span{color:var(--muted);font-size:0.82rem}
-footer{border-top:1px solid rgba(255,255,255,0.08);padding:1.5rem 0;font-size:0.78rem;color:var(--muted)}
-.footerInner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-
-
-/* ===== Luxury refresh ===== */
-:root{
-  --bg:#07070a;
-  --surface:rgba(12,12,16,0.78);
-  --surface2:rgba(12,12,16,0.92);
-  --text:#f3f1ee;
-  --muted:rgba(243,241,238,0.70);
-  --border:rgba(243,241,238,0.12);
-  --radius:16px;
-  --shadow:0 14px 42px rgba(0,0,0,0.40);
-  --accent:#b1121d;      /* champagne */
-  --accent2:#8b0f14;     /* deep red */
-  font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-body{
-  background:
-    radial-gradient(1000px 600px at 20% -10%, rgba(200,183,155,0.12), transparent 55%),
-    radial-gradient(900px 520px at 85% 0%, rgba(139,15,20,0.10), transparent 55%),
-    var(--bg);
-  color:var(--text);
-}
-header{
-  background:linear-gradient(to bottom, rgba(7,7,10,0.92), rgba(7,7,10,0.74), transparent);
-  border-bottom:1px solid rgba(243,241,238,0.06);
-}
-.navInner{padding:0.55rem 0;}
-.navLinks a{color:rgba(243,241,238,0.86);font-weight:500;letter-spacing:0.01em}
-.navLinks a:hover{color:var(--text)}
-.navCta{
-  background:transparent;
-  border:1px solid rgba(200,183,155,0.75);
-  color:rgba(243,241,238,0.92);
-  box-shadow:none;
-  font-weight:600;
-}
-.navCta:hover{background:rgba(200,183,155,0.12)}
-
-.langPicker, .flagBtn{display:none !important;} /* replaced by langSelect */
-
-.langSelect{position:relative;display:inline-flex;align-items:center}
-.langToggle{
-  display:inline-flex;align-items:center;gap:0.45rem;
-  padding:0.5rem 0.75rem;border-radius:999px;
-  border:1px solid rgba(243,241,238,0.16);
-  background:rgba(243,241,238,0.03);
-  color:rgba(243,241,238,0.86);
-  cursor:pointer;font-size:0.85rem;letter-spacing:0.08em;
-}
-.langToggle:hover{background:rgba(243,241,238,0.06)}
-.langChevron{font-size:0.9rem;opacity:0.8}
-.langMenu{
-  position:absolute;right:0;top:calc(100% + 0.55rem);
-  min-width:190px;
-  background:rgba(7,7,10,0.92);
-  border:1px solid rgba(243,241,238,0.14);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  padding:0.4rem;
-  backdrop-filter:blur(10px);
-}
-.langOption{
-  width:100%;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0.65rem 0.75rem;border-radius:12px;
-  background:transparent;border:none;
-  color:rgba(243,241,238,0.92);
-  cursor:pointer;font-size:0.92rem;
-}
-.langOption:hover{background:rgba(243,241,238,0.06)}
-.langOption[aria-current="true"]{background:rgba(200,183,155,0.10);border:1px solid rgba(200,183,155,0.22)}
-
-.hamburger{border:1px solid rgba(243,241,238,0.16);background:rgba(243,241,238,0.03)}
-.hamburger:hover{background:rgba(243,241,238,0.06)}
-.hamburgerLines span{background:rgba(243,241,238,0.88)}
-
-h1,h2,h3,.sectionTitle,.heroTitle{font-family:"Cormorant Garamond",serif;letter-spacing:0.02em}
-.heroTitle{font-weight:600}
-.heroHighlight{background:linear-gradient(to right, rgba(231,220,198,0.96), rgba(252,252,253,0.92));-webkit-background-clip:text;background-clip:text;color:transparent}
-.heroSubtitle{max-width:54ch;color:var(--muted);font-size:1.05rem;line-height:1.7}
-.heroPills{gap:0.6rem;margin-top:1.25rem}
-.heroPill{
-  border-radius:999px;
-  border:1px solid rgba(243,241,238,0.12);
-  background:rgba(243,241,238,0.02);
-  color:rgba(243,241,238,0.78);
-  font-weight:500;
-  letter-spacing:0.02em;
-}
-.heroActions{gap:0.85rem;margin-top:1.35rem}
-
-.btn{
-  border-radius:999px;
-  padding:0.9rem 1.35rem;
-  font-weight:600;
-  letter-spacing:0.04em;
-}
-.btnPrimary{
-  background:var(--accent);
-  color:#0b0b0c;
-  box-shadow:none;
-}
-.btnPrimary:hover{filter:brightness(1.04)}
-.btnSecondary{
-  background:transparent;
-  border:1px solid rgba(243,241,238,0.18);
-  color:rgba(243,241,238,0.88);
-}
-.btnSecondary:hover{background:rgba(243,241,238,0.05)}
-.heroNote{color:rgba(243,241,238,0.60)}
-.card{
-  background:rgba(12,12,16,0.62);
-  border:1px solid rgba(243,241,238,0.10);
-  box-shadow:none;
-}
-.pricingCard:hover{
-  transform:none;
-  border-color:rgba(200,183,155,0.28);
-}
-.pricingCard::before{display:none}
-.pricingCardPrice{color:var(--accent)}
-.pricingNote{color:rgba(243,241,238,0.62)}
-
-.sectionTitle{font-size:2.25rem;font-weight:600}
-.sectionSubtitle{max-width:70ch;color:var(--muted);line-height:1.8}
-
-.ctaRow{gap:0.6rem}
-.ctaBtn{
-  background:transparent;
-  border:1px solid rgba(243,241,238,0.16);
-  color:rgba(243,241,238,0.86);
-  font-weight:500;
-}
-.ctaBtn:hover{background:rgba(243,241,238,0.05)}
-/* remove emoji spacing if present */
-.ctaBtn svg{display:block}
-
-.contactList li{border-bottom:1px solid rgba(243,241,238,0.08)}
-footer{border-top:1px solid rgba(243,241,238,0.06)}
-
-
-/* --- Luxury refresh: supercar accents + full-bleed imagery --- */
-.heroHighlight{background:linear-gradient(to right, rgba(231,220,198,0.96), rgba(252,252,253,0.92));-webkit-background-clip:text;background-clip:text;color:transparent}
-header{
-  border-bottom:1px solid rgba(255,255,255,0.06);
-}
-.titaniumDivider{
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(252,252,253,0.12),rgba(231,220,198,0.24),rgba(252,252,253,0.10),transparent);
-}
-.carbon{position:relative;isolation:isolate;}
-/* Carbon accents (supercar touch) */
-:root{ --carbonScale: 420px; }
-
-header{position:sticky}
-header{isolation:isolate;}
-header::before{
-  content:"";
-  position:absolute; inset:0;
-  background-image: var(--carbonImage);
-  background-size: var(--carbonScale) var(--carbonScale);
-  background-position: center;
-  opacity:0.10;
-  mix-blend-mode:overlay;
-  pointer-events:none;
-  z-index:0;
-}
-header > .container{position:relative; z-index:1;}
-
-@supports not (mix-blend-mode: overlay){
-  header::before{opacity:0.06;}
-}
-
-.card{
-  position:relative;
-  overflow:hidden;
-}
-.card::before{
-  content:"";
-  position:absolute; inset:0;
-  display:none; /* carbon motif removed from panels */
-}
-
-.card > *{position:relative; z-index:1;}
-@supports not (mix-blend-mode: overlay){
-  .card::before{opacity:0.09;}
-}
-
-/* Titanium divider refinement */
-.sectionTitle::after{
-  content:"";
-  display:block;
-  width:72px;height:1px;
-  margin-top:0.9rem;
-  background:linear-gradient(90deg, rgba(231,220,198,0.75), rgba(176,176,186,0.55), rgba(231,220,198,0.05));
-}
-
-
-/* Full-bleed showcase */
-.showcase{padding:0;margin:0;}
-.mediaFull{position:relative;min-height:92vh;overflow:hidden;}
-.mediaFull::after{content:"";position:absolute;inset:0;background:none;opacity:0;pointer-events:none;z-index:1}
-.mediaOverlay{
-  position:absolute;inset:0;
-  display:flex;align-items:flex-end;
-  background:none;
-  padding:3.2rem 0;
-}
-
-.mediaFull > img{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  object-fit:cover;
-  border-radius:0;border:none;box-shadow:none;
-  filter:none;
-;
-  z-index:0
-}
-.mediaOverlay{
-  position:absolute;inset:0;
-  display:flex;align-items:flex-end;
-  background:linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.00) 45%, rgba(0,0,0,0.48) 70%, rgba(0,0,0,0.90) 100%);
-  padding:3.2rem 0;
-}
-.mediaCaption{max-width:46rem;}
-.mediaTitle{
-  font-family:"Cormorant Garamond", serif;
-  font-weight:600;
-  font-size:clamp(1.9rem,2.2vw + 1rem,2.6rem);
-  line-height:1.05;
-  margin:0.35rem 0 0.85rem;
-  letter-spacing:0.02em;
-}
-.mediaBody{color:rgba(255,255,255,0.80);max-width:40rem;margin:0 0 1.2rem;}
-@media (max-width: 820px){
-  .mediaFull{min-height:82vh;}
-  .mediaOverlay{padding:2.4rem 0;}
-  .mediaTitle{letter-spacing:0.01em;}
-}
-@media (max-width: 560px){
-  .mediaFull{min-height:88vh;}
-  .mediaBody{font-size:0.98rem;}
-}
-@media (max-width: 760px){
-  /* Mobile colour tuning: keep primary readable on champagne */
-  .btnPrimary{background:linear-gradient(135deg, rgba(231,220,198,0.96), rgba(231,220,198,0.82));color:#07070b;border:1px solid rgba(0,0,0,0.18)}
-  .btnPrimary:hover{filter:brightness(1.02)}
-  .heroBadge{background:rgba(231,220,198,0.06);border-color:rgba(231,220,198,0.18)}
-  .heroPill{background:rgba(231,220,198,0.06);border-color:rgba(231,220,198,0.14)}
-  .langMenu{background:rgba(7,7,10,0.96)}
-}
-
-
-/* Buttons: titanium primary, discreet secondary */
-.btnPrimary{
-  background:linear-gradient(135deg, rgba(252,252,253,0.92), rgba(194,194,204,0.80));
-  color:#0a0a0b;
-  border:1px solid rgba(255,255,255,0.10);
-  box-shadow:0 10px 30px rgba(0,0,0,0.25);
-}
-.btnPrimary:hover{filter:brightness(1.02);}
-.btnGhost{
-  background:transparent;
-  color:rgba(255,255,255,0.88);
-  border:1px solid rgba(231,220,198,0.22);
-}
-.btnGhost:hover{border-color:rgba(231,220,198,0.35);}
-
-/* Cards: less frame-y, more precision */
-.card{
-  border:1px solid rgba(231,220,198,0.12);
-  box-shadow:0 14px 40px rgba(0,0,0,0.30);
-}
-.pricingCard{
-  border:1px solid rgba(231,220,198,0.12);
-}
-@media (hover:hover) and (min-width: 980px){
-  .pricingCard:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(0,0,0,0.36);}
-}
-
-
-.btnSecondary{background:transparent;color:rgba(255,255,255,0.88);border:1px solid rgba(231,220,198,0.22);} .btnSecondary:hover{border-color:rgba(231,220,198,0.35);} 
-
-body{position:relative;}
-body::before{
-  content:"";
-  position:fixed; inset:0;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(231,220,198,0.06), transparent 55%),
-    radial-gradient(circle at 80% 30%, rgba(177,18,29,0.04), transparent 60%),
-    radial-gradient(circle at 40% 90%, rgba(255,255,255,0.03), transparent 55%);
-  pointer-events:none;
-  z-index:-10;
-}
-
-
-.requestCardHeader{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
-  padding-bottom:0.9rem;margin-bottom:0.9rem;
-  border-bottom:1px solid rgba(252,252,253,0.08);
-}
-
-/* === Luxury Supercar Override v3 === */
-.heroMediaCard{display:none;}
-@media (min-width: 980px){
-  .heroMediaCard{display:block;}
-}
-/*.heroMediaCard { height: 600px; }*/
-.heroPhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 55%;
-  display: block;
-  border-radius: 16px;
-}
-@media (min-width: 980px){
-  .heroGrid{grid-template-columns:1.15fr 0.85fr !important;}
-}
-
-.heroPills{gap:0.5rem !important;}
-
-/* Typography */
-:root{
-  --font-sans:"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif:"Cormorant Garamond", serif;
-  font-family: var(--font-sans) !important;
-  --accent: var(--champagne) !important; /* use champagne as primary accent */
-  --scarlet:#b1121d; /* keep red only as micro-accent */
-}
-body{font-family:var(--font-sans) !important;}
-h1,h2,h3,.heroTitle,.sectionTitle,.mediaTitle{font-family:var(--font-serif) !important; letter-spacing:0.01em;}
-.heroHighlight{background:none !important; color:var(--champagne) !important; text-shadow:none !important;}
-
-/* Buttons and CTAs */
-.btnPrimary, .navCta, .mobileMenuCta{
-  background:linear-gradient(135deg, rgba(231,220,198,0.95), rgba(252,252,253,0.92)) !important;
-  color:#0b0b10 !important;
-  box-shadow:0 18px 55px rgba(0,0,0,0.40) !important;
-  border:1px solid rgba(231,220,198,0.28) !important;
-}
-.btnPrimary:hover, .navCta:hover, .mobileMenuCta:hover{
-  filter:brightness(1.02) contrast(1.02);
-}
-.btnSecondary{
-  border:1px solid rgba(231,220,198,0.18) !important;
-  background:rgba(7,7,10,0.25) !important;
-  color:rgba(243,241,238,0.88) !important;
-}
-.ctaBtnPrimary{
-  background:linear-gradient(135deg, rgba(231,220,198,0.95), rgba(252,252,253,0.92)) !important;
-  color:#0b0b10 !important;
-  border:1px solid rgba(231,220,198,0.26) !important;
-  box-shadow:0 16px 45px rgba(0,0,0,0.35) !important;
-}
-.ctaBtn{
-  border:1px solid rgba(231,220,198,0.16) !important;
-}
-
-/* Remove “startup hover” feel */
-@media (hover:hover){
-  .pricingCard:hover{
-    transform:none !important;
-    border-color:rgba(231,220,198,0.22) !important;
-    box-shadow:var(--shadow) !important;
-    background:rgba(7,7,10,0.35) !important;
-  }
-}
-
-/* Carbon fiber visibility fix */
-.mediaFull{position:relative;}
-.mediaFull::after{
-  opacity:0.34 !important;
-  mix-blend-mode:multiply !important; /* more visible than overlay */
-  background-size:360px 360px, 18px 18px, 18px 18px !important;
-  filter:contrast(1.25) saturate(0.90) !important;
-}
-.mediaOverlay{
-  background:linear-gradient(180deg,
-    rgba(0,0,0,0.00) 0%,
-    rgba(0,0,0,0.00) 52%,
-    rgba(0,0,0,0.42) 68%,
-    rgba(0,0,0,0.88) 100%) !important;
-}
-
-/* Make the car section unmistakably first impression */
-.showcase .mediaTitle{font-size:clamp(2.4rem, 4.8vw, 4.2rem) !important;}
-.showcase .mediaBody{font-size:1.05rem !important; max-width:46rem;}
-.showcase .mediaCaption{padding-bottom:0.25rem;}
-.mediaFull{min-height:96vh !important;}
-
-/* Header and hamburger refinement */
-.hamburger{
-  width:44px;height:44px !important;
-  border-radius:999px !important;
-  border:1px solid rgba(231,220,198,0.18) !important;
-  background:rgba(7,7,10,0.35) !important;
-}
-.hamburgerLines span{
-  background:rgba(243,241,238,0.92) !important;
-  height:2px !important; width:18px !important;
-}
-.mobileMenu{
-  margin:0.85rem 0 1.2rem !important;
-  padding:0.85rem !important;
-  border-radius:20px !important;
-  background:rgba(7,7,10,0.78) !important;
-  border:1px solid rgba(231,220,198,0.14) !important;
-  backdrop-filter:blur(12px) !important;
-}
-.mobileMenu a:not(.mobileMenuCta){
-  color:rgba(243,241,238,0.92) !important;
-}
-.mobileMenu a span{opacity:0.55 !important;}
-
-
-/* Carbon visibility boost (user feedback) */
-.mediaFull::after{
-  opacity:0.48 !important;
-  mix-blend-mode:soft-light !important;
-  background-size:280px 280px, 18px 18px, 18px 18px !important;
-}
-
-/* Mobile color tuning (more important) */
-@media (max-width: 640px){
-  :root{
-    --bg:#050509;
-    --text:#f3f1ee;
-    --muted:rgba(243,241,238,0.72);
-    --border:rgba(231,220,198,0.14);
-  }
-  .navInner{padding:0.85rem 0 !important;}
-  .navCta{padding:0.48rem 0.82rem !important; font-weight:600 !important;}
-  .btn{padding:0.82rem 1.0rem !important;}
-  .mediaOverlay{padding:2.6rem 0 2.2rem !important;}
-  .mediaFull{min-height:100vh !important;}
-  .hero{padding-top:1.2rem !important;}
-}
-
-
-
-/* Mobile navigation – luxury treatment */
-.hamburger{
-  border:1px solid rgba(231,220,198,0.18);
-  background:linear-gradient(180deg, rgba(231,220,198,0.06), rgba(255,255,255,0.02));
-}
-.hamburgerLines span{background:rgba(231,220,198,0.92);}
-
-.mobileMenu{
-  background:rgba(5,5,9,0.94);
-  border:1px solid rgba(231,220,198,0.14);
-  box-shadow:0 18px 55px rgba(0,0,0,0.55);
-}
-.mobileMenu a{
-  font-family:var(--font-sans);
-  letter-spacing:0.02em;
-}
-.mobileMenuDivider{background:rgba(231,220,198,0.10);}
-
-.mobileMenuCta{
-  background:linear-gradient(180deg, rgba(231,220,198,0.20), rgba(231,220,198,0.10));
-  border:1px solid rgba(231,220,198,0.22);
-  color:rgba(245,245,245,0.96);
-  box-shadow:none;
-  font-weight:600;
-}
-@media (hover:hover){
-  .mobileMenuCta:hover{
-    transform:translateY(-1px);
-    border-color:rgba(231,220,198,0.35);
-    background:linear-gradient(180deg, rgba(231,220,198,0.24), rgba(231,220,198,0.12));
-  }
-}
-
-
-@media (max-width: 820px){
-  /* On small viewports: no empty bands. Image starts at the top, copy follows immediately. */
-  .mediaFull{min-height:0 !important;height:auto !important;}
-  .mediaFull > img{
-    position:relative !important;
-    inset:auto !important;
-    width:100%;
-    height:auto;
-    max-height:72vh;
-    display:block;
-    object-fit:cover;
-    object-position:top center;
-  }
-  .mediaOverlay{
-    position:relative !important;
-    inset:auto !important;
-    align-items:flex-start;
-    padding:1.0rem 0 0 !important;
-    background:none !important;
-  }
-  .mediaCaption{max-width:100%;}
-  .mediaCaptionBox{max-width:92vw;}
-  section.hero{padding-top:1.2rem !important; padding-bottom:1.6rem !important;}
-}
-
-@media (max-width: 460px){
-  .mediaFull{min-height:0 !important;height:auto !important;}
-  .mediaFull > img{max-height:78vh;}
-}
-
-/* Short height (landscape windows): avoid empty gaps, keep content flowing */
-@media (max-height: 560px){
-  .mediaFull{min-height:0 !important;height:auto !important;}
-  .mediaFull > img{
-    position:relative !important;
-    inset:auto !important;
-    width:100%;
-    height:auto;
-    max-height:84vh;
-    display:block;
-    object-fit:cover;
-    object-position:top center;
-  }
-  .mediaOverlay{
-    position:relative !important;
-    inset:auto !important;
-    padding:0.95rem 0 0 !important;
-    background:none !important;
-  }
-  section.hero{padding-top:1.0rem !important; padding-bottom:1.2rem !important;}
-}
-
-/* Mobile menu CTA: always readable */
-.mobileMenuCta{
-  background:linear-gradient(135deg, rgba(231,220,198,0.95), rgba(252,252,253,0.92)) !important;
-  color:#0b0b10 !important;
-  border:1px solid rgba(231,220,198,0.28) !important;
-}
-.mobileMenuCta:hover{color:#0b0b10 !important;}
-.mobileMenuCta:link, .mobileMenuCta:visited, .mobileMenuCta:active, .mobileMenuCta:focus{color:#0b0b10 !important;}
-
-
-/* Rates: mobile shows all in a single horizontal row with scrollbar */
-@media (max-width: 760px){
-  .pricingGrid{
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    overflow-x:auto !important;
-    -webkit-overflow-scrolling:touch !important;
-    scroll-snap-type:x mandatory !important;
-    gap:1rem !important;
-    padding-bottom:0.85rem !important;
-  }
-  .pricingCard{
-    flex:0 0 clamp(120px, 10vw, 280px) !important; 
-    scroll-snap-align:start !important;
-  }
-}
-
-/* footer links */
-.footerInner{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
-.footerRight{display:flex;justify-content:flex-end;gap:16px;flex-wrap:wrap}
-.footerRight a{color:var(--muted);text-decoration:none}
-.footerRight a:hover{color:var(--text)}
-@media (max-width: 760px){
-  .footerInner{grid-template-columns:1fr;gap:10px;text-align:center}
-  .footerRight{justify-content:center}
-}
-
-/* SHOWCASE FULLSCREEN OVERRIDE: image or video always fills viewport */
-.mediaFull{
-  height: 100vh !important;
-  min-height: 100vh !important;
-
-  height: 100svh !important;
-  min-height: 100svh !important;
-
-  overflow: hidden !important;
-}
-
-.mediaFull > img,
-.mediaFull > video{
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-
-  object-fit: cover !important;
-  object-position: center center !important;
-
-  max-height: none !important;
-  display: block !important;
-}
-
-/* Journal page */
-.blogHero{padding-top:2.2rem}
-.blogGrid{margin-top:2rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.2rem}
-.blogCard{grid-column:span 6;display:grid;grid-template-columns:170px 1fr;gap:1rem;align-items:stretch;cursor:pointer}
-.blogThumb{width:100%;height:100%;min-height:150px;border-radius:16px;object-fit:cover;border:1px solid rgba(231,220,198,0.14)}
-.blogMeta{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;color:var(--muted);font-size:0.82rem}
-.blogPill{display:inline-flex;align-items:center;gap:0.35rem;border-radius:999px;padding:0.18rem 0.6rem;background:rgba(231,220,198,0.06);border:1px solid rgba(231,220,198,0.12);color:rgba(243,241,238,0.78)}
-.blogTitle{margin:0.35rem 0 0.35rem;font-size:1.15rem;line-height:1.25}
-.blogExcerpt{margin:0;color:var(--muted);font-size:0.95rem;line-height:1.65}
-.blogRead{margin-top:0.85rem;display:inline-flex;align-items:center;gap:0.45rem;font-weight:800;color:rgba(243,241,238,0.92)}
-.blogRead span{color:var(--champagne)}
-.blogCard:focus{outline:none;box-shadow:0 0 0 2px rgba(231,220,198,0.28)}
-.blogCardInner{display:flex;flex-direction:column;justify-content:space-between}
-.blogCTA{margin-top:2rem;display:flex;flex-wrap:wrap;gap:0.9rem;align-items:center}
-.pricingNote{margin-top:1.25rem;font-size:0.85rem;color:rgba(243,241,238,0.62);line-height:1.7}
-
-@media(max-width:980px){
-  .blogCard{grid-column:span 12}
-}
-
-/* Mobile readability: photo + overlapping glass text panel */
-@media(max-width:560px){
-  .blogCard{grid-template-columns:1fr;padding:0;overflow:hidden}
-  .blogThumb{min-height:230px;border-radius:0;border:none;filter:brightness(0.72) contrast(1.03) saturate(1.02)}
-  .blogCardInner{
-    margin-top:-3.2rem;
-    position:relative;
-    padding:1.05rem 1.1rem 1.1rem;
-    background:rgba(5,5,9,0.90);
-    border-top:1px solid rgba(231,220,198,0.12);
-    border-radius:22px 22px 16px 16px;
-    box-shadow:0 -10px 40px rgba(0,0,0,0.55)
-  }
-  .blogMeta{color:rgba(243,241,238,0.70)}
-  .blogExcerpt{color:rgba(243,241,238,0.74)}
-}
-
-
-
-/* ===== Shared components added for philosophy, experiences, locations, pricing gallery ===== */
-.footerLeft{align-self:center}
-.footerCenter{align-self:center;justify-self:center}
-
-.cardTop{display:flex;flex-direction:column;gap:0.35rem}
-.cardTitle{font-family:"Cormorant Garamond",serif;font-size:1.4rem;letter-spacing:0.02em}
-.cardDesc{color:var(--muted);line-height:1.65;font-size:0.98rem}
-.mediaSubtitle{color:var(--muted);max-width:70ch;line-height:1.75;font-size:1.05rem;margin:0.55rem 0 0}
-
-.pageHero{padding-top:2.2rem}
-.pageIntro{max-width:52rem}
-.pageProse p{margin:0 0 1rem;line-height:1.75}
-.pageProse p:last-child{margin-bottom:0}
-.inlineMedia{border-radius:18px;overflow:hidden;border:1px solid rgba(231,220,194,0.16)}
-.inlineMedia img{display:block;width:100%;height:auto}
-.figureCaption{color:var(--muted);font-size:0.9rem;margin-top:0.55rem}
-.bulletList{margin:0;padding-left:1.1rem;color:var(--text)}
-.bulletList li{margin:0.35rem 0}
-.quotePanel{padding:1.2rem 1.25rem;border-radius:18px;border:1px solid rgba(231,220,194,0.16);background:rgba(16,16,16,0.62)}
-.quotePanel p{margin:0;color:var(--text);font-style:italic;line-height:1.7}
-.quotePanel .byline{margin-top:0.6rem;color:var(--muted);font-style:normal;font-size:0.92rem}
-.heroQuote{margin:1.2rem 0 0;max-width:54rem;color:rgba(243,241,238,0.86);font-style:italic;line-height:1.7;font-size:1.1rem}
-
-/* Locations */
-.locTitleRow{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:baseline}
-.locTitleRow h2,#otherTitle{font-size:1.17em}
-.locPill{display:inline-flex;align-items:center;gap:0.4rem;border-radius:999px;padding:0.22rem 0.65rem;background:rgba(243,241,238,0.02);border:1px solid rgba(243,241,238,0.12);color:rgba(243,241,238,0.78);font-size:0.82rem;font-weight:500}
-.locNote{margin:0.65rem 0 0;color:var(--muted);line-height:1.55}
-.locMarker{margin-left:.12rem;font-size:.72em;vertical-align:super;color:var(--muted);font-weight:700}
-.locPickupFootnotes{white-space:pre-line;line-height:1.6}
-
-.locList{margin:0.75rem 0 0;padding-left:1.05rem;color:rgba(243,241,238,0.92)}
-.locList li{margin:0.35rem 0}
-.locLink{text-decoration:underline;text-decoration-color:rgba(243,241,238,0.22);text-underline-offset:3px}
-.locLink:hover{text-decoration-color:rgba(231,220,198,0.78)}
-.btnRow{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem}
-
-/* Pricing: gallery and table wrapper */
-.price{font-weight:900}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:1.2rem}
-@media (max-width: 860px){ .grid2{grid-template-columns:1fr} }
-.carRow{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.9rem 0;border-top:1px solid rgba(231,220,198,0.12)}
-.carRow:first-of-type{border-top:0}
-.carName{font-weight:900}
-.pill{display:inline-flex;align-items:center;gap:0.4rem;padding:0.28rem 0.65rem;border-radius:999px;border:1px solid rgba(231,220,198,0.18);background:rgba(255,255,255,0.03);color:var(--text);font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase}
-.model{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:22px;border:1px solid rgba(255,255,255,0.10)}
-
-.gallery{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.85rem}
-.gItem{padding:0;border:none;background:transparent;cursor:pointer}
-.gItem img{width:100%;height:170px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,0.10);transition:transform .18s ease, border-color .18s ease}
-.gItem:hover img{transform:translateY(-2px);border-color:rgba(255,255,255,0.18)}
-@media (max-width: 760px){ .gItem img{height:210px} }
-
-.tableWrap{overflow:auto;border-radius:16px;border:1px solid rgba(231,220,198,0.12);position:relative;-webkit-overflow-scrolling:touch}
-.tableWrap table{min-width:720px;border-collapse:separate;border-spacing:0}
-.tableWrap thead th{position:sticky;top:0;background:rgba(7,7,10,0.92);backdrop-filter:blur(10px);z-index:3}
-.tableWrap th:first-child,.tableWrap td:first-child{position:sticky;left:0;background:rgba(7,7,10,0.92);z-index:2}
-.tableWrap thead th:first-child{z-index:4}
-.tableWrap td:first-child{border-right:1px solid rgba(231,220,198,0.12)}
-@media (max-width: 760px){ .tableWrap th, .tableWrap td{padding:0.65rem 0.55rem} .tableWrap table{font-size:0.90rem} }
-.tableWrap::after{
-  content:none;
-  display:none;
-}
-
-.lightbox{position:fixed;inset:0;display:none;z-index:200}
-.lightbox.open{display:block}
-.lbBackdrop{position:absolute;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px)}
-.lbPanel{position:absolute;inset:0;display:grid;place-items:center;padding:1rem}
-.lbFigure{margin:0;max-width:min(980px,92vw);width:100%}
-.lbFigure img{width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,0.12)}
-.lbCap{margin-top:0.75rem;color:var(--muted);font-size:0.9rem;text-align:center}
-.lbClose{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#fff;font-size:18px;cursor:pointer}
-.lbNav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#fff;font-size:20px;cursor:pointer}
-.lbPrev{left:1rem}
-.lbNext{right:1rem}
-@media (max-width:560px){ .lbPrev{left:0.55rem} .lbNext{right:0.55rem} .lbNav{width:46px;height:46px} }
-
-
-/* ===== Header priority navigation patch =====
-   Ensures links never overlap the brand.
-   Driven by lo.js via:
-   - data-lo-hidden on individual items
-   - header[data-burger] and header[data-brand-wrap]
-*/
-
-.navInner{min-width:0;justify-content:flex-start;overflow:visible}
-.brand{flex:0 0 auto;min-width:0}
-.navRight{margin-left:auto;flex:0 0 auto;min-width:0;overflow:visible}
-
-/* Critical: do not allow the nav cluster to shrink and let its children spill over the brand.
-   If it does not fit, lo.js will hide low priority items instead. */
-.navLinks{flex:0 0 auto;width:max-content;white-space:nowrap;overflow:hidden}
-.navLinks a{white-space:nowrap}
-
-.navLinks a[data-lo-hidden="1"]{display:none !important}
-.langSelect[data-lo-hidden="1"]{display:none !important}
-
-.brandGold{min-width:0;display:inline-flex;align-items:baseline;gap:0.35em}
-.brandGold .brandWord{display:inline-block}
-
-@media (min-width: 761px){
-  header[data-burger="1"] .hamburger{display:inline-flex !important}
-  header[data-burger="0"] .hamburger{display:none !important}
-}
-
-header[data-brand-wrap="1"] .brandGold{
-  flex-direction:column;
-  align-items:flex-start;
-  gap:0.10em;
-  white-space:normal;
-  line-height:1.05;
-  letter-spacing:0.16em;
-  font-size:clamp(0.96rem, 0.95vw + 0.70rem, 1.14rem);
-}
-header[data-brand-wrap="1"] .brandGold .brandWord1,
-header[data-brand-wrap="1"] .brandGold .brandWord2{display:block}
-
-@media (min-width: 761px){
-  header[data-brand-wrap="1"] .brandIcon{width:52px;height:52px}
-}
-
-@media (max-width: 760px){
-  /* On mobile, language stays in the hamburger menu */
-  .langSelect{display:none !important}
-}
-
-/* Mobile header override: always show Request and language */
-@media (max-width: 760px){
-  .navLinks{display:flex !important;}
-  .navLinks a{display:none !important;}
-  #navRequest{display:inline-flex !important;}
-  #navRequest[data-lo-hidden="1"]{display:inline-flex !important;}
-  .langSelect{display:inline-flex !important;}
-  .langSelect[data-lo-hidden="1"]{display:inline-flex !important;}
-  .hamburger{display:inline-flex !important;}
-  .navRight{gap:0.5rem;}
-  .navCta{padding:0.46rem 0.78rem;font-size:0.82rem;}
-  .langToggle{padding:0.46rem 0.62rem;font-size:0.82rem;}
-}
-
-/* =========================================================
-   Contact + Footer refinement
-   Scope: visual refinement only. Added at the end so it
-   overrides earlier duplicate contact/footer rules safely.
-   ========================================================= */
-
-/* Contact list: cleaner, less bulky, better mobile wrapping */
-.contactList{
-  gap:0.62rem !important;
-}
-
-.contactList li{
-  display:grid !important;
-  grid-template-columns:minmax(86px, 0.34fr) minmax(0, 1fr) !important;
-  align-items:center !important;
-  gap:0.85rem !important;
-  padding:0.72rem 0.82rem !important;
-  border-radius:15px !important;
-  background:rgba(255,255,255,0.025) !important;
-  border:1px solid rgba(231,220,198,0.105) !important;
-  border-bottom:1px solid rgba(231,220,198,0.105) !important;
-}
-
-/* Left labels: Business, Location, E-Mail, Phone, WhatsApp */
-.contactList li > :first-child{
-  justify-self:start !important;
-  color:rgba(243,241,238,0.54) !important;
-  font-size:0.72rem !important;
-  font-weight:500 !important;
-  line-height:1.2 !important;
-  letter-spacing:0.08em !important;
-  text-transform:uppercase !important;
-}
-
-/* Right values: company name, address, email, phone */
-.contactList li > :not(:first-child){
-  justify-self:end !important;
-  min-width:0 !important;
-  max-width:100% !important;
-  color:rgba(243,241,238,0.90) !important;
-  font-size:0.96rem !important;
-  font-weight:500 !important;
-  line-height:1.28 !important;
-  letter-spacing:-0.01em !important;
-  text-align:right !important;
-  overflow-wrap:anywhere !important;
-}
-
-.contactList li > strong{
-  font-weight:600 !important;
-}
-
-.contactList li > a{
-  text-decoration:none !important;
-}
-
-.contactList li > a:hover{
-  color:#fff !important;
-}
-
-/* Social buttons: less chunky, more premium */
-.socialRow{
-  gap:0.55rem 0.65rem !important;
-}
-
-.socialBtn{
-  padding:0.58rem 0.9rem !important;
-  font-size:0.91rem !important;
-  font-weight:600 !important;
-  letter-spacing:0.01em !important;
-  line-height:1 !important;
-  color:rgba(243,241,238,0.88) !important;
-  background:rgba(255,255,255,0.025) !important;
-  border-color:rgba(231,220,198,0.13) !important;
-}
-
-.socialBtn svg{
-  width:17px !important;
-  height:17px !important;
-  opacity:0.88 !important;
-}
-
-.socialBtn:hover{
-  background:rgba(255,255,255,0.055) !important;
-  border-color:rgba(231,220,198,0.22) !important;
-}
-
-/* Mobile contact refinement */
-@media (max-width:560px){
-  .contactList{
-    gap:0.55rem !important;
-  }
-
-  .contactList li{
-    grid-template-columns:82px minmax(0, 1fr) !important;
-    padding:0.68rem 0.72rem !important;
-  }
-
-  .contactList li > :first-child{
-    font-size:0.68rem !important;
-    letter-spacing:0.075em !important;
-  }
-
-  .contactList li > :not(:first-child){
-    font-size:0.91rem !important;
-    font-weight:500 !important;
-  }
-
-  .socialBtn{
-    padding:0.56rem 0.82rem !important;
-    font-size:0.88rem !important;
-    font-weight:600 !important;
-  }
-}
-
-/* Very narrow screens: stack label and value to avoid ugly wrapping */
-@media (max-width:390px){
-  .contactList li{
-    grid-template-columns:1fr !important;
-    gap:0.32rem !important;
-  }
-
-  .contactList li > :first-child,
-  .contactList li > :not(:first-child){
-    justify-self:start !important;
-    text-align:left !important;
-  }
-}
-
-/* Footer: cleaner desktop layout */
-footer{
-  border-top:1px solid rgba(231,220,198,0.12) !important;
-  padding:1.7rem 0 1.9rem !important;
-  background:
-    radial-gradient(700px 220px at 50% 0%, rgba(231,220,198,0.055), transparent 60%),
-    rgba(5,5,9,0.78) !important;
-}
-
-.footerInner{
-  display:grid !important;
-  grid-template-columns:minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr) !important;
-  grid-template-areas:
-    "left nap right"
-    "status nap right" !important;
-  align-items:center !important;
-  gap:0.35rem 1.3rem !important;
-}
-
-.footerLeft{
-  grid-area:left !important;
-  align-self:end !important;
-  justify-self:start !important;
-  font-size:0.78rem !important;
-  color:rgba(243,241,238,0.58) !important;
-}
-
-.footerCenter{
-  grid-area:status !important;
-  justify-self:start !important;
-  align-self:start !important;
-  font-size:0.78rem !important;
-  color:rgba(243,241,238,0.48) !important;
-}
-
-.footerNap{
-  grid-area:nap !important;
-  justify-self:center !important;
-  max-width:440px !important;
-  padding:0.82rem 1.05rem !important;
-  border-radius:18px !important;
-  border:1px solid rgba(231,220,198,0.13) !important;
-  background:rgba(255,255,255,0.025) !important;
-  color:rgba(243,241,238,0.68) !important;
-  font-size:0.78rem !important;
-  line-height:1.65 !important;
-  text-align:center !important;
-}
-
-.footerNap a{
-  color:rgba(243,241,238,0.84) !important;
-  text-decoration:none !important;
-}
-
-.footerNap a:hover{
-  color:#fff !important;
-}
-
-.footerRight{
-  grid-area:right !important;
-  display:flex !important;
-  justify-content:flex-end !important;
-  align-items:center !important;
-  gap:1rem !important;
-  flex-wrap:wrap !important;
-}
-
-.footerRight a{
-  color:rgba(243,241,238,0.58) !important;
-  font-size:0.78rem !important;
-  text-decoration:none !important;
-}
-
-.footerRight a:hover{
-  color:rgba(243,241,238,0.92) !important;
-}
-
-/* Footer mobile: stacked and centered */
-@media (max-width:900px){
-  .footerInner{
-    grid-template-columns:1fr !important;
-    grid-template-areas:
-      "nap"
-      "status"
-      "right"
-      "left" !important;
-    text-align:center !important;
-    gap:0.85rem !important;
-  }
-
-  .footerLeft,
-  .footerCenter,
-  .footerNap,
-  .footerRight{
-    justify-self:center !important;
-  }
-
-  .footerRight{
-    justify-content:center !important;
-  }
-}
-
-/* ===== Dedicated gallery page ===== */
-.galleryPageHero{padding:2.4rem 0 1.2rem}
-.galleryHeroGrid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:2rem;align-items:center}
-.galleryHeroCopy{padding:1rem 0}
-.galleryPageTitle{font-family:"Cormorant Garamond",serif;font-size:clamp(2.6rem,5vw,5rem);font-weight:500;line-height:0.98;margin:0;letter-spacing:-0.025em}
-.galleryPageIntro{max-width:42rem;margin:1.2rem 0 0;color:rgba(243,241,238,0.72);font-size:1.04rem;line-height:1.75}
-.galleryHeroMedia{border-radius:28px;overflow:hidden;border:1px solid rgba(231,220,198,0.16);box-shadow:0 28px 70px rgba(0,0,0,0.46);aspect-ratio:4/3;background:#0a0a0d}
-.galleryHeroMedia picture,.galleryHeroMedia img{display:block;width:100%;height:100%}
-.galleryHeroMedia img{object-fit:cover}
-.gallerySection{padding-top:1.5rem}
-.galleryFilters{display:grid;grid-template-columns:auto auto 1fr;gap:1.1rem;align-items:end;padding:1.05rem 1.15rem;margin-bottom:1.35rem;border:1px solid rgba(231,220,198,0.14);border-radius:20px;background:rgba(8,8,12,0.72);backdrop-filter:blur(12px)}
-.filterGroup{display:flex;flex-wrap:wrap;gap:0.5rem;margin:0;padding:0;border:0;min-width:0}
-.filterGroup legend{width:100%;padding:0;margin:0 0 0.18rem;color:rgba(243,241,238,0.56);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.18em}
-.filterChip{position:relative;display:inline-flex;cursor:pointer}
-.filterChip input{position:absolute;opacity:0;pointer-events:none}
-.filterChip span{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0.5rem 0.82rem;border-radius:999px;border:1px solid rgba(231,220,198,0.16);background:rgba(255,255,255,0.025);color:rgba(243,241,238,0.68);font-size:0.86rem;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
-.filterChip:hover span{transform:translateY(-1px);border-color:rgba(231,220,198,0.34);color:var(--text)}
-.filterChip input:checked+span{background:linear-gradient(135deg,rgba(231,220,198,0.96),rgba(202,188,161,0.9));border-color:rgba(231,220,198,0.86);color:#09090b;font-weight:700}
-.filterChip input:focus-visible+span{outline:2px solid rgba(231,220,198,0.9);outline-offset:3px}
-.galleryCount{justify-self:end;align-self:end;margin:0 0 0.5rem;color:rgba(243,241,238,0.56);font-size:0.82rem;white-space:nowrap}
-.galleryPageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.9rem}
-.galleryCard{position:relative;display:block;padding:0;border:0;border-radius:18px;overflow:hidden;background:#09090c;aspect-ratio:4/5;cursor:zoom-in;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,0.26)}
-.galleryCard[hidden]{display:none!important}
-.galleryCard picture,.galleryCard img{display:block;width:100%;height:100%}
-.galleryCard img{object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s ease}
-.galleryCardShade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.76),rgba(0,0,0,0) 40%);pointer-events:none}
-.galleryCardMeta{position:absolute;left:0.75rem;right:0.75rem;bottom:0.75rem;display:flex;gap:0.42rem;flex-wrap:wrap;pointer-events:none}
-.galleryCardMeta span{padding:0.3rem 0.56rem;border-radius:999px;background:rgba(5,5,9,0.72);border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(8px);color:rgba(255,255,255,0.86);font-size:0.7rem;letter-spacing:0.04em}
-.galleryCard:hover img,.galleryCard:focus-visible img{transform:scale(1.035);filter:saturate(1.05)}
-.galleryCard:focus-visible{outline:2px solid rgba(231,220,198,0.9);outline-offset:3px}
-.galleryMoreRow{display:flex;justify-content:center;margin-top:1.5rem}
-.galleryMore[hidden]{display:none!important}
-.galleryEmpty{text-align:center;padding:3rem 1rem;margin:0;color:var(--muted)}
-.galleryCtaSection{padding-top:1rem}
-.galleryCtaCard{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1.6rem;border-radius:24px;border:1px solid rgba(231,220,198,0.16);background:radial-gradient(circle at top left,rgba(231,220,198,0.11),rgba(7,7,10,0.75) 56%)}
-.galleryCtaCard h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,3vw,2.7rem);font-weight:500;margin:0}
-.galleryCtaCard p{margin:0.55rem 0 0;max-width:43rem;color:var(--muted);line-height:1.65}
-.galleryCtaActions{display:flex;gap:0.7rem;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}
-.galleryPage .lbFigure{max-width:min(1100px,92vw)}
-.galleryPage .lbFigure img{display:block;max-height:80vh;object-fit:contain;background:#050509}
-.galleryLightboxOpen{overflow:hidden}
-.navLinks a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,0.055)}
-@media(max-width:900px){.galleryHeroGrid{grid-template-columns:1fr}.galleryHeroMedia{aspect-ratio:16/10}.galleryFilters{grid-template-columns:1fr 1fr}.galleryCount{grid-column:1/-1;justify-self:start}.galleryPageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.galleryCtaCard{align-items:flex-start;flex-direction:column}.galleryCtaActions{justify-content:flex-start}}
-@media(max-width:560px){.galleryPageHero{padding-top:1.4rem}.galleryHeroGrid{gap:1.15rem}.galleryHeroMedia{border-radius:20px;aspect-ratio:4/3}.galleryFilters{grid-template-columns:1fr;padding:0.9rem}.galleryCount{grid-column:auto}.galleryPageGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.58rem}.galleryCard{aspect-ratio:4/5;border-radius:14px}.galleryCardMeta{left:0.45rem;right:0.45rem;bottom:0.45rem;gap:0.28rem}.galleryCardMeta span{padding:0.23rem 0.4rem;font-size:0.61rem}.galleryCtaActions{width:100%}.galleryCtaActions .btn{justify-content:center;flex:1 1 100%}}
-@media(max-width:340px){.galleryPageGrid{grid-template-columns:1fr}}
-
-/* ===== Homepage mobile simplification and About hub ===== */
-#occasionLinks .occasionAccordion{
-  margin:0;
-  border:0;
-  background:transparent;
-}
-#occasionLinks .occasionAccordionSummary{
-  display:none;
-}
-#occasionLinks .occasionAccordionContent{
-  display:block;
-}
-
-@media (max-width:760px){
-  /* Keep the request heading and conversion actions, remove repeated explanatory copy. */
-  #request #requestSub{
-    display:none !important;
-  }
-  #request .requestLayout{
-    margin-top:1.25rem !important;
-    gap:1rem !important;
-  }
-  #request .requestContactCard{
-    padding:0 !important;
-    border:0 !important;
-    border-radius:0 !important;
-    background:transparent !important;
-    box-shadow:none !important;
-    overflow:visible !important;
-  }
-  #request .requestContactCard::before,
-  #request .requestContactCard::after{
-    display:none !important;
-  }
-  #request .requestContactCard .requestCardHeader,
-  #request .requestContactCard > ul{
-    display:none !important;
-  }
-  #request .requestContactCard .ctaRow{
-    display:grid !important;
-    grid-template-columns:minmax(0,1.35fr) minmax(0,0.9fr) minmax(0,0.9fr) !important;
-    gap:0.55rem !important;
-    margin:0 !important;
-  }
-  #request .requestContactCard .ctaBtn{
-    min-width:0 !important;
-    justify-content:center !important;
-    padding:0.78rem 0.55rem !important;
-    border-radius:14px !important;
-    font-size:0.9rem !important;
-    line-height:1.1 !important;
-  }
-
-  /* Progressive-enhancement accordion: content stays in the initial HTML for SEO. */
-  #occasionLinks{
-    padding:0.8rem 0 1.35rem !important;
-  }
-  #occasionLinks + #pricing{
-    padding-top:1.75rem !important;
-  }
-  #occasionLinks .occasionAccordion{
-    border:1px solid rgba(231,220,198,0.14) !important;
-    border-radius:20px !important;
-    background:rgba(255,255,255,0.022) !important;
-    overflow:hidden !important;
-  }
-  #occasionLinks .occasionAccordionSummary{
-    display:flex !important;
-    align-items:center !important;
-    justify-content:space-between !important;
-    gap:1rem !important;
-    padding:1rem !important;
-    cursor:pointer !important;
-    list-style:none !important;
-    color:var(--text) !important;
-  }
-  #occasionLinks .occasionAccordionSummary::-webkit-details-marker{
-    display:none !important;
-  }
-  #occasionLinks .occasionAccordionSummary::after{
-    content:"+";
-    display:grid;
-    place-items:center;
-    flex:0 0 auto;
-    width:2rem;
-    height:2rem;
-    border-radius:999px;
-    border:1px solid rgba(231,220,198,0.18);
-    color:rgba(243,241,238,0.86);
-    font-size:1.1rem;
-    line-height:1;
-  }
-  #occasionLinks .occasionAccordion[open] .occasionAccordionSummary::after{
-    content:"×";
-  }
-  #occasionLinks .occasionAccordionLabel{
-    font-family:var(--font-serif, "Cormorant Garamond", serif);
-    font-size:1.28rem;
-    font-weight:600;
-    line-height:1.12;
-  }
-  #occasionLinks .occasionAccordionContent{
-    padding:0 1rem 1rem !important;
-  }
-  #occasionLinks .occasionAccordionContent .sectionTitle{
-    font-size:1.55rem !important;
-  }
-  #occasionLinks .occasionAccordionContent .sectionSubtitle{
-    line-height:1.65 !important;
-  }
-}
-
-@media (max-width:360px){
-  #request .requestContactCard .ctaRow{
-    grid-template-columns:1fr 1fr !important;
-  }
-  #request .requestContactCard .ctaBtn:first-child{
-    grid-column:1 / -1 !important;
-  }
-}
-
-/* About hub */
-.aboutPage{
-  padding-bottom:2rem;
-}
-.aboutHero{
-  padding:clamp(2.2rem,6vw,5.2rem) 0 2.2rem;
-}
-.aboutHeroGrid{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(320px,0.82fr);
-  gap:clamp(1.4rem,4vw,3.4rem);
-  align-items:center;
-}
-.aboutEyebrow{
-  margin:0 0 0.85rem;
-  color:rgba(231,220,198,0.72);
-  font-size:0.72rem;
-  letter-spacing:0.2em;
-  text-transform:uppercase;
-}
-.aboutTitle{
-  margin:0;
-  font-family:var(--font-serif, "Cormorant Garamond", serif);
-  font-size:clamp(2.7rem,6vw,5.4rem);
-  font-weight:500;
-  line-height:0.98;
-  letter-spacing:-0.025em;
-}
-.aboutLead{
-  max-width:42rem;
-  margin:1.15rem 0 0;
-  color:var(--muted);
-  font-size:1.04rem;
-  line-height:1.75;
-}
-.aboutHeroActions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:0.75rem;
-  margin-top:1.45rem;
-}
-.aboutHeroMedia{
-  margin:0;
-  aspect-ratio:4/5;
-  border-radius:28px;
-  overflow:hidden;
-  border:1px solid rgba(231,220,198,0.16);
-  background:#09090c;
-  box-shadow:0 26px 70px rgba(0,0,0,0.42);
-}
-.aboutHeroMedia img{
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:cover;
-}
-.aboutSection{
-  padding:2.4rem 0;
-}
-.aboutSectionHeader{
-  max-width:48rem;
-  margin-bottom:1.35rem;
-}
-.aboutSectionTitle{
-  margin:0;
-  font-family:var(--font-serif, "Cormorant Garamond", serif);
-  font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:500;
-  line-height:1.05;
-}
-.aboutSectionIntro{
-  margin:0.75rem 0 0;
-  color:var(--muted);
-  line-height:1.7;
-}
-.aboutLinkGrid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0.9rem;
-}
-.aboutLinkCard{
-  display:block;
-  min-height:165px;
-  padding:1.25rem;
-  border-radius:20px;
-  border:1px solid rgba(231,220,198,0.14);
-  background:linear-gradient(150deg,rgba(255,255,255,0.045),rgba(231,220,198,0.018));
-  transition:border-color .18s ease,transform .18s ease,background .18s ease;
-}
-.aboutLinkCard:hover{
-  transform:translateY(-2px);
-  border-color:rgba(231,220,198,0.3);
-  background:linear-gradient(150deg,rgba(231,220,198,0.07),rgba(255,255,255,0.03));
-}
-.aboutLinkCard h2,
-.aboutLinkCard h3{
-  margin:0;
-  font-family:var(--font-serif, "Cormorant Garamond", serif);
-  font-size:1.65rem;
-  font-weight:600;
-}
-.aboutLinkCard p{
-  margin:0.55rem 0 0;
-  color:var(--muted);
-  line-height:1.6;
-}
-.aboutLinkArrow{
-  display:inline-block;
-  margin-top:1rem;
-  color:rgba(231,220,198,0.86);
-  font-weight:600;
-}
-.aboutLegalCard{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1.2rem;
-  padding:1.25rem;
-  border-radius:20px;
-  border:1px solid rgba(231,220,198,0.13);
-  background:rgba(255,255,255,0.022);
-}
-.aboutLegalCopy h2{
-  margin:0;
-  font-family:var(--font-serif, "Cormorant Garamond", serif);
-  font-size:1.8rem;
-}
-.aboutLegalCopy p{
-  margin:0.45rem 0 0;
-  color:var(--muted);
-  line-height:1.6;
-}
-.aboutLegalLinks{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  gap:0.55rem;
-}
-.aboutLegalLinks a{
-  padding:0.58rem 0.78rem;
-  border-radius:999px;
-  border:1px solid rgba(231,220,198,0.15);
-  color:rgba(243,241,238,0.82);
-  font-size:0.86rem;
-}
-.aboutLegalLinks a:hover{
-  border-color:rgba(231,220,198,0.3);
-  color:#fff;
-}
-
-@media(max-width:820px){
-  .aboutHeroGrid{
-    grid-template-columns:1fr;
-  }
-  .aboutHeroMedia{
-    aspect-ratio:16/10;
-    max-width:680px;
-  }
-}
-@media(max-width:620px){
-  .aboutHero{
-    padding-top:1.45rem;
-  }
-  .aboutTitle{
-    font-size:clamp(2.55rem,13vw,4rem);
-  }
-  .aboutLinkGrid{
-    grid-template-columns:1fr;
-  }
-  .aboutLinkCard{
-    min-height:0;
-  }
-  .aboutLegalCard{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  .aboutLegalLinks{
-    justify-content:flex-start;
-  }
-}
-
-
-/* Footer NAP items: indivisible details; four clean rows on mobile */
-.footerNapItem{display:inline-block;white-space:nowrap}
-.footerNapItem:not(:last-child)::after{content:" · ";color:rgba(243,241,238,0.46)}
-@media (max-width:900px){
-  .footerNap{display:grid !important;grid-template-columns:1fr !important;justify-items:center !important;gap:0.1rem !important;width:min(100%,440px) !important;box-sizing:border-box !important}
-  .footerNapItem{display:block !important;white-space:nowrap !important;max-width:100% !important}
-  .footerNapItem:not(:last-child)::after{content:none !important}
-  .footerNap a,
-  .footerRight a{
-    display:inline-flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    min-height:44px !important;
-    padding:0.25rem 0.35rem !important;
-    box-sizing:border-box !important;
-  }
-}
-
-/* ===== Final mobile header safety patch =====
-   Keeps the primary actions fully inside the viewport while preserving the
-   brand name. lo.js measures the available width and sets data-brand-wrap;
-   compact phones also get a CSS fallback so LUXURY / OBSESSION is visible on
-   two lines before JavaScript has finished adapting the navigation. */
-@media (max-width: 520px){
-  header .container{padding-left:1rem;padding-right:1rem;}
-  .navInner{gap:0.55rem !important;}
-  .brand{flex:0 0 auto;min-width:0;gap:0.45rem;}
-  header .brandGold{
-    display:inline-flex !important;
-    max-width:none;
-    overflow:visible;
-    text-overflow:clip;
-    white-space:nowrap !important;
-    font-size:0.78rem;
-    letter-spacing:0.13em;
-  }
-  header[data-brand-wrap="1"] .brandGold{
-    flex-direction:column !important;
-    align-items:flex-start !important;
-    gap:0.04em !important;
-    width:min-content;
-    white-space:normal !important;
-    line-height:1 !important;
-  }
-  .navRight{margin-left:auto;min-width:0;gap:0.40rem !important;}
-  .navCta{padding:0.42rem 0.68rem !important;font-size:0.79rem !important;}
-  .langToggle{padding:0.42rem 0.54rem !important;font-size:0.79rem !important;}
-  .hamburger{width:40px !important;height:40px !important;flex:0 0 40px;}
-}
-
-/* Typical current phone widths: use the compact two-line wordmark directly.
-   This is also the no-JavaScript fallback for the automatic measurement. */
-@media (max-width: 420px){
-  header .brandGold{
-    flex-direction:column !important;
-    align-items:flex-start !important;
-    gap:0.04em !important;
-    width:min-content;
-    white-space:normal !important;
-    line-height:1 !important;
-  }
-}
-
-@media (max-width: 360px){
-  .navInner{gap:0.45rem !important;padding:0.35rem 0;}
-  .navRight{gap:0.32rem !important;}
-  .navCta{padding:0.40rem 0.62rem !important;font-size:0.78rem !important;}
-  .langToggle{padding:0.40rem 0.50rem !important;font-size:0.78rem !important;}
-  header .brandGold{font-size:0.70rem;letter-spacing:0.11em;}
-}
-
-@media (max-width: 340px){
-  header .container{padding-left:0.75rem;padding-right:0.75rem;}
-  .navInner{gap:0.40rem !important;}
-  .navRight{gap:0.28rem !important;}
-  .navCta{padding-left:0.55rem !important;padding-right:0.55rem !important;}
-  .langToggle{padding-left:0.44rem !important;padding-right:0.44rem !important;}
-  header .brand{gap:0.36rem;}
-  header .brandIcon{width:32px;height:32px;}
-  header .brandGold{font-size:0.66rem;letter-spacing:0.09em;}
-  .navCta{font-size:0.74rem !important;}
-  .langToggle{font-size:0.74rem !important;}
-  .hamburger{width:38px !important;height:38px !important;flex-basis:38px;}
-}
-
-/* 320 px is below the width of almost every current smartphone. At this last
-   resort only, preserve Request, language and menu by keeping the icon alone. */
-@media (max-width: 320px){
-  header .brandGold{display:none !important;}
-}
-
-/* Shared typography and site consistency */
-@font-face{font-family: 'Cinzel';font-style: normal;font-weight: 400 700;font-display: swap;src: url(/assets/fonts/cinzel-latin-ext-8fc2606f8a.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Cinzel';font-style: normal;font-weight: 400 700;font-display: swap;src: url(/assets/fonts/cinzel-latin-09941fb1c1.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family: 'Cormorant Garamond';font-style: normal;font-weight: 400 600;font-display: swap;src: url(/assets/fonts/cormorant-garamond-latin-ext-cfa9a397d8.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Cormorant Garamond';font-style: normal;font-weight: 400 600;font-display: swap;src: url(/assets/fonts/cormorant-garamond-latin-d80df8ff5a.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family: 'Inter';font-style: normal;font-weight: 400 700;font-display: swap;src: url(/assets/fonts/inter-latin-ext-34b9c504ca.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family: 'Inter';font-style: normal;font-weight: 400 700;font-display: swap;src: url(/assets/fonts/inter-latin-3100e775e8.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}:root{--font-sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--font-serif:"Cormorant Garamond",Georgia,serif;--serif:var(--font-serif);--display:var(--font-serif)}html body{font-family:var(--font-sans)!important}body h1,body h2,body h3,body h4,body h5,body h6,body .heroTitle,body .sectionTitle,body .mediaTitle,body .cardTitle,body .calloutTitle,body .routeTitle,body .galleryPageTitle{font-family:var(--font-serif)!important}body input,body select,body textarea,body button,body label,body table,body .btn,body .ctaBtn,body .navLinks,body .mobileMenu{font-family:var(--font-sans)!important}body .brandGold{font-family:"Cinzel",Georgia,serif!important}body .loConsentBanner{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body .loConsentBanner .loConsentTitle,body .loConsentBanner .loConsentEyebrow{font-family:Georgia,"Times New Roman",serif!important}.seoCard a,.loGuideTable a{color:var(--champagne,#e7dcc6);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.seoCard a{display:inline-block;margin-top:.4rem;font-weight:500;line-height:1.6}.seoCard a:hover,.loGuideTable a:hover{text-decoration-thickness:2px}.seoCard a:focus-visible,.loGuideTable a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}.bookingForm .loBookingRateRow,.bookingForm .loBookingDateRow{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}.bookingForm .loBookingRateRow>.fieldGroup,.bookingForm .loBookingDateRow>.fieldGroup{min-width:0;grid-column:auto}.bookingForm .loBookingRateRow select,.bookingForm .loBookingDateRow select,.bookingForm .loBookingDateRow input{box-sizing:border-box;min-width:0;width:100%}@media(min-width:900px){.bookingForm .loBookingRateRow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.bookingForm .loBookingDateRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-
-/* Desktop scrollbar styling; preserve each page's original scope. */
-@media (hover:hover) and (pointer:fine){:where(html[data-lo-scrollbars~="calPopup"]) .calPopup,:where(html[data-lo-scrollbars~="loConsentBanner__inner"]) .loConsentBanner__inner,:where(html[data-lo-scrollbars~="loConsentPanel"]) .loConsentPanel,:where(html[data-lo-scrollbars~="pricingGrid"]) .pricingGrid{scrollbar-width:thin;scrollbar-color:#898c94 transparent}}
-
-/* Native video control: visually transparent, with a keyboard focus indicator. */
-#showcasePlayback{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;appearance:none}
-#showcasePlayback:focus-visible{outline:2px solid #e7d8b8;outline-offset:-4px}
-#showcase .mediaOverlay{z-index:2;pointer-events:none}
-#showcase .mediaOverlay :is(a,button,input,select,textarea){pointer-events:auto}
-
-/* Paint the already-preloaded poster before playback JavaScript runs. */
-#showcase .mediaFull{background-image:url("/media/poster_vertical_480.webp?v=85-susten-vertical");background-size:cover;background-position:center;background-repeat:no-repeat}
-@media (width > 600px) and (max-width:760px){#showcase .mediaFull{background-image:url("/media/poster_vertical_720.webp?v=85-susten-vertical")}}
-@media (width > 760px) and (min-aspect-ratio:5/6){#showcase .mediaFull{background-image:url("/media/poster_1200.webp?v=84-susten")}}
-@media (width > 760px) and (aspect-ratio < 5/6){#showcase .mediaFull{background-image:url("/media/poster_960.webp?v=84-susten")}}
-</style>
-
-<link href="/site.webmanifest?v=logo-20261004-transparent" rel="manifest"/>
-<link href="https://www.youtube.com/@luxuryobsessionch" rel="me"/>
+<link href="/site.webmanifest?v=logo-20261004-transparent" rel="manifest">
+<link href="https://www.youtube.com/@luxuryobsessionch" rel="me">
 <style>
   /* Page-specific refinements for the home page */
 
@@ -2556,15 +765,15 @@ footer{
 #seoSupport .seoAccordionBlock{padding-top:1.15rem;}
 #seoSupport .seoAccordionBlock + .seoAccordionBlock{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,0.10);}
 #seoSupport .sectionTitle{font-size:clamp(1.25rem,2.4vw,2rem);}
-#seoIntro .seoIntroGrid{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem;}
-#seoIntro .seoIntroCard{padding:1.15rem 1.15rem 1rem;}
-#seoIntro .seoIntroCard h3{margin:0 0 0.55rem;}
-#seoIntro .seoIntroCard p{margin:0;color:rgba(255,255,255,0.82);line-height:1.65;}
-#seoIntro .seoIntroCard a{color:inherit;text-decoration:underline;text-underline-offset:0.14em;}
-#seoIntro .seoIntroExtra{margin-top:1.1rem;display:grid;gap:0.85rem;max-width:78ch;}
-#seoIntro .seoIntroExtra p{margin:0;color:rgba(255,255,255,0.80);line-height:1.7;}
+#seoSupport .seoIntroLayout .seoIntroGrid{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1rem;}
+#seoSupport .seoIntroLayout .seoIntroCard{padding:1.15rem 1.15rem 1rem;}
+#seoSupport .seoIntroLayout .seoIntroCard h3{margin:0 0 0.55rem;}
+#seoSupport .seoIntroLayout .seoIntroCard p{margin:0;color:rgba(255,255,255,0.82);line-height:1.65;}
+#seoSupport .seoIntroLayout .seoIntroCard a{color:inherit;text-decoration:underline;text-underline-offset:0.14em;}
+#seoSupport .seoIntroLayout .seoIntroExtra{margin-top:1.1rem;display:grid;gap:0.85rem;max-width:78ch;}
+#seoSupport .seoIntroLayout .seoIntroExtra p{margin:0;color:rgba(255,255,255,0.80);line-height:1.7;}
 @media (max-width: 980px){
-  #seoIntro .seoIntroGrid{grid-template-columns:1fr;}
+  #seoSupport .seoIntroLayout .seoIntroGrid{grid-template-columns:1fr;}
 }
 @media (max-width: 640px){
   #seoSupport .seoAccordionSummary{align-items:flex-start;padding:1rem 1rem;}
@@ -2582,536 +791,12 @@ footer{
   #faq .faqAnswer{padding-top:0.65rem;}
   #faq .faqAnswer p{margin:0;color:rgba(255,255,255,0.82);}
 
-/* 6) Limited offer banner and modal */
-.loPromoBanner[hidden],
-.loPromoModal[hidden]{
-  display:none !important;
-}
-
-.loPromoBanner{
-  position:fixed;
-  left:1.15rem;
-  bottom:1.15rem;
-  z-index:9999;
-  width:min(90vw, 360px);
-  opacity:0;
-  transform:translateY(14px);
-  pointer-events:none;
-  transition:opacity .28s ease, transform .28s ease;
-}
-
-.loPromoBanner.isVisible{
-  opacity:1;
-  transform:translateY(0);
-  pointer-events:auto;
-}
-
-.loPromoBannerInner{
-  position:relative;
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:0.85rem;
-  align-items:center;
-  padding:1rem 1rem 0.95rem;
-  border-radius:24px;
-  border:1px solid rgba(212,175,55,0.32);
-  background:
-    linear-gradient(135deg, rgba(212,175,55,0.12), rgba(255,255,255,0.035)),
-    rgba(13,13,15,0.92);
-  box-shadow:0 18px 50px rgba(0,0,0,0.38);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-}
-
-.loPromoClose{
-  position:absolute;
-  top:0.45rem;
-  right:0.55rem;
-  width:28px;
-  height:28px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:0;
-  border-radius:999px;
-  background:transparent;
-  color:rgba(255,255,255,0.74);
-  font-size:1.25rem;
-  line-height:1;
-  cursor:pointer;
-}
-
-.loPromoClose:hover{
-  color:#fff;
-  background:rgba(255,255,255,0.07);
-}
-
-.loPromoPercent{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:74px;
-  height:74px;
-  border-radius:20px;
-  border:1px solid rgba(212,175,55,0.35);
-  background:rgba(212,175,55,0.10);
-  color:#fff;
-  font-family:"Cinzel", serif;
-  font-size:1.65rem;
-  font-weight:700;
-  letter-spacing:0.02em;
-}
-
-.loPromoContent{
-  min-width:0;
-  padding-right:1.35rem;
-}
-
-.loPromoKicker{
-  margin:0 0 0.18rem;
-  color:rgba(255,255,255,0.58);
-  font-size:0.68rem;
-  letter-spacing:0.16em;
-  text-transform:uppercase;
-}
-
-.loPromoTitle{
-  margin:0 0 0.6rem;
-  color:#fff;
-  font-family:"Cormorant Garamond", serif;
-  font-size:1.15rem;
-  line-height:1.15;
-  font-weight:600;
-}
-
-.loPromoButton{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:36px;
-  padding:0.55rem 0.82rem;
-  border-radius:999px;
-  border:1px solid rgba(212,175,55,0.48);
-  background:rgba(212,175,55,0.14);
-  color:#fff;
-  font-size:0.82rem;
-  font-weight:600;
-  text-decoration:none;
-  cursor:pointer;
-}
-
-.loPromoButton:hover{
-  background:rgba(212,175,55,0.22);
-}
-
-.loPromoModal{
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:1.2rem;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .22s ease;
-}
-
-.loPromoModal.isOpen{
-  opacity:1;
-  pointer-events:auto;
-}
-
-.loPromoBackdrop{
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,0.68);
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
-}
-
-.loPromoDialog{
-  position:relative;
-  z-index:1;
-  width:min(92vw, 570px);
-  max-height:min(86vh, 760px);
-  overflow:auto;
-  padding:1.55rem;
-  border-radius:28px;
-  border:1px solid rgba(212,175,55,0.28);
-  background:
-    linear-gradient(140deg, rgba(212,175,55,0.10), rgba(255,255,255,0.025)),
-    rgba(15,15,18,0.96);
-  color:#fff;
-  box-shadow:0 30px 90px rgba(0,0,0,0.62);
-}
-
-.loPromoModalClose{
-  position:absolute;
-  top:0.85rem;
-  right:0.95rem;
-  width:34px;
-  height:34px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  border:0;
-  border-radius:999px;
-  background:rgba(255,255,255,0.06);
-  color:rgba(255,255,255,0.82);
-  font-size:1.55rem;
-  line-height:1;
-  cursor:pointer;
-}
-
-.loPromoModalClose:hover{
-  color:#fff;
-  background:rgba(255,255,255,0.10);
-}
-
-.loPromoModalEyebrow{
-  margin:0 0 0.45rem;
-  color:rgba(212,175,55,0.82);
-  font-size:0.74rem;
-  letter-spacing:0.17em;
-  text-transform:uppercase;
-}
-
-.loPromoDialog h2{
-  margin:0 2.5rem 0.65rem 0;
-  font-family:"Cormorant Garamond", serif;
-  font-size:clamp(2rem, 5vw, 3rem);
-  line-height:1.02;
-  font-weight:600;
-}
-
-.loPromoDialog p{
-  color:rgba(255,255,255,0.78);
-  line-height:1.65;
-}
-
-.loPromoCodeBox{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1rem;
-  margin:1rem 0;
-  padding:0.9rem 1rem;
-  border-radius:18px;
-  border:1px solid rgba(212,175,55,0.30);
-  background:rgba(212,175,55,0.08);
-}
-
-.loPromoCodeLabel{
-  color:rgba(255,255,255,0.62);
-  font-size:0.78rem;
-  letter-spacing:0.11em;
-  text-transform:uppercase;
-}
-
-.loPromoCode{
-  color:#fff;
-  font-family:"Cinzel", serif;
-  font-size:1.35rem;
-  font-weight:700;
-  letter-spacing:0.08em;
-}
-
-.loPromoGrid{
-  display:grid;
-  gap:0.85rem;
-  grid-template-columns:1fr 1fr;
-  margin:1rem 0;
-}
-
-.loPromoDetail{
-  padding:0.95rem 1rem;
-  border-radius:18px;
-  border:1px solid rgba(255,255,255,0.10);
-  background:rgba(255,255,255,0.045);
-}
-
-.loPromoDetail h3{
-  margin:0 0 0.45rem;
-  color:#fff;
-  font-size:0.95rem;
-}
-
-.loPromoDetail ul{
-  margin:0;
-  padding-left:1.05rem;
-  color:rgba(255,255,255,0.76);
-  line-height:1.7;
-  font-size:0.92rem;
-}
-
-.loPromoActions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:0.7rem;
-  align-items:center;
-  margin-top:1.1rem;
-}
-
-.loPromoActions .btn{
-  text-decoration:none;
-}
-
-.loPromoFineprint{
-  margin:0.9rem 0 0;
-  color:rgba(255,255,255,0.52) !important;
-  font-size:0.82rem;
-}
-
-body.loPromoNoScroll{
-  overflow:hidden;
-}
-
-@media (max-width: 640px){
-  .loPromoBanner{
-    left:0.8rem;
-    right:0.8rem;
-    bottom:0.8rem;
-    width:auto;
-  }
-
-  .loPromoBannerInner{
-    grid-template-columns:auto 1fr;
-    padding:0.9rem 0.9rem;
-    border-radius:22px;
-  }
-
-  .loPromoPercent{
-    width:62px;
-    height:62px;
-    border-radius:18px;
-    font-size:1.38rem;
-  }
-
-  .loPromoTitle{
-    font-size:1.02rem;
-  }
-
-  .loPromoModal{
-    align-items:stretch;
-    justify-content:stretch;
-    padding:0;
-  }
-
-  .loPromoDialog{
-    width:100%;
-    height:100%;
-    max-height:none;
-    border-radius:0;
-    border:0;
-    padding:4.5rem 1.25rem 1.35rem;
-  }
-
-  .loPromoModalClose{
-    top:1rem;
-    right:1rem;
-  }
-
-  .loPromoGrid{
-    grid-template-columns:1fr;
-  }
-
-  .loPromoActions{
-    flex-direction:column;
-    align-items:stretch;
-  }
-
-  .loPromoActions .btn,
-  .loPromoActions .loPromoButton{
-    width:100%;
-  }
-}
-
 </style>
-<script defer="" src="/assets/lo.js?v=link-audit-20261029"></script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "AutoRental",
-  "@id": "https://luxuryobsession.ch/#business",
-  "name": "Luxury Obsession",
-  "url": "https://luxuryobsession.ch/",
-  "logo": "https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent",
-  "image": [
-    "https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp",
-    "https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-terrace-landscape-960.webp",
-    "https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-terrace-landscape-480.webp"
-  ],
-  "description": "Noleggio esclusivo di auto sportive a Zurigo con Ferrari 458 Italia, tariffe trasparenti, consegna professionale e formule flessibili fino alla settimana intera in Svizzera.",
-  "telephone": "+41765870458",
-  "email": "info@luxuryobsession.ch",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Waldaustrasse 2",
-    "postalCode": "8606",
-    "addressLocality": "Nänikon",
-    "addressCountry": "CH"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Zurich"
-    },
-    {
-      "@type": "Country",
-      "name": "Svizzera"
-    }
-  ],
-  "sameAs": [
-    "https://instagram.com/luxuryobsession.ch",
-    "https://www.tiktok.com/@luxuryobsession.ch",
-    "https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr",
-    "https://www.youtube.com/@luxuryobsessionch"
-  ],
-  "makesOffer": {
-    "@type": "Offer",
-    "itemOffered": {
-      "@type": [
-        "Vehicle",
-        "Car"
-      ],
-      "name": "Ferrari 458 Italia",
-      "model": "458 Italia",
-      "vehicleModelDate": "2011",
-      "vehicleSeatingCapacity": 2,
-      "brand": {
-        "@type": "Brand",
-        "name": "Ferrari"
-      }
-    }
-  },
-  "legalName": "Luxury Obsession by Anna Loi"
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://luxuryobsession.ch/#org",
-      "name": "Luxury Obsession",
-      "url": "https://luxuryobsession.ch/it/",
-      "logo": "https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent",
-      "sameAs": [
-        "https://instagram.com/luxuryobsession.ch",
-        "https://www.tiktok.com/@luxuryobsession.ch",
-        "https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr",
-        "https://www.youtube.com/@luxuryobsessionch"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer service",
-        "telephone": "+41765870458",
-        "email": "info@luxuryobsession.ch",
-        "availableLanguage": [
-          "English",
-          "German",
-          "Italian"
-        ]
-      }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://luxuryobsession.ch/#service",
-      "name": "Noleggio Ferrari a Zurigo",
-      "serviceType": [
-        "Noleggio Ferrari a Zurigo",
-        "Noleggio auto di lusso a Zurigo",
-        "Noleggio auto sportive a Zurigo"
-      ],
-      "provider": {
-        "@id": "https://luxuryobsession.ch/#org"
-      },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Zurich"
-        },
-        {
-          "@type": "Country",
-          "name": "Svizzera"
-        }
-      ],
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "CHF",
-        "lowPrice": "440",
-        "highPrice": "4480",
-        "offerCount": "12",
-        "availability": "https://schema.org/InStock"
-      },
-      "description": "Noleggio Ferrari a Zurigo e in Svizzera: Ferrari 458 Italia da CHF 440 per 3 ore, km illimitati. Ritiro a Nänikon incluso e consegna su richiesta."
-    },
-    {
-      "@type": [
-        "Vehicle",
-        "Car"
-      ],
-      "@id": "https://luxuryobsession.ch/#ferrari-458-italia",
-      "name": "Ferrari 458 Italia",
-      "brand": {
-        "@type": "Brand",
-        "name": "Ferrari"
-      },
-      "model": "458 Italia",
-      "vehicleModelDate": "2011",
-      "vehicleSeatingCapacity": 2,
-      "fuelType": "Petrol",
-      "image": [
-        "https://luxuryobsession.ch/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp",
-        "https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg"
-      ],
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "CHF",
-        "lowPrice": "440",
-        "highPrice": "4480",
-        "availability": "https://schema.org/InStock",
-        "url": "https://luxuryobsession.ch/it/pricing"
-      }
-    }
-  ]
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://luxuryobsession.ch/#website",
-      "url": "https://luxuryobsession.ch/",
-      "name": "Luxury Obsession",
-      "alternateName": [
-        "Luxury Obsession Switzerland",
-        "Luxury Obsession Ferrari Rental",
-        "luxuryobsession.ch"
-      ],
-      "inLanguage": [
-        "en-CH",
-        "de-CH",
-        "it-CH"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://luxuryobsession.ch/it/#webpage",
-      "url": "https://luxuryobsession.ch/it/",
-      "name": "Noleggio Ferrari Zurigo e Svizzera | 458 Italia da CHF 440",
-      "description": "Noleggio Ferrari a Zurigo e in Svizzera: Ferrari 458 Italia da CHF 440 per 3 ore, km illimitati. Ritiro a Nänikon incluso e consegna su richiesta.",
-      "inLanguage": "it-CH",
-      "isPartOf": {
-        "@id": "https://luxuryobsession.ch/#website"
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg"
-      }
-    }
-  ]
-}</script>
-<link href="https://luxuryobsession.ch/it/" rel="canonical"/><link href="https://luxuryobsession.ch/" hreflang="de-CH" rel="alternate"/><link href="https://luxuryobsession.ch/" hreflang="de" rel="alternate"/><link href="https://luxuryobsession.ch/en/" hreflang="en-CH" rel="alternate"/><link href="https://luxuryobsession.ch/en/" hreflang="en" rel="alternate"/><link href="https://luxuryobsession.ch/it/" hreflang="it-CH" rel="alternate"/><link href="https://luxuryobsession.ch/it/" hreflang="it" rel="alternate"/><link href="https://luxuryobsession.ch/en/" hreflang="x-default" rel="alternate"/><style id="lo-occasion-links-style">#occasionLinks{position:relative;padding-top:clamp(2.8rem,6vw,4.2rem)}#occasionLinks .sectionSubtitle{max-width:56rem}.seoLinkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin-top:1.35rem}.seoLinkGrid a{display:flex;align-items:center;justify-content:center;min-height:4.1rem;padding:.95rem 1rem;border:1px solid rgba(231,220,198,.14);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(231,220,198,.025));color:rgba(231,220,198,.86);text-align:center;text-decoration:none;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}.seoLinkGrid a:hover{transform:translateY(-2px);border-color:rgba(231,220,198,.30);background:linear-gradient(150deg,rgba(231,220,198,.065),rgba(255,255,255,.04));color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.055)}@media(max-width:980px){.seoLinkGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.seoLinkGrid{grid-template-columns:1fr}}</style><style data-lo-accessibility="">
+<script defer src="/assets/lo.js?v=header-pickers-2"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","@id":"https://luxuryobsession.ch/#business","name":"Luxury Obsession","url":"https://luxuryobsession.ch/","logo":"https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent","image":["https://luxuryobsession.ch/media/unwatermarked/ferrari-458-italia-front-1080.webp","https://luxuryobsession.ch/media/unwatermarked/ferrari-458-italia-front-810.webp","https://luxuryobsession.ch/media/unwatermarked/ferrari-458-italia-front-480.webp"],"description":"A Nänikon, vicino a Zurigo, noleggiamo la Ferrari 458 Italia e la Ferrari Portofino e prepariamo personalmente entrambe le vetture.","telephone":"+41765870458","email":"info@luxuryobsession.ch","address":{"@type":"PostalAddress","streetAddress":"Waldaustrasse 2","postalCode":"8606","addressLocality":"Nänikon","addressCountry":"CH"},"areaServed":[{"@type":"City","name":"Zurich"},{"@type":"Country","name":"Svizzera"}],"sameAs":["https://instagram.com/luxuryobsession.ch","https://www.tiktok.com/@luxuryobsession.ch","https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr","https://www.youtube.com/@luxuryobsessionch"],"makesOffer":[{"@type":"Offer","url":"https://luxuryobsession.ch/it/noleggio-ferrari-zurigo","itemOffered":{"@type":"Car","name":"Ferrari 458 Italia","url":"https://luxuryobsession.ch/it/noleggio-ferrari-zurigo"}},{"@type":"Offer","url":"https://luxuryobsession.ch/it/noleggio-ferrari-portofino-zurigo","itemOffered":{"@type":"Car","name":"Ferrari Portofino","url":"https://luxuryobsession.ch/it/noleggio-ferrari-portofino-zurigo"}}],"legalName":"Luxury Obsession by Anna Loi"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://luxuryobsession.ch/#org","name":"Luxury Obsession","url":"https://luxuryobsession.ch/it/","logo":"https://luxuryobsession.ch/media/icon.webp?v=logo-20261004-transparent","sameAs":["https://instagram.com/luxuryobsession.ch","https://www.tiktok.com/@luxuryobsession.ch","https://www.facebook.com/share/1GnE57WMua/?mibextid=wwXIfr","https://www.youtube.com/@luxuryobsessionch"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+41765870458","email":"info@luxuryobsession.ch","availableLanguage":["English","German","Italian"]}},{"@type":"Service","@id":"https://luxuryobsession.ch/#service","name":"Noleggio Ferrari a Zurigo","serviceType":["Noleggio Ferrari a Zurigo","Noleggio auto di lusso a Zurigo","Noleggio auto sportive a Zurigo"],"provider":{"@id":"https://luxuryobsession.ch/#org"},"areaServed":[{"@type":"City","name":"Zurich"},{"@type":"Country","name":"Svizzera"}],"offers":{"@type":"AggregateOffer","priceCurrency":"CHF","lowPrice":"390","highPrice":"4480"},"description":"A Nänikon, vicino a Zurigo, puoi scegliere fra due Ferrari dal carattere diverso. Ferrari 458 Italia · Ferrari Portofino."},{"@type":["Vehicle","Car"],"@id":"https://luxuryobsession.ch/#ferrari-458-italia","name":"Ferrari 458 Italia","brand":{"@type":"Brand","name":"Ferrari"},"model":"458 Italia","vehicleModelDate":"2011","vehicleSeatingCapacity":2,"fuelType":"Petrol","image":["https://luxuryobsession.ch/media/unwatermarked/ferrari-458-italia-front-1080.webp","https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg"],"offers":{"@type":"AggregateOffer","priceCurrency":"CHF","lowPrice":"440","highPrice":"4480","url":"https://luxuryobsession.ch/it/pricing"}},{"@type":"Car","@id":"https://luxuryobsession.ch/#portofino","name":"Ferrari Portofino","url":"https://luxuryobsession.ch/it/noleggio-ferrari-portofino-zurigo"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luxuryobsession.ch/#website","url":"https://luxuryobsession.ch/","name":"Luxury Obsession","alternateName":["Luxury Obsession Switzerland","Luxury Obsession Ferrari Rental","luxuryobsession.ch"],"inLanguage":["en-CH","de-CH","it-CH"]},{"@type":"WebPage","@id":"https://luxuryobsession.ch/it/#webpage","url":"https://luxuryobsession.ch/it/","name":"Noleggio Ferrari a Zurigo | 458 Italia e Portofino","description":"Noleggia una Ferrari a Zurigo: scegli la 458 Italia con V8 aspirato o la Portofino a cielo aperto. Confronta le tariffe e organizza con noi la partenza da Nänikon.","inLanguage":"it-CH","isPartOf":{"@id":"https://luxuryobsession.ch/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://luxuryobsession.ch/media/ferrari-458-italia-zurich-ogimage.jpg"}}]}</script>
+<link href="https://luxuryobsession.ch/it/" rel="canonical"><link href="https://luxuryobsession.ch/" hreflang="de-CH" rel="alternate"><link href="https://luxuryobsession.ch/" hreflang="de" rel="alternate"><link href="https://luxuryobsession.ch/en/" hreflang="en-CH" rel="alternate"><link href="https://luxuryobsession.ch/en/" hreflang="en" rel="alternate"><link href="https://luxuryobsession.ch/it/" hreflang="it-CH" rel="alternate"><link href="https://luxuryobsession.ch/it/" hreflang="it" rel="alternate"><link href="https://luxuryobsession.ch/en/" hreflang="x-default" rel="alternate"><style id="lo-occasion-links-style">#occasionLinks{position:relative;padding-top:clamp(2.8rem,6vw,4.2rem)}#occasionLinks .sectionSubtitle{max-width:56rem}.seoLinkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.85rem;margin-top:1.35rem}.seoLinkGrid a{display:flex;align-items:center;justify-content:center;min-height:4.1rem;padding:.95rem 1rem;border:1px solid rgba(231,220,198,.14);border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(231,220,198,.025));color:rgba(231,220,198,.86);text-align:center;text-decoration:none;font-weight:600;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}.seoLinkGrid a:hover{transform:translateY(-2px);border-color:rgba(231,220,198,.30);background:linear-gradient(150deg,rgba(231,220,198,.065),rgba(255,255,255,.04));color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.055)}@media(max-width:980px){.seoLinkGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.seoLinkGrid{grid-template-columns:1fr}}</style><style data-lo-accessibility="">
 
 /* Keyboard access and booking details; initial hero layout is unchanged. */
 .loSkipLink{position:fixed;top:8px;left:12px;transform:translateY(-180%);z-index:2147483647;padding:12px 18px;border-radius:8px;background:#e7d8b8;color:#101010;font:600 15px/1.4 system-ui;text-decoration:none}
@@ -3153,7 +838,7 @@ body.loPromoNoScroll{
 <script defer src="/assets/lo.reviews.js?v=20261003-a11y"></script>
 
 
-<script defer src="/assets/lo.booking-state.js?v=20261002-final"></script>
+<script defer src="/assets/lo.booking-state.js?v=package-pickup"></script>
 <style id="lo-compact-header">
 /* Shared compact header; kept inline to avoid a new blocking request. */
 header .brand .brandIcon{width:48px;height:48px;flex:0 0 48px;object-fit:contain}
@@ -3164,7 +849,8 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><style>.handoverInfo{margin-top:.3rem}.handoverInfo summary{width:fit-content;cursor:pointer;color:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:.16em;padding:.25rem 0}</style></head>
+<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><style>.handoverInfo{margin-top:.3rem}.handoverInfo summary{width:fit-content;cursor:pointer;color:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:.16em;padding:.25rem 0}</style><script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/lo.home-models.css"><script defer src="/assets/lo.home-models.js"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/home-desktop.css"><script defer src="/assets/home-review-paging.js"></script><script defer src="/assets/enquiry-success.js"></script><link rel="stylesheet" href="/assets/language-links.css">
+</head>
 <body>
 <a class="loSkipLink" href="#main-content">Vai al contenuto</a>
 <section aria-label="Consenso ai cookie" aria-labelledby="loConsentTitle" aria-modal="false" class="loConsentBanner is-visible" id="loConsentBanner" role="dialog">
@@ -3172,13 +858,14 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <div class="loConsentBanner__copy">
 <p class="loConsentEyebrow">Luxury Obsession</p>
 <p class="loConsentTitle" id="loConsentTitle">La tua privacy, la tua scelta</p>
-<p>Usiamo tecnologie necessarie. I cookie di analisi e pubblicità restano disattivati senza consenso. Google riceve misurazioni limitate senza cookie.</p>
+<p>«Solo singole pagine» consente a Microsoft Clarity di creare mappe di calore e registrazioni mascherate di ogni pagina senza cookie di analisi. «Accetta tutto» consente anche Google Analytics, l’analisi tra più pagine e la pubblicità. Google riceve dati di misurazione limitati senza cookie anche senza consenso.</p>
 <p class="loConsentDetail">Dettagli nelle Preferenze e nella nostra <a href="/informativa-privacy">Informativa privacy</a>.</p>
 </div>
 <div class="loConsentBanner__actions">
-<button class="loConsentButton loConsentButton--primary" data-lo-consent="accept" type="button">Accetta tutto</button>
+<button class="loConsentButton" data-lo-consent="accept" type="button">Accetta tutto</button>
 <button class="loConsentButton" data-lo-consent="reject" type="button">Rifiuta tutto</button>
-<button class="loConsentTextButton" data-lo-consent="settings" type="button">Preferenze</button>
+<button class="loConsentButton" data-lo-consent="page" type="button">Solo singole pagine</button>
+<button class="loConsentButton" data-lo-consent="settings" type="button">Preferenze</button>
 </div>
 </div>
 </section>
@@ -3186,7 +873,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <div class="container">
 <div class="navInner">
 <a aria-label="Luxury Obsession" class="brand" href="/it/">
-<img alt="Luxury Obsession icon" class="brandIcon" decoding="async" height="48" src="/media/brand-icon-60.webp?v=logo-20261004-transparent" srcset="/media/brand-icon-120.webp?v=logo-20261004-transparent 2x, /media/brand-icon-180.webp?v=logo-20261004-transparent 3x" width="48"/>
+<img alt="Luxury Obsession icon" class="brandIcon" decoding="async" height="48" src="/media/brand-icon-60.webp?v=logo-20261004-transparent" srcset="/media/brand-icon-120.webp?v=logo-20261004-transparent 2x, /media/brand-icon-180.webp?v=logo-20261004-transparent 3x" width="48">
 <span class="brandGold">Luxury Obsession</span>
 </a>
 <div class="navRight">
@@ -3194,16 +881,16 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a href="/it/galleria" id="navGallery">Galleria</a>
 <a href="/it/buono-regalo-ferrari-zurigo" id="navVoucher">Buono regalo</a>
 <a href="/it/chi-siamo" id="navAbout">Chi siamo</a>
-<a class="navCta" href="#request" id="navRequest">Richiesta</a></nav>
-<div aria-label="Lingua" class="langSelect">
+</nav>
+<a class="navCta" href="#request" id="navRequest">Richiesta</a><div class="carSelect" data-label="Le nostre Ferrari"><button type="button" aria-expanded="false" class="langToggle carToggle" aria-label="Le nostre Ferrari · Ferrari 458 Italia" aria-controls="carChoices"><span class="carIcon" data-car="458" aria-hidden="true"></span><span class="langChevron" aria-hidden="true">▾</span></button><div class="carChoices" hidden id="carChoices"><a href="/it/noleggio-ferrari-zurigo" data-model-link="" data-car-choice="458" aria-current="true"><span class="carIcon" data-car="458" aria-hidden="true"></span><span>Ferrari 458 Italia</span></a><a href="/it/noleggio-ferrari-portofino-zurigo" data-model-link="" data-car-choice="portofino"><span class="carIcon" data-car="portofino" aria-hidden="true"></span><span>Ferrari Portofino</span></a></div></div><div aria-label="Lingua" class="langSelect">
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button">
 <span aria-label="Lingua attuale" id="langCode">IT</span>
 <span aria-hidden="true" class="langChevron">▾</span>
 </button>
 <div aria-label="Seleziona lingua" class="langMenu" hidden="" id="langMenu" role="menu">
-<button class="langOption" data-lang="en" role="menuitem" type="button">English</button>
-<button class="langOption" data-lang="de" role="menuitem" type="button">Deutsch</button>
-<button class="langOption" data-lang="it" role="menuitem" type="button">Italiano</button>
+<a href="/en/" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a>
+<a href="/" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a>
+<a href="/it/" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
 <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
@@ -3218,7 +905,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <section class="showcase" id="showcase">
 <div class="mediaFull">
 <video aria-label="Video cinematico della Ferrari 458 Italia in Svizzera" autoplay="" id="showcaseVideo" loop="" muted="" playsinline="" poster="/media/poster_vertical_480.webp?v=85-susten-vertical" preload="none">
-<source data-src="/media/458-home-vertical-720p.mp4" id="showcaseSource" type="video/mp4"/>
+<source data-src="/media/458-home-vertical-720p.mp4" id="showcaseSource" type="video/mp4"></source>
 </video>
 <button id="showcasePlayback" type="button" aria-controls="showcaseVideo" aria-label="Riproduci il video della homepage"></button>
 <script>
@@ -3373,65 +1060,41 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <div class="container">
 <div class="mediaCaption">
 <div class="mediaCaptionBox">
-<p class="eyebrow" id="showcaseEyebrow">Noleggio Ferrari Zurigo</p>
-<h2 class="mediaTitle" id="showcaseTitle">Ferrari 458 Italia</h2>
+
+<div class="filmDesktop"><p class="eyebrow" id="filmEyebrow">Noleggio Ferrari Zurigo</p><h2 class="mediaTitle" id="filmHeadline">Ferrari 458 Italia &amp;<br>Ferrari Portofino</h2><p class="mediaBody" id="filmLead">Noleggia la Ferrari 458 Italia o la Ferrari Portofino a Zurigo, con tariffe chiare, una consegna personale e diverse possibilità di ritiro in Svizzera.</p></div><h2 class="mediaTitle" id="showcaseTitle">Noleggia una Ferrari</h2>
 <p class="mediaMicro" id="showcaseMicro">Noleggio esclusivo di auto sportive in Svizzera</p>
-<p class="mediaBody" id="showcaseBody">Una Ferrari 458 Italia curata con la massima attenzione a Zurigo, con tariffe trasparenti, consegna professionale e opzioni di ritiro flessibili in tutta la Svizzera.</p>
-<p class="mediaBody"><a href="/it/noleggio-ferrari-zurigo">Scopri la Ferrari 458 Italia che puoi noleggiare</a>: V8, cambio e dettagli del nostro esemplare.</p>
-<a class="btn btnPrimary" href="#request" id="showcaseCta">Richiedi disponibilità</a>
+
+
+<div class="modelChoices"><button type="button" data-pick="458" aria-expanded="false" aria-controls="about-458">Ferrari 458 Italia</button><button type="button" data-pick="portofino" aria-expanded="false" aria-controls="about-portofino">Ferrari Portofino</button></div><p class="modelDescription" id="about-458" hidden>Nella 458 Italia il V8 aspirato è appena dietro le spalle. La seduta bassa e lo sterzo preciso ti fanno sentire ogni curva. Basta tirare la paletta del cambio per sentire il motore cambiare voce.</p><p class="modelDescription" id="about-portofino" hidden>La Portofino abbina un V8 biturbo anteriore a un tetto rigido retrattile. Il suo abitacolo accogliente invita a partire, per una passeggiata sul lago a tetto aperto o per un viaggio più lungo.</p><a class="btn btnPrimary" href="#request" id="showcaseCta">Richiedi disponibilità</a>
 </div>
 </div>
 </div>
 </div>
 </div>
-</section><section class="hero" id="top">
-<div class="container heroGrid">
-<div>
-<div class="eyebrow" id="eyebrow">Zurigo, Svizzera</div>
-<h1 class="heroTitle">
-<span id="heroTitleA">Noleggio Ferrari a Zurigo</span><br/>
-<span class="heroHighlight" id="heroTitleB">– la tua Ferrari 458 Italia</span>
-</h1>
-<p class="heroSubtitle" id="heroSubtitle">Noleggia la nostra Ferrari 458 Italia da CHF 440 per 3 ore con chilometri illimitati e vivi il suo V8 aspirato da 570 CV. Parti da Nänikon, vicino a Zurigo, con ritiro incluso e una spiegazione personale dell’auto. Per un weekend, più giorni o un’intera settimana, scegli il pacchetto adatto al tuo viaggio. La consegna a Zurigo, all’aeroporto e in località selezionate della Svizzera è disponibile su richiesta, con costi confermati prima della prenotazione.</p>
-<div class="heroPills">
-<span class="heroPill" id="pill0">Ferrari 458 Italia</span>
-<span class="heroPill" id="pill1">V8 aspirato</span>
-<span class="heroPill" id="pill2">Zurigo &amp; aeroporto</span>
-<span class="heroPill" id="pill3">Tariffe chiare</span>
-<span class="heroPill" id="pill4">Più giorni &amp; settimana intera</span>
-</div>
-<div class="heroActions">
-<a class="btn btnSecondary" href="#pricing" id="ctaPricing">Vedi tariffe</a>
-<a class="btn btnPrimary" href="#request" id="ctaRequest">Richiedi disponibilità</a>
-</div>
-<p class="heroNote">
-<span id="heroNoteLine1">Disponibile ora: <strong>Ferrari 458 Italia</strong></span><br/>
-<span id="heroNoteLine2">Richiedi una data, ti rispondiamo rapidamente.</span>
-</p>
-</div>
-<div class="heroMediaCard">
-<picture class="heroPhoto">
-<source sizes="(min-width: 1000px) 420px, 0px" srcset="
-      /media/unwatermarked/gallery/hotel-terrace-landscape-480.webp 480w,
-      /media/unwatermarked/gallery/hotel-terrace-landscape-960.webp 960w,
-      /media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp 1600w
-    " type="image/webp"/>
-<img alt="Ferrari 458 Italia rossa davanti a un hotel di lusso vicino a Zurigo" decoding="async" fetchpriority="low" height="640" loading="lazy" src="/media/unwatermarked/gallery/hotel-terrace-landscape-960.webp" width="960"/>
+</section><section id="top" class="offerIntro"><div class="container"><p id="offerEyebrow" class="eyebrow">Zurigo, Svizzera</p><h1 id="offerTitle" class="heroTitle">Noleggio Ferrari a Zurigo</h1><p id="offerSummary" class="offerLead">Sulla Ferrari 458 Italia il V8 aspirato da 570 CV sale di giri appena dietro i sedili. La Ferrari Portofino ti invita invece ad abbassare il tetto e a goderti il lungolago di Zurigo nel comfort di una gran turismo.</p><p id="offerTerms" class="offerLead">Puoi noleggiare entrambe le Ferrari per poche ore, più giorni o una settimana intera. Prima della prenotazione ti spieghiamo tariffe e condizioni. Alla consegna ci prendiamo il tempo per mostrarti i comandi. Il ritiro è disponibile nella zona di Zurigo e, su richiesta, anche all’aeroporto di Zurigo o in località selezionate in Svizzera.</p><div id="offerPills" class="heroPills"><span class="heroPill">Ferrari 458 Italia</span><span class="heroPill">V8 aspirato</span><span class="heroPill">Ferrari Portofino</span><span class="heroPill">Tetto rigido retrattile</span><span class="heroPill">Zurigo &amp; aeroporto</span><span class="heroPill">Tariffe chiare</span><span class="heroPill">Più giorni &amp; settimana intera</span></div><div class="offerCars"><article class="offerCar"><picture>
+  <source media="(min-width: 1200px)" type="image/webp" width="1213" height="622"
+    sizes="auto, calc(clamp(560px, 44vw, 724px) - 1.5rem - clamp(.75rem, 1vw, 1.25rem) - 2px)"
+    srcset="/media/homepage/ferrari-458-hotel-desktop-480.webp 480w,
+        /media/homepage/ferrari-458-hotel-desktop-640.webp 640w,
+        /media/homepage/ferrari-458-hotel-desktop-800.webp 800w,
+        /media/homepage/ferrari-458-hotel-desktop-1080.webp 1080w,
+        /media/homepage/ferrari-458-hotel-desktop-1213.webp 1213w">
+  <img alt="Ferrari 458 Italia rossa davanti a un hotel di lusso vicino a Zurigo" src="/media/homepage/ferrari-458-hotel-compact-800.webp" width="800" height="432"
+    sizes="auto, (max-width: 700px) calc(100vw - 2rem - 2px), (max-width: 760px) calc(50vw - 1rem - clamp(.5rem, 1vw, .8rem) - 2px), calc(min(50vw, 560px) - 1.5rem - clamp(.5rem, 1vw, .8rem) - 2px)"
+    srcset="/media/homepage/ferrari-458-hotel-compact-480.webp 480w,
+        /media/homepage/ferrari-458-hotel-compact-640.webp 640w,
+        /media/homepage/ferrari-458-hotel-compact-800.webp 800w,
+        /media/homepage/ferrari-458-hotel-compact-1080.webp 1080w,
+        /media/homepage/ferrari-458-hotel-compact-1280.webp 1280w,
+        /media/homepage/ferrari-458-hotel-compact-1382.webp 1382w"
+    loading="lazy" fetchpriority="low" decoding="async">
 </picture>
-<div class="heroBadge">
-<div style="display:inline-flex;align-items:center;gap:0.5rem">
-<span class="heroBadgeDot"></span><span id="quoteOpen">Richieste aperte</span>
-</div>
-<span>Svizzera</span>
-</div>
-</div>
-</div>
-</section><div class="titaniumDivider"></div>
+<div class="offerCopy"><h2>Ferrari 458 Italia</h2><p>Una berlinetta a motore centrale con il V8 aspirato da 570 CV appena dietro i sedili. La seduta bassa, lo sterzo preciso e il suono del motore a ogni cambiata danno carattere a ogni curva.</p><div class="offerLinks"><a class="btn btnSecondary" href="/it/noleggio-ferrari-zurigo">Scopri la Ferrari 458 Italia</a> <a class="offerRates" data-model-link="" href="/it/pricing#458">Vedi tariffe</a></div></div></article><article class="offerCar"><picture><img src="/media/portofino/portofino-roof-down-480.webp" srcset="/media/portofino/portofino-roof-down-480.webp 480w, /media/portofino/portofino-roof-down-800.webp 800w, /media/portofino/portofino-roof-down.webp 1280w" sizes="(max-width: 700px) 94vw, (max-width: 1100px) 60vw, 800px" width="1280" height="853" loading="lazy" alt="La nostra Ferrari Portofino a tetto aperto"></picture><div class="offerCopy"><h2>Ferrari Portofino</h2><p>Una gran turismo scoperta con un V8 biturbo da 600 CV sotto il lungo cofano. A tetto aperto ti godi il panorama sul lungolago, mentre il comfort dell’abitacolo invita a proseguire anche per un viaggio più lungo.</p><div class="offerLinks"><a class="btn btnSecondary" href="/it/noleggio-ferrari-portofino-zurigo">Scopri la Ferrari Portofino</a> <a class="offerRates" data-model-link="" href="/it/pricing#portofino">Vedi tariffe</a></div></div></article></div></div></section><div class="titaniumDivider"></div>
 <section id="pricing">
 <div class="container">
 <h2 class="sectionTitle" id="packagesTitle">Tariffe per il noleggio Ferrari a Zurigo</h2>
-<p class="sectionSubtitle" id="packagesSub">Noleggi Ferrari per più giorni o per un’intera settimana, oltre a formule per mezza giornata, giornata intera e weekend.</p>
-<div class="pricingGrid" id="packagesGrid">
+<label class="fleetField">Scegli la Ferrari<select id="rateModel" data-model-select=""><option value="458">Ferrari 458 Italia</option><option value="portofino">Ferrari Portofino</option></select></label><p class="sectionSubtitle" id="packagesSub">Noleggi Ferrari per più giorni o per un’intera settimana, oltre a formule per mezza giornata, giornata intera e weekend.</p>
+<p>3 ore da Nänikon: Ferrari Portofino CHF 390 con 100 km, Ferrari 458 Italia CHF 440 con chilometri illimitati.</p><div class="pricingGrid" id="packagesGrid">
 <a class="card pricingCard" data-pkgid="P3_U" href="#request" style="color:inherit;text-decoration:none">
 <div class="pkgTop"><h3>Breve Fuga</h3></div>
 <div class="pkgMid"><div class="pricingPrice"><span>440</span><span>CHF</span></div></div>
@@ -3511,11 +1174,11 @@ ringrazio ancora Anna e suo marito per questa fantastica organizzazione, è stat
 <span lang="de">Es war eine wunderschöne Woche das Glück zu haben den Ferrari zu fahren und geniessen, ein sehr schönes Erlebniss,
 ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr sehr gut</span></template>
 <div class="loReviewControls"><button type="button" class="loReviewExpand" hidden aria-expanded="false" aria-controls="review-6-text" data-more="Mostra altro" data-less="Mostra meno">Mostra altro</button><button type="button" class="loReviewLanguage" hidden aria-controls="review-6-text" aria-pressed="false" data-original="Mostra originale" data-translate="Traduci">Mostra originale</button></div>
-<figcaption><a class="loReviewSource" href="https://maps.app.goo.gl/LpjAU7obwZRTHWcGA" rel="noopener noreferrer" target="_blank">Leggi l’originale su Google</a></figcaption></figure></div><div class="loReviewsFooter"><a href="https://maps.app.goo.gl/NUBnAA8kKw68ugHv7" rel="noopener noreferrer" target="_blank">Leggi tutte le recensioni su Google</a><span class="loReviewsDate">Valutazione verificata il <time datetime="2026-10-12">12.10.2026</time>.</span></div></div></section><section aria-labelledby="personalFerrariTitle" id="personal-ferrari"><div class="container"><h2 class="sectionTitle" id="personalFerrariTitle">Una Ferrari che conosciamo personalmente</h2><p class="sectionSubtitle">Prenoti proprio questa Ferrari 458 Italia. Conosciamo i suoi comandi, il suo carattere e il suo stato e la prepariamo personalmente per la tua esperienza. Alla consegna dedichiamo tempo alle tue domande e a un breve giro di prova insieme. Dalla prima richiesta alla riconsegna hai un contatto diretto con chi conosce davvero la vettura.</p> <a class="btn btnSecondary" href="/it/noleggio-ferrari-zurigo" hreflang="it">Noleggio Ferrari 458 Italia</a></div></section>
+<figcaption><a class="loReviewSource" href="https://maps.app.goo.gl/LpjAU7obwZRTHWcGA" rel="noopener noreferrer" target="_blank">Leggi l’originale su Google</a></figcaption></figure></div><div class="loReviewsFooter"><a href="https://maps.app.goo.gl/NUBnAA8kKw68ugHv7" rel="noopener noreferrer" target="_blank">Leggi tutte le recensioni su Google</a><span class="loReviewsDate">Valutazione verificata il <time datetime="2026-10-12">12.10.2026</time>.</span></div></div></section><section id="personal-ferrari"><div class="container" data-only-model="458"><h2 class="sectionTitle" id="personalFerrariTitle">Una Ferrari che conosciamo personalmente</h2><p class="sectionSubtitle">Prenoti proprio questa Ferrari 458 Italia. Conosciamo i suoi comandi, il suo carattere e il suo stato e la prepariamo personalmente per la tua esperienza. Alla consegna dedichiamo tempo alle tue domande e a un breve giro di prova insieme. Dalla prima richiesta alla riconsegna hai un contatto diretto con chi conosce davvero la vettura.</p> <a class="btn btnSecondary" href="/it/noleggio-ferrari-zurigo" hreflang="it">Noleggio Ferrari 458 Italia</a></div><div class="container" data-only-model="portofino"><h2 class="sectionTitle">Una Ferrari che conosciamo personalmente</h2><p class="sectionSubtitle">Quando prenoti con noi, è proprio questa la Ferrari Portofino che guiderai. La prepariamo personalmente, regoliamo insieme la posizione di guida e ti mostriamo come azionare il tetto rigido. Alla consegna ci prendiamo il tempo per le tue domande e per un breve giro insieme prima della tua partenza.</p> <a class="btn btnSecondary" href="/it/noleggio-ferrari-portofino-zurigo" hreflang="it">Noleggia la Ferrari Portofino</a></div></section>
 <section id="request">
 <div class="container">
 <h2 class="sectionTitle" id="requestTitle">Richiedi il tuo noleggio Ferrari a Zurigo</h2>
-<p class="sectionSubtitle" id="requestSub">Indicaci data, orario e punto di ritiro preferito. Ti rispondiamo personalmente con disponibilità e dettagli.</p>
+<p class="sectionSubtitle" id="requestSub">Accettiamo già richieste per la prossima stagione. Contiamo di riprendere le uscite tra fine febbraio e inizio marzo 2027. Ti confermiamo personalmente modello, data ed eventuali spese di consegna.</p>
 <div class="requestLayout">
 <div class="card carbonPanel carbonDark requestContactCard">
 <div class="requestCardHeader">
@@ -3534,33 +1197,33 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <a class="ctaBtn" href="mailto:info@luxuryobsession.ch" id="btnEmail">Email</a>
 </div>
 </div>
-<form action="/submitted_form/?lang=it&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
-<input name="form-name" type="hidden" value="quote-request-summary-v6"/>
-<input id="formLanguage" name="language" type="hidden" value="it"/>
-<input id="requestSummary" name="request_summary" type="hidden"/>
+<form data-clarity-mask="true" action="/submitted_form/?lang=it&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
+<input name="form-name" type="hidden" value="quote-request-summary-v6">
+<input id="formLanguage" name="language" type="hidden" value="it">
+<input id="requestSummary" name="request_summary" type="hidden">
 <p hidden="">
-<label>Do not fill this out: <input id="botField" name="bot-field"/></label>
+<label>Do not fill this out: <input id="botField" name="bot-field"></label>
 </p>
 <h3 id="formTitle" style="margin-top:0">La tua richiesta</h3>
 <div class="fieldGroup">
 <label for="carId" id="lblCar">Auto</label>
-<select id="carId" name="car_id">
+<select id="carId" name="car_id" data-model-select="">
 <option value="458">Ferrari 458 Italia</option>
-</select>
-<p class="pricingNote" id="carNote" style="margin:0.35rem 0 0">Disponibile ora: Ferrari 458 Italia.</p>
+<option value="portofino">Ferrari Portofino</option></select>
+<p class="pricingNote" id="carNote" style="margin:0.35rem 0 0">Prepariamo la tua Ferrari a Nänikon e alla consegna ti mostriamo i comandi con calma. Ti confermiamo personalmente data, pacchetto e prezzo.</p>
 </div>
 <div class="grid12">
 <div class="fieldGroup span-4 span-md-6 span-sm-12">
 <label for="fullName" id="lblName">Nome e cognome</label>
-<input autocomplete="name" id="fullName" maxlength="120" name="full_name" required=""/>
+<input autocomplete="name" id="fullName" maxlength="120" name="full_name" required="">
 </div>
 <div class="fieldGroup span-4 span-md-6 span-sm-12">
 <label for="email" id="lblEmail">Email</label>
-<input autocomplete="email" id="email" maxlength="254" name="email" required="" type="email"/>
+<input autocomplete="email" id="email" maxlength="254" name="email" required="" type="email">
 </div>
 <div class="fieldGroup span-4 span-md-12 span-sm-12">
 <label for="phone" id="lblPhone">Telefono</label>
-<input autocomplete="tel" id="phone" inputmode="tel" maxlength="40" name="phone" type="tel"/>
+<input autocomplete="tel" id="phone" inputmode="tel" maxlength="40" name="phone" type="tel">
 </div>
 </div>
 <div class="loBookingRateRow"><div class="fieldGroup">
@@ -3572,7 +1235,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div></div>
 <div class="loBookingDateRow"><div class="fieldGroup calWrap">
 <label for="preferredDate" id="lblDate">Data preferita</label>
-<input aria-controls="calPopup" aria-expanded="false" aria-haspopup="dialog" id="preferredDate" readonly="" role="combobox" type="text"/><noscript><style>#preferredDate{display:none!important}</style><input aria-label="Data preferita" id="preferredDateNoJs" name="preferred_date" type="date"/></noscript>
+<input aria-controls="calPopup" aria-expanded="false" aria-haspopup="dialog" id="preferredDate" readonly role="combobox" type="text"><noscript><style>#preferredDate{display:none!important}</style><input aria-label="Data preferita" id="preferredDateNoJs" name="preferred_date" type="date"></noscript>
 <div aria-label="Calendario" class="calPopup" id="calPopup" role="dialog">
 <div class="calHeader">
 <button aria-label="Mese precedente" class="calNavBtn" id="calPrev" type="button">‹</button>
@@ -3602,17 +1265,17 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div>
 </div>
 </section>
-<section aria-labelledby="occasionLinksTitle" id="occasionLinks"><div class="container"><details class="occasionAccordion" id="occasionLinksDetails" open=""><summary class="occasionAccordionSummary"><span class="occasionAccordionLabel">Esperienze Ferrari per occasioni speciali</span></summary><div class="occasionAccordionContent"><h2 class="sectionTitle" id="occasionLinksTitle">Noleggio Ferrari per occasioni speciali</h2><p class="sectionSubtitle">La Ferrari 458 Italia può essere più di una guida: regalo, auto per matrimonio, sorpresa di compleanno, set fotografico o momento aziendale premium.</p><div class="seoLinkGrid"><a href="/it/buono-regalo-ferrari-zurigo">Buono regalo Ferrari Zurigo</a><a href="/it/noleggio-ferrari-matrimonio-zurigo">Ferrari per matrimonio</a><a href="/it/noleggio-ferrari-compleanno-zurigo">Ferrari per compleanno</a><a href="/it/noleggio-ferrari-fotoshooting-zurigo">Ferrari per fotoshooting</a><a href="/it/noleggio-ferrari-evento-aziendale-zurigo">Ferrari per evento aziendale</a></div></div></details></div></section>
+<section aria-labelledby="occasionLinksTitle" id="occasionLinks"><div class="container"><details class="occasionAccordion" id="occasionLinksDetails" open=""><summary class="occasionAccordionSummary"><span class="occasionAccordionLabel">Esperienze Ferrari per occasioni speciali</span></summary><div class="occasionAccordionContent"><h2 class="sectionTitle" id="occasionLinksTitle">Noleggio Ferrari per occasioni speciali</h2><p class="sectionSubtitle">Una Ferrari può essere più di una guida: regalo, auto per matrimonio, sorpresa di compleanno, set fotografico o momento aziendale premium.</p><div class="seoLinkGrid"><a href="/it/buono-regalo-ferrari-zurigo">Buono regalo Ferrari Zurigo</a><a href="/it/noleggio-ferrari-matrimonio-zurigo">Ferrari per matrimonio</a><a href="/it/noleggio-ferrari-compleanno-zurigo">Ferrari per compleanno</a><a href="/it/noleggio-ferrari-fotoshooting-zurigo">Ferrari per fotoshooting</a><a href="/it/noleggio-ferrari-evento-aziendale-zurigo">Ferrari per evento aziendale</a></div></div></details></div></section>
 <section aria-labelledby="seoSupportTitle" id="seoSupport">
 <div class="container">
 <details class="seoAccordion" id="seoSupportDetails">
 <summary class="seoAccordionSummary">
 <h2 class="seoAccordionTitle" id="seoSupportTitle">Maggiori informazioni sulla nostra offerta Ferrari a Zurigo</h2>
 </summary>
-<div class="seoAccordionContent">
-<div aria-labelledby="seoIntroTitle" class="seoAccordionBlock" id="seoIntro">
+<div class="seoAccordionContent" data-only-model="458">
+<div aria-labelledby="seoIntroTitle" class="seoAccordionBlock seoIntroLayout" id="seoIntro">
 <h2 class="sectionTitle" id="seoIntroTitle">Noleggio Ferrari in Svizzera, con partenza da Zurigo</h2>
-<p class="sectionSubtitle" id="seoIntroSub">Luxury Obsession propone il noleggio della Ferrari 458 Italia a Zurigo e in località selezionate della Svizzera, con preparazione accurata, condizioni trasparenti e assistenza personale. Puoi partire dalla nostra sede a Nänikon oppure concordare una consegna in base al tuo itinerario.</p>
+<p class="sectionSubtitle" id="seoIntroSub">A Nänikon, vicino a Zurigo, prepariamo personalmente la 458 Italia e la Portofino. Raccontaci il tuo itinerario e ti aiutiamo a scegliere la Ferrari e il pacchetto per la tua giornata.</p>
 <div class="seoIntroGrid">
 <article class="card carbonPanel carbonDark seoIntroCard">
 <h3 id="seoCard1Title">Noleggio Ferrari a Zurigo</h3>
@@ -3632,8 +1295,28 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <p>Luxury Obsession unisce standard di noleggio professionali a un’assistenza attenta e personale: preparazione accurata della vettura, consegna professionale, condizioni chiare per pagamento e deposito e supporto diretto prima e durante la guida. La Ferrari è disponibile per esperienze più brevi, viaggi di più giorni e settimane intere, oltre che per compleanni, anniversari, regali aziendali e ospiti che desiderano scoprire la Svizzera.</p>
 </div>
 </div>
+<div class="seoAccordionBlock seoLinksLayout"><h2 class="sectionTitle">Organizza il tuo noleggio Ferrari</h2><p class="sectionSubtitle">Scopri la Ferrari che guiderai, le possibilità di noleggio in Svizzera e il punto di ritiro più comodo per il tuo viaggio.</p><div class="seoIntroGrid"><article class="card carbonPanel carbonDark seoIntroCard"><h3>La Ferrari 458 Italia in dettaglio</h3><p>Scopri il V8 aspirato in posizione centrale e come si svolgono la consegna e i primi chilometri.</p><a href="/it/noleggio-ferrari-zurigo">Noleggia la Ferrari 458 Italia</a></article><article class="card carbonPanel carbonDark seoIntroCard"><h3>Noleggio Ferrari in Svizzera</h3><p>Organizza un viaggio di più giorni da Zurigo e scopri le possibilità di consegna nelle diverse regioni.</p><a href="/it/noleggio-ferrari-svizzera">Scopri il noleggio in Svizzera</a></article><article class="card carbonPanel carbonDark seoIntroCard"><h3>Punti di ritiro in Svizzera</h3><p>Confronta Nänikon, aeroporto di Zurigo e altri punti di consegna, con le relative tariffe.</p><a href="/it/locations">Vedi i punti di ritiro</a></article></div></div></div>
+<div class="seoAccordionContent" data-only-model="portofino"><div class="seoAccordionBlock seoIntroLayout">
+<h2 class="sectionTitle">Ferrari Portofino a Zurigo</h2>
+<p class="sectionSubtitle">Una giornata sul lago di Zurigo comincia già quando abbassi il tetto. Scopri la Portofino e organizza i dettagli della tua partenza.</p>
+<div class="seoIntroGrid">
+<article class="card carbonPanel carbonDark seoIntroCard">
+<h3>Una gran turismo a cielo aperto</h3>
+<p>La Ferrari Portofino è la nostra gran turismo scoperta. Il V8 biturbo è davanti e il tetto rigido retrattile apre l’abitacolo al cielo. Il comfort a bordo si apprezza tanto in un lungo viaggio quanto in una passeggiata sul lago.</p>
+</article>
+<article class="card carbonPanel carbonDark seoIntroCard">
+<h3>In partenza da Nänikon</h3>
+<p>Ti mostriamo tetto e comandi e facciamo un breve giro insieme. Per una giornata sul lago puoi seguire la riva da Meilen a Rapperswil passando per Stäfa.</p>
+</article>
+<article class="card carbonPanel carbonDark seoIntroCard"><h3>Link utili per pianificare</h3><p>Consulta le <a href="/it/pricing#portofino">tariffe della Portofino</a> e la pagina sul <a href="/it/noleggio-ferrari-portofino-zurigo">noleggio della Ferrari Portofino</a> per prepararti alla consegna. Se stai organizzando un <a href="/it/noleggio-ferrari-svizzera">noleggio Ferrari in Svizzera</a>, trovi qui i <a href="/it/locations">punti di ritiro e zone di consegna</a>. Per scegliere un itinerario, scopri le nostre <a href="/it/experiences">esperienze di guida</a> e il <a href="/it/blog">Journal</a>.</p></article>
 </div>
-</details>
+
+<div class="seoIntroExtra">
+<p>Con la Portofino puoi costeggiare il lago passando da Meilen e Stäfa. Prevedi del tempo per una sosta a Rapperswil o per una deviazione tra le colline dell’Oberland zurighese. Per saperne di più, leggi la <a href="/it/ferrari-portofino">guida alla Ferrari Portofino</a>.</p>
+<p>Luxury Obsession unisce standard di noleggio professionali a un’assistenza attenta e personale: preparazione accurata della vettura, consegna professionale, condizioni chiare per pagamento e deposito e supporto diretto prima e durante la guida. La Ferrari è disponibile per esperienze più brevi, viaggi di più giorni e settimane intere, oltre che per compleanni, anniversari, regali aziendali e ospiti che desiderano scoprire la Svizzera.</p>
+</div>
+</div>
+<div class="seoAccordionBlock seoLinksLayout"><h2 class="sectionTitle">Organizza il tuo noleggio Ferrari</h2><p class="sectionSubtitle">Scopri la Ferrari che guiderai, le possibilità di noleggio in Svizzera e il punto di ritiro più comodo per il tuo viaggio.</p><div class="seoIntroGrid"><article class="card carbonPanel carbonDark seoIntroCard"><h3>La Ferrari Portofino in dettaglio</h3><p>Scopri il V8 biturbo, il tetto rigido retrattile e l’abitacolo della nostra Portofino. Ti spieghiamo come si svolgono la consegna e i primi chilometri.</p><a href="/it/noleggio-ferrari-portofino-zurigo">Noleggia la Ferrari Portofino</a></article><article class="card carbonPanel carbonDark seoIntroCard"><h3>Noleggio Ferrari in Svizzera</h3><p>Organizza un viaggio di più giorni da Zurigo e scopri le possibilità di consegna nelle diverse regioni.</p><a href="/it/noleggio-ferrari-svizzera">Scopri il noleggio in Svizzera</a></article><article class="card carbonPanel carbonDark seoIntroCard"><h3>Punti di ritiro in Svizzera</h3><p>Confronta Nänikon, aeroporto di Zurigo e altri punti di consegna, con le relative tariffe.</p><a href="/it/locations">Vedi i punti di ritiro</a></article></div></div></div></details>
 </div>
 </section><section id="contact">
 <div class="container">
@@ -3644,7 +1327,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <div class="pickupFrame carbonPanel carbonPanelTight carbonDark" id="pickupFrame">
 <h3 id="pickupTitle">Ritiro</h3>
 <p class="pricingNote" style="margin-top:0">
-<strong id="pickupAddress"></strong><br/>
+<strong id="pickupAddress"></strong><br>
 <span id="pickupNote">Ritiro principale vicino a Zurigo. Altre location su richiesta.</span>
 </p>
 <div class="ctaRow">
@@ -3681,7 +1364,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <div class="container">
 <h2 class="sectionTitle" id="faqTitle">FAQ</h2>
 <p class="sectionSubtitle" id="faqSub">Domande frequenti sul noleggio Ferrari a Zurigo.</p>
-<div class="faqList">
+<div class="faqList"><details class="card carbonPanel carbonDark faqItem"><summary class="faqSummary">Quali Ferrari posso noleggiare a Zurigo e quale mi consigliate?</summary><div class="faqAnswer"><p>Se ami il suono del V8 agli alti regimi e la precisione di una coupé a motore centrale tra le curve, ti consigliamo la nostra Ferrari 458 Italia. Per un giro in due a cielo aperto, un matrimonio o un fine settimana fuori porta, sceglieremmo la Ferrari Portofino, con il suo tetto rigido retrattile e un abitacolo pensato per viaggiare.</p></div></details>
 <details class="card carbonPanel carbonDark faqItem">
 <summary class="faqSummary" id="faqQ1">Cosa è incluso nel noleggio</summary>
 <div class="faqAnswer"><p id="faqA1">Assistenza personale, consegna con briefing completo e supporto durante la tua esperienza.</p></div>
@@ -3729,7 +1412,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <footer>
 <div class="container footerInner">
 <div class="footerLeft">© <span id="year">2026</span> Luxury Obsession</div>
-<div class="footerCenter">Disponibile ora: Ferrari 458 Italia</div>
+<div class="footerCenter">Ferrari 458 Italia · Ferrari Portofino</div>
 <div class="footerNap">
 <span class="footerNapItem">Luxury Obsession by Anna Loi</span>
 <span class="footerNapItem">Nänikon 8606, Svizzera</span>
@@ -3743,60 +1426,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div>
 </div>
 </footer>
-<!-- PROMO DISABLED 2026-06: expired DRIVE458 offer kept here for future reference.
-<div aria-live="polite" class="loPromoBanner" hidden="" id="loPromoBanner">
-<div class="loPromoBannerInner">
-<button aria-label="Close offer" class="loPromoClose" id="loPromoClose" type="button">×</button>
-<div aria-hidden="true" class="loPromoPercent">15%</div>
-<div class="loPromoContent">
-<p class="loPromoKicker" id="loPromoKicker">Limited driving offer</p>
-<p class="loPromoTitle" id="loPromoTitle">On selected extended Ferrari experiences.</p>
-<button class="loPromoButton" id="loPromoOpen" type="button">Get to know more</button>
-</div>
-</div>
-</div>
-<div aria-hidden="true" class="loPromoModal" hidden="" id="loPromoModal">
-<div class="loPromoBackdrop" data-lo-promo-close=""></div>
-<section aria-describedby="loPromoModalDescription" aria-labelledby="loPromoModalTitle" aria-modal="true" class="loPromoDialog" role="dialog">
-<button aria-label="Close offer details" class="loPromoModalClose" data-lo-promo-close="" id="loPromoModalClose" type="button">×</button>
-<p class="loPromoModalEyebrow" id="loPromoModalEyebrow">Luxury Obsession offer</p>
-<h2 id="loPromoModalTitle">15% on selected Ferrari 458 Italia experiences</h2>
-<p id="loPromoModalDescription">A limited driving offer for guests who want more time with the Ferrari 458 Italia, from half day escapes to full week experiences.</p>
-<div class="loPromoCodeBox">
-<span class="loPromoCodeLabel" id="loPromoCodeLabel">Coupon code</span>
-<strong class="loPromoCode">DRIVE458</strong>
-</div>
-<div class="loPromoGrid">
-<div class="loPromoDetail">
-<h3 id="loPromoAppliesTitle">Applies to</h3>
-<ul id="loPromoAppliesList">
-<li>6h experiences</li>
-<li>12h experiences</li>
-<li>24h experiences</li>
-<li>48h experiences</li>
-<li>Full week experiences</li>
-</ul>
-</div>
-<div class="loPromoDetail">
-<h3 id="loPromoValidityTitle">Validity</h3>
-<ul id="loPromoValidityList">
-<li>Valid until May 18, 2026</li>
-<li>Subject to availability</li>
-<li>Coupon must be mentioned when requesting the booking</li>
-<li>Not applicable to the 3h Brief Escape</li>
-<li>Not applicable to the Weekday Privilege package</li>
-</ul>
-</div>
-</div>
-<div class="loPromoActions">
-<a class="btn btnPrimary" href="mailto:info@luxuryobsession.ch" id="loPromoEmail">Get more information by email</a>
-<button class="loPromoButton" data-lo-promo-close="" id="loPromoMaybeLater" type="button">Maybe later</button>
-</div>
-<p class="loPromoFineprint" id="loPromoFineprint">Final confirmation, date availability, driver requirements and booking conditions are confirmed personally before payment.</p>
-</section>
-</div>
-
---><script>
+<script src="/assets/home-copy.js"></script><script>
     const CONTACT = {
       whatsappNumberE164: "+41765870458",
       phoneE164: "+41 76 587 04 58",
@@ -4044,7 +1674,10 @@ const DEFAULT_PACKAGES =
       finally{ if(timer) clearTimeout(timer); }
     }
 
-    const I18N = {"en":{"navPricing":"Rates","navBlog":"Journal","navContact":"Contact","navRequest":"Request","eyebrow":"Zurich, Switzerland","heroTitleA":"Ferrari rental in Zurich","heroTitleB":"– your Ferrari 458 Italia","heroSubtitle":"Rent a meticulously maintained Ferrari 458 Italia in Zurich and experience its 570 hp naturally aspirated V8. Luxury Obsession offers flexible multi-day and full-week Ferrari rentals, as well as shorter driving experiences, with transparent pricing, clear rental terms and a professional vehicle handover. Pickup is available in the Zurich area; handover at Zurich Airport or selected locations across Switzerland can be arranged on request.","pill0":"Ferrari 458 Italia","pill1":"Naturally aspirated V8","pill2":"Zurich & airport pickup","pill3":"Clear rates","pill4":"Multi-day & full week","ctaPricing":"View rates","ctaRequest":"Request availability","packagesTitle":"Ferrari rental rates in Zurich","packagesSub":"Multi-day and full-week Ferrari rentals, as well as half-day, full-day and weekend options.","requestTitle":"Request your Ferrari rental in Zurich","requestSub":"Tell us your preferred date, time, and pickup point. We will reply personally with availability and details.","directTitle":"Concierge contact","directBody":"If you prefer to message or call, we will assist you.","bul1":"Discreet, fast replies","bul2":"Transparent confirmation in writing","bul3":"Tailored pickup options","formTitle":"Your request","car":"Car","carNote":"Currently available: Ferrari 458 Italia.","name":"Full name","email":"Email","phone":"Phone","package":"Rate","date":"Preferred date","datePick":"Select","time":"Preferred time","timePick":"Select","notes":"Notes","notesHint":"Anything we should know about your request","send":"Send request","prepared":"We will contact you shortly.","pickupTitle":"Pickup","pickupNote":"Main pickup near Zurich. Alternative locations on request.","openMaps":"Open in Google Maps","otherPickup":"Other pickup locations","follow":"Follow","followBody":"Instagram, Facebook, TikTok and YouTube for photos, routes and updates.","quoteOpen":"Requests open","pickupLocation":"Pickup location","packagesNote":"All requests are subject to availability. Minimum age 21; valid driving licence held for at least three years; refundable deposit from CHF 1,500.","heroNoteLine1":"Available now: <strong>Ferrari 458 Italia</strong>","heroNoteLine2":"Request a date and we will reply quickly.","showcaseEyebrow":"Ferrari rental Zurich","showcaseTitle":"Ferrari 458 Italia","showcaseBody":"A meticulously maintained Ferrari 458 Italia in Zurich, with transparent rates, professional handover and flexible pickup options across Switzerland.","showcaseCta":"Request Ferrari availability","navRates":"Rates","navPhilosophy":"Our Philosophy","navExperiences":"Experiences","navImpressum":"Impressum","faqTitle":"FAQ","faqSub":"Common questions about Ferrari rental in Zurich.","faqs":[{"q":"What is included in the Ferrari rental experience","a":"Personal support, a full handover and briefing, and concierge assistance during your booking."},{"q":"How do I request a date","a":"Use the request form or WhatsApp. We confirm availability and terms personally."},{"q":"Do I pay in advance","a":"Yes. Payment is always in advance. Your booking is confirmed after payment and written acceptance of the terms."},{"q":"Is a security deposit required","a":"Yes. A refundable deposit is required. CHF 1,500 for drivers aged 25 or above, CHF 3,000 otherwise. It is refunded after the return check."},{"q":"What documents do I need","a":"A valid driving licence and a valid ID or passport. We may request additional details for insurance."},{"q":"Can tourists or international visitors rent","a":"Yes, if your licence is valid for driving in Switzerland and you meet our requirements."},{"q":"Where is pickup and do you offer delivery in Zurich","a":"Pickup is near Zurich. Delivery or alternative pickup is available on request, with transparent fees shared during confirmation."},{"q":"How many kilometres are included","a":"Each package includes a stated kilometre allowance. Extra kilometres are charged as confirmed for your booking."},{"q":"Can I add a second driver","a":"Yes, on request. The second driver must meet the same requirements."},{"q":"What is your cancellation policy","a":"It depends on timing and availability. We confirm the exact cancellation and rescheduling terms in writing before payment."}]},"de":{"navPricing":"Tarife","navBlog":"Journal","navContact":"Kontakt","navRequest":"Anfrage","eyebrow":"Zürich, Schweiz","heroTitleA":"Ferrari mieten in Zürich","heroTitleB":"– dein Ferrari 458 Italia","heroSubtitle":"Miete einen sorgfältig gepflegten Ferrari 458 Italia in Zürich und erlebe seinen 570 PS starken V8-Saugmotor. Luxury Obsession bietet flexible Mietoptionen für mehrere Tage oder eine ganze Woche sowie für kürzere Fahrerlebnisse – mit transparenten Preisen, klaren Mietbedingungen und einer professionellen Fahrzeugübergabe. Die Abholung ist im Raum Zürich möglich; Übergaben am Flughafen Zürich oder an ausgewählten Orten in der Schweiz können auf Anfrage arrangiert werden.","pill0":"Ferrari 458 Italia","pill1":"V8-Saugmotor","pill2":"Zürich & Flughafen","pill3":"Klare Tarife","pill4":"Mehrere Tage & ganze Woche","ctaPricing":"Tarife ansehen","ctaRequest":"Verfügbarkeit anfragen","packagesTitle":"Tarife für Ferrari Miete in Zürich","packagesSub":"Mietoptionen für mehrere Tage oder eine ganze Woche sowie für Halbtag, Ganztag und Wochenende.","requestTitle":"Ferrari in Zürich anfragen","requestSub":"Nenne Datum, Uhrzeit und gewünschten Abholort. Wir bestätigen Verfügbarkeit und Details persönlich.","directTitle":"Direkter Kontakt","directBody":"Wenn du lieber schreibst oder anrufst, helfen wir dir persönlich.","bul1":"Diskret, schnell","bul2":"Transparente Bestätigung schriftlich","bul3":"Abholung nach Wunsch","formTitle":"Deine Anfrage","car":"Fahrzeug","carNote":"Aktuell verfügbar: Ferrari 458 Italia.","name":"Name","email":"E-Mail","phone":"Telefon","package":"Tarif","date":"Wunschtermin","datePick":"Wählen","time":"Wunschzeit","timePick":"Wählen","notes":"Notizen","notesHint":"Gibt es etwas Wichtiges zu deiner Anfrage","send":"Anfrage senden","prepared":"Wir melden uns in Kürze.","pickupTitle":"Abholung","pickupNote":"Hauptabholung bei Zürich. Alternative Orte auf Anfrage.","openMaps":"In Google Maps öffnen","otherPickup":"Weitere Abholorte","follow":"Folgen","followBody":"Instagram, Facebook, TikTok und YouTube für Bilder, Routen und Updates.","quoteOpen":"Anfragen offen","pickupLocation":"Abholort","packagesNote":"Alle Anfragen vorbehaltlich Verfügbarkeit. Mindestalter 21 Jahre; gültiger Führerausweis seit mindestens drei Jahren; rückerstattbare Kaution ab CHF 1’500.","heroNoteLine1":"Jetzt verfügbar: <strong>Ferrari 458 Italia</strong>","heroNoteLine2":"Datum anfragen, wir melden uns schnell zurück.","showcaseEyebrow":"Ferrari mieten Zürich","showcaseTitle":"Ferrari 458 Italia","showcaseBody":"Ein sorgfältig gepflegter Ferrari 458 Italia in Zürich mit transparenten Tarifen, professioneller Übergabe und flexiblen Abholoptionen in der ganzen Schweiz.","showcaseCta":"Ferrari Verfügbarkeit anfragen","navRates":"Tarife","navPhilosophy":"Unsere Philosophie","navExperiences":"Anlässe","navImpressum":"Impressum","faqTitle":"FAQ","faqSub":"Häufige Fragen zur Ferrari Miete in Zürich.","faqs":[{"q":"Was ist in der Ferrari Miete enthalten","a":"Persönliche Betreuung, ausführliche Übergabe und Einweisung sowie Unterstützung während deiner Buchung."},{"q":"Wie frage ich einen Termin an","a":"Über das Anfrageformular oder per WhatsApp. Wir bestätigen Verfügbarkeit und Konditionen persönlich."},{"q":"Muss ich im Voraus bezahlen","a":"Ja. Die Zahlung erfolgt immer im Voraus. Die Buchung gilt nach Zahlung und schriftlicher Bestätigung der Bedingungen als fix."},{"q":"Ist eine Kaution erforderlich","a":"Ja. Eine rückerstattbare Kaution ist erforderlich. CHF 1,500 ab 25 Jahren, CHF 3,000 unter 25. Rückzahlung nach Rückgabe und Kontrolle."},{"q":"Welche Dokumente brauche ich","a":"Gültiger Führerausweis sowie gültiger Ausweis oder Reisepass. Für die Versicherung können weitere Angaben nötig sein."},{"q":"Können Touristen mieten","a":"Ja, sofern dein Führerausweis in der Schweiz gültig ist und du die Anforderungen erfüllst."},{"q":"Wo findet die Übergabe statt und bietet ihr Lieferung an","a":"Die Übergabe ist nahe Zürich. Lieferung oder alternative Übergabe ist auf Anfrage möglich, mit transparenten Gebühren bei der Bestätigung."},{"q":"Wie viele Kilometer sind inklusive","a":"Jedes Paket enthält ein definiertes Kilometerkontingent. Mehrkilometer werden gemäss Bestätigung verrechnet."},{"q":"Kann ich einen zweiten Fahrer hinzufügen","a":"Ja, auf Anfrage. Der zweite Fahrer muss die gleichen Anforderungen erfüllen."},{"q":"Wie sind Storno und Umbuchung geregelt","a":"Das hängt vom Zeitpunkt und von der Verfügbarkeit ab. Die genauen Bedingungen bestätigen wir schriftlich vor der Zahlung."}]},"it":{"navPricing":"Tariffe","navBlog":"Journal","navContact":"Contatti","navRequest":"Richiesta","eyebrow":"Zurigo, Svizzera","heroTitleA":"Noleggio Ferrari a Zurigo","heroTitleB":"– la tua Ferrari 458 Italia","heroSubtitle":"Noleggia la nostra Ferrari 458 Italia da CHF 440 per 3 ore con chilometri illimitati e vivi il suo V8 aspirato da 570 CV. Parti da Nänikon, vicino a Zurigo, con ritiro incluso e una spiegazione personale dell’auto. Per un weekend, più giorni o un’intera settimana, scegli il pacchetto adatto al tuo viaggio. La consegna a Zurigo, all’aeroporto e in località selezionate della Svizzera è disponibile su richiesta, con costi confermati prima della prenotazione.","pill0":"Ferrari 458 Italia","pill1":"V8 aspirato","pill2":"Zurigo & aeroporto","pill3":"Tariffe chiare","pill4":"Più giorni & settimana intera","ctaPricing":"Vedi tariffe","ctaRequest":"Richiedi disponibilità","packagesTitle":"Tariffe per il noleggio Ferrari a Zurigo","packagesSub":"Noleggi Ferrari per più giorni o per un’intera settimana, oltre a formule per mezza giornata, giornata intera e weekend.","requestTitle":"Richiedi il tuo noleggio Ferrari a Zurigo","requestSub":"Indicaci data, orario e punto di ritiro preferito. Ti rispondiamo personalmente con disponibilità e dettagli.","directTitle":"Contatto diretto","directBody":"Se preferisci scriverci o chiamarci, ti assistiamo personalmente.","bul1":"Risposte rapide e discrete","bul2":"Conferma trasparente per iscritto","bul3":"Opzioni di ritiro su richiesta","formTitle":"La tua richiesta","car":"Auto","carNote":"Disponibile ora: Ferrari 458 Italia.","name":"Nome e cognome","email":"Email","phone":"Telefono","package":"Tariffa","date":"Data preferita","datePick":"Seleziona","time":"Orario preferito","timePick":"Seleziona","notes":"Note","notesHint":"Indicazioni utili per la tua richiesta","send":"Invia richiesta","prepared":"Ti contattiamo a breve.","pickupTitle":"Ritiro","pickupNote":"Ritiro principale vicino a Zurigo. Altre location su richiesta.","openMaps":"Apri in Google Maps","otherPickup":"Altri luoghi di ritiro","follow":"Seguici","followBody":"Instagram, Facebook, TikTok e YouTube per foto, itinerari e aggiornamenti.","quoteOpen":"Richieste aperte","pickupLocation":"Luogo di ritiro","packagesNote":"Tutte le richieste sono soggette a disponibilità. Età minima 21 anni; patente valida da almeno tre anni; cauzione rimborsabile da CHF 1’500.","heroNoteLine1":"Disponibile ora: <strong>Ferrari 458 Italia</strong>","heroNoteLine2":"Richiedi una data, ti rispondiamo rapidamente.","showcaseEyebrow":"Noleggio Ferrari Zurigo","showcaseTitle":"Ferrari 458 Italia","showcaseBody":"Una Ferrari 458 Italia curata con la massima attenzione a Zurigo, con tariffe trasparenti, consegna professionale e opzioni di ritiro flessibili in tutta la Svizzera.","showcaseCta":"Richiedi disponibilità","navRates":"Tariffe","navPhilosophy":"La nostra filosofia","navExperiences":"Esperienze","navImpressum":"Impressum","faqTitle":"FAQ","faqSub":"Domande frequenti sul noleggio Ferrari a Zurigo.","faqs":[{"q":"Cosa è incluso nel noleggio","a":"Assistenza personale, consegna con briefing completo e supporto durante la tua esperienza."},{"q":"Come posso richiedere una data","a":"Compila il modulo di richiesta o scrivici su WhatsApp. Confermiamo disponibilità e condizioni personalmente."},{"q":"Il pagamento è anticipato","a":"Sì. Il pagamento è sempre anticipato. La prenotazione è confermata dopo il pagamento e l'accettazione scritta delle condizioni."},{"q":"È richiesta una cauzione","a":"Sì. È richiesta una cauzione rimborsabile. CHF 1,500 dai 25 anni in su, CHF 3,000 sotto i 25. Rimborso dopo riconsegna e controllo."},{"q":"Quali documenti servono","a":"Patente valida e documento di identità o passaporto. Potremmo richiedere ulteriori informazioni per l'assicurazione."},{"q":"Possono noleggiare anche i turisti","a":"Sì, se la tua patente è valida per guidare in Svizzera e soddisfi i requisiti."},{"q":"Dove avviene la consegna e fate anche delivery a Zurigo","a":"La consegna è vicino a Zurigo. Consegna a domicilio o punto alternativo su richiesta, con costi chiari al momento della conferma."},{"q":"Quanti chilometri sono inclusi","a":"Ogni pacchetto include un limite chilometrico. I chilometri extra sono addebitati come indicato nella conferma."},{"q":"Posso aggiungere un secondo guidatore","a":"Sì, su richiesta. Il secondo guidatore deve soddisfare gli stessi requisiti."},{"q":"Qual è la politica di cancellazione","a":"Dipende dal momento e dalla disponibilità. Confermiamo le condizioni di cancellazione e riprogrammazione per iscritto prima del pagamento."}]}};    function localizedPackageDuration(value, currentLang){
+    const I18N = window.LOHomeCopy;
+    Object.assign(I18N.de, {"heroTitleB": "– dein Ferrari 458 Italia", "heroSubtitle": "Miete einen sorgfältig gepflegten Ferrari 458 Italia in Zürich und erlebe seinen 570 PS starken V8-Saugmotor. Luxury Obsession bietet flexible Mietoptionen für mehrere Tage oder eine ganze Woche sowie für kürzere Fahrerlebnisse – mit transparenten Preisen, klaren Mietbedingungen und einer professionellen Fahrzeugübergabe. Die Abholung ist im Raum Zürich möglich; Übergaben am Flughafen Zürich oder an ausgewählten Orten in der Schweiz können auf Anfrage arrangiert werden.", "pill1": "V8-Saugmotor", "carNote": "Ferrari 458 Italia · Ferrari Portofino", "heroNoteLine1": "Jetzt verfügbar: <strong>Ferrari 458 Italia</strong>", "showcaseEyebrow": "Ferrari mieten Zürich", "showcaseTitle": "Ferrari 458 Italia", "showcaseBody": "Ein sorgfältig gepflegter Ferrari 458 Italia in Zürich mit transparenten Tarifen, professioneller Übergabe und flexiblen Abholoptionen in der ganzen Schweiz.", "showcaseCta": "Ferrari Verfügbarkeit anfragen"});
+    Object.assign(I18N.it, {"heroTitleB": "", "heroSubtitle": "Noleggia una Ferrari curata in ogni dettaglio vicino a Zurigo. Scegli la 458 Italia per la guida precisa di una berlinetta a motore centrale o la Portofino per il piacere di viaggiare a cielo aperto. Per qualche ora, un fine settimana o un’intera settimana, ti proponiamo tariffe chiare e ti consegniamo personalmente la vettura a Nänikon. Su richiesta organizziamo la consegna anche all’aeroporto di Zurigo o in località selezionate della Svizzera.", "pill1": "Ferrari Portofino", "carNote": "Prepariamo la tua Ferrari a Nänikon e alla consegna ti mostriamo i comandi con calma. Ti confermiamo personalmente data, pacchetto e prezzo.", "heroNoteLine1": "Ferrari 458 Italia · Ferrari Portofino", "showcaseEyebrow": "Nel film", "showcaseTitle": "Noleggia una Ferrari", "showcaseBody": "Seduta bassa, lunghe palette al volante e un V8 aspirato che cambia voce a ogni marcia. Una berlinetta a motore centrale per chi ricorda ancora una curva percorsa anni fa.", "showcaseCta": "Richiedi disponibilità"});
+    applyCampaignCopy(I18N);    function localizedPackageDuration(value, currentLang){
       const duration = String(value || "");
       const localized = {
         "Mon-Fri": { en: "Mon–Fri", de: "Mo–Fr", it: "Lun–Ven" },
@@ -4295,7 +1928,7 @@ const DEFAULT_PACKAGES =
 
     async function initPage(){
       const lang = window.__LO__.getLang();
-      PACKAGES = DEFAULT_PACKAGES;
+      PACKAGES = window.LOFleet.rates();
       document.documentElement.lang = lang;
       const t = I18N[lang] || I18N.en;
 
@@ -4325,24 +1958,22 @@ const DEFAULT_PACKAGES =
 
       if(window.__LO__ && window.__LO__.initSharedUI) window.__LO__.initSharedUI(lang);
       // Hero
-      document.getElementById("eyebrow").textContent = t.eyebrow;
-      document.getElementById("heroTitleA").textContent = t.heroTitleA;
-      document.getElementById("heroTitleB").textContent = t.heroTitleB;
-      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
-      document.getElementById("pill0").textContent = t.pill0;
-      document.getElementById("pill1").textContent = t.pill1;
-      document.getElementById("pill2").textContent = t.pill2;
-      document.getElementById("pill3").textContent = t.pill3;
-      document.getElementById("pill4").textContent = t.pill4;
-      document.getElementById("ctaPricing").textContent = t.ctaPricing;
-      document.getElementById("ctaPricing").href = "#pricing";
-      document.getElementById("ctaRequest").textContent = t.ctaRequest;
 
-      document.getElementById("heroNoteLine1").innerHTML = (t.heroNoteLine1 || "Available now: <strong>Ferrari 458 Italia</strong>");
-      document.getElementById("heroNoteLine2").textContent = (t.heroNoteLine2 || "Request a date and we will reply quickly.");
+
+
+
+
+
+
+
+
+
+
+
+
 
       const footerStatus = document.getElementById("footerStatus");
-      if (footerStatus) footerStatus.textContent = t.carNote;
+      if (footerStatus) footerStatus.textContent = "Ferrari 458 Italia · Ferrari Portofino";
 
 
 // Showcase
@@ -4354,7 +1985,7 @@ const DEFAULT_PACKAGES =
       if(scTi) scTi.textContent = t.showcaseTitle || "";
       if(scBo) scBo.textContent = t.showcaseBody || "";
       if(scCt) scCt.textContent = t.showcaseCta || t.ctaRequest || "";
-      document.getElementById("quoteOpen").textContent = t.quoteOpen;
+
 
       // Packages preview
 document.getElementById("packagesTitle").textContent = t.packagesTitle;
@@ -4389,7 +2020,7 @@ function ensurePkgToggle(){
     btn.addEventListener("click", () => {
       if(window.matchMedia("(max-width: 760px)").matches){
         const target = (lang === "de") ? "/preise" : ((lang === "it") ? "/it/pricing" : "/en/pricing");
-        window.location.href = (window.__LO__ && typeof window.__LO__.withAttributionParams === "function") ? window.__LO__.withAttributionParams(target) : target;
+        window.location.href = (window.__LO__ && typeof window.__LO__.withAttributionParams === "function") ? window.__LO__.withAttributionParams(window.LOFleet.route(target, window.LOFleet.current())) : window.LOFleet.route(target, window.LOFleet.current());
         return;
       }
       pkgExpanded = !pkgExpanded;
@@ -4441,11 +2072,7 @@ function renderPackagesPreview(){
     const isHighlight = (p.id === "P6_L");
     const highlightFallback = (lang === "de") ? "Beliebt" : (lang === "it") ? "Più scelto" : "Most chosen";
     const highlightText = (p.tag && (p.tag[lang] || p.tag.en)) || highlightFallback;
-    card.innerHTML =
-      '<div class="pkgTop"><h3>' + name + '</h3></div>' +
-      '<div class="pkgMid"><div class="pricingPrice"><span>' + p.price + '</span><span>CHF</span></div></div>' +
-      (isHighlight ? '<div class="pricingTag pkgCorner">' + highlightText + '</div>' : '') +
-      '<div class="pkgBot"><div class="pricingKm">' + localizedPackageDuration(p.duration, lang) + ' · ' + km + '</div></div>';
+    fillHomePackageCard(card, name, p.price, isHighlight ? highlightText : "", localizedPackageDuration(p.duration, lang) + " · " + km);
     card.addEventListener("click", () => jumpToRequestWithPackage(p.id));
     card.addEventListener("keydown", (e) => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); jumpToRequestWithPackage(p.id); } });
     grid.appendChild(card);
@@ -4506,9 +2133,9 @@ renderPackagesPreview();
 	  const pickupOptions = {
         en: [
           ["NANIKON", "Nänikon · FREE"],
-          ["ZURICH_AIRPORT", "Zurich Airport · FREE in 2026"],
-          ["ZURICH", "Zurich · FREE in 2026"],
-          ["WINTERTHUR", "Winterthur · FREE in 2026"],
+          ["ZURICH_AIRPORT", "Zurich Airport"],
+          ["ZURICH", "Zurich"],
+          ["WINTERTHUR", "Winterthur"],
           ["ZUG", "Zug · CHF 140"],
           ["AARGAU", "Aargau · CHF 140"],
           ["LUCERNE", "Lucerne · CHF 190"],
@@ -4524,9 +2151,9 @@ renderPackagesPreview();
         ],
         de: [
           ["NANIKON", "Nänikon · KOSTENLOS"],
-          ["ZURICH_AIRPORT", "Flughafen Zürich · KOSTENLOS in 2026"],
-          ["ZURICH", "Zürich · KOSTENLOS in 2026"],
-          ["WINTERTHUR", "Winterthur · KOSTENLOS in 2026"],
+          ["ZURICH_AIRPORT", "Flughafen Zürich"],
+          ["ZURICH", "Zürich"],
+          ["WINTERTHUR", "Winterthur"],
           ["ZUG", "Zug · CHF 140"],
           ["AARGAU", "Aargau · CHF 140"],
           ["LUCERNE", "Lucerne · CHF 190"],
@@ -4542,9 +2169,9 @@ renderPackagesPreview();
         ],
         it: [
           ["NANIKON", "Nänikon · GRATIS"],
-          ["ZURICH_AIRPORT", "Aeroporto di Zurigo · GRATIS nel 2026"],
-          ["ZURICH", "Zurigo · GRATIS nel 2026"],
-          ["WINTERTHUR", "Winterthur · GRATIS nel 2026"],
+          ["ZURICH_AIRPORT", "Aeroporto di Zurigo"],
+          ["ZURICH", "Zurigo"],
+          ["WINTERTHUR", "Winterthur"],
           ["ZUG", "Zug · CHF 140"],
           ["AARGAU", "Argovia · CHF 140"],
           ["LUCERNE", "Lucerna · CHF 190"],
@@ -4608,8 +2235,10 @@ renderPackagesPreview();
         }
       };
 
+      let initialCampaignPickup = window.LO_DEFAULT_PICKUP_LOCATION;
       const renderPickupOptions = () => {
-        const previousValue = pickupSel.value;
+        const targetPickupValue = initialCampaignPickup || pickupSel.value;
+        initialCampaignPickup = "";
         const packageSel = document.getElementById("packageId");
         const selectedPackageId = packageSel ? packageSel.value : "";
         const packageOverrides = paidPickupLabelOverrides[selectedPackageId] || null;
@@ -4624,11 +2253,10 @@ renderPackagesPreview();
             label = pickupOverrides[val];
           }
 
+          
           const opt = document.createElement("option");
           opt.value = val;
           opt.textContent = label;
-          const defaultPickupValue = window.LO_DEFAULT_PICKUP_LOCATION || "";
-          const targetPickupValue = previousValue || defaultPickupValue;
           if(targetPickupValue ? val === targetPickupValue : i === 0) opt.selected = true; // Nänikon default unless an Ads page preselects a delivery city
           pickupSel.appendChild(opt);
         });
@@ -4763,31 +2391,12 @@ renderPackagesPreview();
 
       initCalendar(lang);
 
-      // Render from embedded rates immediately; never change an enquiry in progress.
-      const rateForm = document.getElementById("quoteForm");
-      let ratesInUse = false;
-      const lockRates = () => { ratesInUse = true; };
-      if(rateForm){
-        rateForm.addEventListener("focusin", lockRates, {once:true});
-        rateForm.addEventListener("input", lockRates, {once:true});
-        rateForm.addEventListener("submit", lockRates, {once:true});
-      }
-      grid.addEventListener("pointerdown", lockRates, {once:true});
-      grid.addEventListener("click", lockRates, {once:true});
-      grid.addEventListener("keydown", lockRates, {once:true});
-      hydratePackages().then(list => {
-        const hasContactDetails = ["fullName","email","phone"].some(id => {
-          const field = document.getElementById(id);
-          return field && field.value.trim();
-        });
-        if(!list || ratesInUse || hasContactDetails || JSON.stringify(list) === JSON.stringify(PACKAGES)) return;
-        PACKAGES = list;
+      document.addEventListener("lo:modelchange", () => {
+        PACKAGES = window.LOFleet.rates();
         renderPackagesPreview();
         renderPackageOptions();
         renderPickupOptions();
       });
-
-
       // Netlify form submission and language-aware confirmation page
       const form = document.getElementById("quoteForm");
       const status = document.getElementById("formStatus");
@@ -4841,7 +2450,7 @@ renderPackagesPreview();
           const pickupLabel = selectedText("pickupLocation") || valueOf("pickupLocation") || "Not provided";
 
           const summary = [
-            "New Ferrari rental request",
+            !window.LO_IS_ADS_LANDING && form.dataset.enquiryOccasion === "wedding" ? "New Ferrari wedding request" : "New Ferrari rental request",
             carLabel,
             rateLabel
           ].join(" · ");
@@ -4903,45 +2512,7 @@ renderPackagesPreview();
             }
 
             
-			let conversionHandoffStored = false;
-			try {
-			  // A successful new enquiry may be measured once, even in the same tab.
-              sessionStorage.removeItem("lo_submit_form_conversion_sent");
-              sessionStorage.setItem("lo_submit_form_conversion_allowed", "1");
-			  conversionHandoffStored = true;
-			} catch (storageError) {
-			  // Continue after a successful Netlify submission even when browser storage is blocked.
-			}
-
-			const goToSuccessPage = () => {
-			  const storageFallback = conversionHandoffStored ? "" : "&conversion_fallback=1";
-			  window.location.assign(successPath + storageFallback);
-			};
-
-			if (typeof window.gtag === "function") {
-			  let redirected = false;
-
-			  const safeRedirect = () => {
-				if (redirected) return;
-				redirected = true;
-				goToSuccessPage();
-			  };
-
-			  window.gtag("event", "qualify_lead", {
-				send_to: "G-EKE8CWE8SN",
-				event_category: "lead",
-				event_label: "quote_request_form",
-				form_name: "quote-request-summary-v6",
-				value: 1,
-				currency: "CHF",
-				event_callback: safeRedirect,
-				event_timeout: 2000
-			  });
-
-			  setTimeout(safeRedirect, 2200);
-			} else {
-			  goToSuccessPage();
-			}
+			finishEnquiry(successPath, form, carLabel, "rental");
 			
           } catch (err) {
             submissionInFlight = false;
@@ -4964,8 +2535,7 @@ renderPackagesPreview();
 
     document.addEventListener("DOMContentLoaded", initPage);
   </script>
-<!-- PROMO SCRIPT DISABLED 2026-06: expired DRIVE458 offer. -->
-<!-- /PROMO SCRIPT DISABLED -->
+
 <script>
 /* VIDEOS: load MP4 sources after first paint to protect FCP and LCP */
 document.addEventListener("DOMContentLoaded", () => {

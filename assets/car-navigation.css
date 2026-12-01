@@ -1,0 +1,75 @@
+.carSelect{position:relative;display:inline-flex;align-items:center;flex:none}
+header .navRight .langToggle{box-sizing:border-box;height:2.25rem;justify-content:center}
+.carIcon{width:38px;height:17px;display:inline-block;flex:none;background:#e8d8ba;mask:var(--car-profile) center/contain no-repeat;mask-mode:alpha}
+.carIcon[data-car="458"]{--car-profile:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAAAlBAMAAABseKABAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAA4tJREFUeNqllG1oW3UUxp97kzbTsHnTtODGPiRbo3PqSLI3RbCxVj/IaLMVtFpwLdbFbsxubmsRKS1iGShsLVYFYSviy0DEZDo2XF8yVpRpG5LqVnCtyUphnTbNDXbadcm9jx+SpWXNTaqej+ee3znPOf9zD/BfTdDyW4usQCwc+XekeXPFZqcEAL8NfzkQX7aMrZ5mmRlTmi3LqylsKZ/p1/VagFggLIvrn161reK70DK63tbSYBH2Rkh2WwEAtpM3ijw78+tsaZCw3U/+0cgDd5LtnzLV5EFLWxosKD5BKl9Y9PRldLx+HTX1OTiz57AF5r0RklMSRHlkoYXjgxqoIMH8wscd5Vsa+9MznT4E/+xCgC7YJWQV3DoeIPlr/6KnUC8F/1oUUai6hRr3UjKiHt2zj3dbslq6E1DQ8cS8JLx2dMGT1nI1CbRyqY191OAEAJTxYttlCK2c7pAWb4Lhx8Yb+w9mH5scCwfCsbWd6oND3b+UdAPTbw0HM1+NvoKNzGfRzBCSRxwpTkRFKHkk746YMzJ1DtuutNzI6EvpvH2RPJXV4QCpnn32cIoMpt2fmVB0LCeY2CkJG2TyhzRalnIP6t4b+sDUkwNUXI/1na9fTXLU9jYAVKXyiX6SVww5yIsPk1Tq2kheedwFoI0keaGS5zxfs71Nu6RZTjY3yvMrSPLcKAAvSapO+XKp6PTOGTXJm5uUclfpRranBuMG/CQ5b1RKoob5e9RSTdLnH6kMNXUdn02154MQiZKcrbrZdLuAp4Odmi9TzWfoq0quvb2SJFkn6BJOrwUjQVPvdt9DhbH6YF32XeCaSeOZfcKnO35fMwUgUQhRtXhJX/AAHLvsKPuzSaNk0jgHXck6SZS3kuQtiKrrdAiYkK5/a/vQ8W5EuKaxf6qg1jpefOX+nvh9AGBwi/h+yg8wLjzXP3DqDQk57rL+xPC0xy4RABIhEcqedgDxRwTzbkfCGpO0OFV3zfrApPSNNAEAersIRJ8CLBcqe8deHhpzRbRIQSkYP3l2pudzZQIAEAcgtIbl0KZbpkfpLpbrtJZIEeWuouDfwpNzK0hG34ce4DvdxTuuGnaPh+0zK321X2WtSq7qfPOQOil+8hPPBwKBRYP0JsqdG+Sfc/zd9/LM+nXHVPvd/tVU+pi05zoMPRwPcnCpv5ZMHsx5UvQD5KVsvdhedeS5RuLz1RL+v/0DiE0X7DOPLEYAAAAASUVORK5CYII=')}
+:root{--portofino-icon:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAAAlBAMAAABseKABAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAwVJREFUeNrNlVtIFHEUxr+ZWS9ll1nNMIgws4iu60JRL7LY5cFK7QIRQm50wycrUIgCi94KKh+yImgrQqSbG0VRaRrRS7qORZTmZVeM6KKOaLS5OzNfD6PmpVmzXvre5sz85nznfzkH+L800/WXoKBoJ/6OjCGNB/LEGDEZACSFZKPjz/wNZEj/AACIqiAZGr/YhO03fS3lyQDgCZkh6fL4qLD+kp8k2bRbBqq1gbDkiYSKa50rDtdzSF9L1/jDg+6lapIhi1on0VA5Qgb1ojUpZs02heSnufbf2ER070ZcSh7zotuv0q+iO/Y4gG5VVdt8bfXqiE+iGiCNSmqlrkeFacPd1mAn/1hdDzOGyDneJE5E4dLBc5X32T8hMrj6fY5JegZDnZXj/cKo85G8llTrHkFetyP+dGSfm2VhoUrDbbvoAoBiM/xcOlV7zu6JAOquVZWPd80iww5hLwAUmP8Tq0m+jYlAPltM0nAXk+HClSUAskmSNVl8uO8OjxVbp0xQtaJ8tT+WJPWwDCwnScOpvkkVnRXBOEvy2zI9w5W6iMcUkqQbgock++P0xM6Y/klGqiXprX6V1VBQcqYvmyRDMszK+rK/FYSieFc5a7kzW7mO3mxtdmgqSQYhmpvamlOplW86GrjiqrG4jHyhPXtS2Ojrl6YAgAHYTCvKAaRtcSC9t8AipRYXhJSYIovqCpLsg6j3AEBA/nhvfqnzZEAIWOUUjNy0HXuSPD3TASAaIr0DFzWz6mnZIRk9ViRgu133Zb9Dpvko4ggAyIElQkKeMzy327LBGlKDfUGHfHd6OwCIDhEfM/2AXJP1pHnny2aX34oU9OjOyw+6PGVGOwBEHQAAKb++YdkP+1LmzFDdVodIF/0l8cp3IT0YS7LznGwDoJ+/4GiKyWtpc3RN9W64JZsLMqpMTrty+JDRIV59yRutvqphy1ERynAuVF9H6MmTeX9eymljTAudRb2OWsQp4mGLwudj47mkdjDiILA9Jd/Jv/rtkOa76pRxZtw2o7Ln3yf6T8zeVvmhQEOAAAAAAElFTkSuQmCC')}
+.carIcon[data-car="portofino"]{--car-profile:var(--portofino-icon)}
+/* Both header menus use the existing language picker palette and spacing. */
+header :is(.langMenu,.carChoices){
+ position:absolute;right:0;top:calc(100% + .55rem);z-index:100;
+ min-width:190px;padding:.4rem;border:1px solid rgba(243,241,238,.14);
+ border-radius:16px;background:rgba(7,7,10,.92);box-shadow:var(--shadow);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+header .carChoices{width:max-content}
+header :is(.langMenu,.carChoices)[hidden]{display:none}
+header :is(.langOption,.carChoices a){
+ box-sizing:border-box;display:flex;align-items:center;width:100%;
+ padding:.65rem .75rem;border:0;border-radius:12px;background:transparent;
+ color:rgba(243,241,238,.92);font:400 .92rem/1.2 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ text-align:left;text-decoration:none;cursor:pointer
+}
+header .carChoices a{gap:.55rem;white-space:nowrap}
+header :is(.langOption,.carChoices a):hover{background:rgba(243,241,238,.06)}
+header :is(.langOption,.carChoices a)[aria-current="true"]{
+ background:rgba(200,183,155,.10);border:1px solid rgba(200,183,155,.22)
+}
+header :is(.langOption,.carChoices a):focus-visible{outline:2px solid #e8d8ba;outline-offset:-2px}
+@media(max-width:760px){
+ header .navRight{gap:4px!important}
+ header .navRight .langToggle{height:32px}
+ header :is(.langMenu,.carChoices){background:rgba(7,7,10,.96)}
+ header .navRight a.navCta{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;padding-block:0!important;box-sizing:border-box;height:32px}
+ header .navRight .navCta,header .navRight .langToggle{padding:5px 8px!important;font-size:.75rem!important;min-height:32px!important}
+ header .carIcon{width:33px}
+ header .navInner{gap:5px!important}
+}
+@media(max-width:365px){
+ header .brandIcon{width:28px!important;height:28px!important}
+ header .brandGold{font-size:10px!important}
+ header .brand{gap:4px!important}
+ header .navRight .hamburger{width:31px!important;height:32px!important}
+ header .navRight .langToggle{padding:4px 6px!important}
+}
+#top.offerIntro{padding:clamp(2.5rem,6vw,5rem) 0}
+.offerIntro .heroTitle{margin:0 0 .8rem}
+.offerLead{max-width:68ch;line-height:1.7;color:var(--muted,#cbc8c2);margin:0 0 1.7rem}
+.offerCars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.6rem)}
+.offerCar{overflow:hidden;display:flex;flex-direction:column;background:#141416;border:1px solid rgba(231,220,198,.18);border-radius:16px}
+.offerCar picture,.offerCar picture img{display:block;width:100%}
+.offerCar img{aspect-ratio:1.85;object-fit:cover;height:auto}
+.offerCopy{display:flex;flex-direction:column;flex:1;padding:clamp(1rem,2vw,1.6rem)}
+.offerCopy h2{font-family:inherit;font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .6rem;line-height:1.2}
+.offerCopy p{color:var(--muted,#cbc8c2);line-height:1.65;margin:0 0 1.2rem}
+.offerLinks{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.2rem}
+.offerLinks .offerRates{color:#e8d8ba;text-decoration:underline;text-underline-offset:3px}
+.offerIntro .modelCredit{display:block;text-align:right;margin-top:.5rem}
+@media(max-width:700px){.offerCars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+ header .navInner .brand{gap:5px!important}
+ header .navInner .brandIcon{width:34px!important;height:34px!important;flex-basis:34px!important}
+ header .navInner .brandGold,header .navInner .brandWord{font-size:11.5px!important;letter-spacing:.09em!important}
+ header .navRight .hamburger{width:34px!important;height:34px!important;flex-basis:34px!important}
+
+}
+@media(max-width:375px){
+ header .navInner .brandIcon{width:28px!important;height:28px!important;flex-basis:28px!important}
+ header .navInner .brandGold,header .navInner .brandWord{font-size:10px!important}
+ header>.container{padding-inline:10px!important}
+}
+
+@media (scripting: none) {
+  header .carSelect:focus-within .carChoices[hidden],
+  header .carSelect:hover .carChoices[hidden] { display:block }
+}
+html[data-model="portofino"] .carToggle .carIcon{--car-profile:var(--portofino-icon)}

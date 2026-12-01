@@ -1,0 +1,160 @@
+/* Paid rental pages only. Keep the site's display type, colour palette and page measure. */
+#paid-hero {
+  --paid-line: rgba(218,193,151,.32);
+  --paid-gold: #e6d1a9;
+  padding: clamp(1.8rem,4vw,4.4rem) 0 clamp(1.6rem,3.4vw,3.3rem);
+  border-bottom: 1px solid var(--paid-line);
+  background: radial-gradient(ellipse at 90% 10%,rgba(120,81,43,.12),transparent 59%);
+}
+#paid-hero > .container { max-width: 1296px; }
+.paid-intro { margin-bottom: clamp(1rem,2.2vw,1.8rem); }
+.paid-eyebrow { font-size: .72rem; line-height: 1.35; letter-spacing: .18em; font-weight: 650; text-transform: uppercase; color: #d9c7a5; margin: 0 0 .5rem; }
+#paid-hero h1 { margin: 0 0 .48rem; font: 550 clamp(2.65rem,5vw,5.5rem)/1.02 "Cormorant Garamond",Georgia,serif; letter-spacing: -.035em; color: #f6f0e5; }
+.paid-lead { font-size: clamp(.95rem,1.05vw,1.07rem); line-height: 1.55; max-width: 72ch; color: #d1cbc1; margin: 0; }
+.paid-offer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.8rem,2vw,1.6rem); }
+.paid-model-card {
+  display: flex; flex-direction: column; min-width: 0; width: 100%; margin: 0; padding: 0; appearance: none;
+  border: 1px solid var(--paid-line); border-radius: 13px; overflow: hidden; background: linear-gradient(120deg,#1b1917,#141314);
+  color: #f6f1e9; text-align: left; font: inherit; cursor: pointer; transition: border-color .15s;
+}
+.paid-model-card:hover { border-color:#c5ad83; }
+.paid-model-card[aria-pressed="true"] { border-color: #dbc294; box-shadow: 0 0 0 1px #dbc294; }
+.paid-model-card:focus-visible, .paid-rates-link:focus-visible, .paid-film summary:focus-visible { outline: 3px solid #ffdc9d; outline-offset: 3px; }
+.paid-image-wrap { position:relative; display:block; width: 100%; overflow:hidden; background: #252321; }
+.paid-photo { display:block; width:100%; height:clamp(156px,18vw,238px); object-fit:cover; object-position:center 61%; }
+.paid-choice-sign { position:absolute; top:.6rem; left:.65rem; display:grid; place-items:center; width:1.3rem; height:1.3rem; border-radius:50%; border:1px solid #f5e8cd; background:rgba(22,18,15,.76); color:transparent; font:750 .78rem/1 system-ui,sans-serif; }
+[aria-pressed="true"] .paid-choice-sign { color:#261f15; background:#efdbb3; border-color:#efdbb3; }
+.paid-model-copy { display:grid; width:100%; grid-template-columns:1fr auto; align-content:center; align-items:baseline; gap:.36rem 1.2rem; padding:clamp(.85rem,1.4vw,1.4rem); }
+.paid-car-name { grid-column:1; font:600 clamp(1.5rem,2.2vw,2.3rem)/1.05 "Cormorant Garamond",Georgia,serif; letter-spacing:-.015em; }
+.paid-car-detail { grid-column:1; grid-row:2; font-size:.88rem; line-height:1.4; color:#cbc4bb; }
+.paid-price { grid-column:2; grid-row:1; font-size:clamp(1.06rem,1.45vw,1.4rem); font-variant-numeric:tabular-nums; font-weight:650; color:var(--paid-gold); }
+.paid-terms { grid-column:2; grid-row:2; font-size:.82rem; line-height:1.4; color:#ede6d9; }
+.paid-decision { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem 1.2rem; margin-top:1.35rem; }
+.paid-current { margin-right:auto; color:#c7c0b5; font-size:.86rem; line-height:1.5; }
+.paid-current strong { color:#f2ecdf; font-weight:600; }
+#paid-request { min-height:47px; justify-content:center; align-items:center; }
+.paid-rates-link { display:inline-flex; align-items:center; min-height:44px; color:#e7d6b6; font-size:.87rem; text-decoration:underline; text-underline-offset:4px; }
+.paid-focused { display:none; }
+html[data-paid-focus] .paid-general { display:none; }
+html[data-paid-focus][data-model="458"] .paid-for-458, html[data-paid-focus][data-model="portofino"] .paid-for-portofino { display:inline; }
+#pricing { padding-top:clamp(2.1rem,3.8vw,4rem); }
+#pricing .paid-rate-filter { width:fit-content; margin:.75rem 0 1.05rem; }
+#paid-duration { min-height:44px; }
+#packagesGrid.paid-rate-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:.7rem; overflow:visible; }
+#packagesGrid [hidden], #pkgToggleWrap { display:none!important; }
+.paid-rate-base { display:block; font-size:.78rem; line-height:1.5; color:#d8c6a5; }
+.paid-quote-summary { margin:.85rem 0 1rem; padding:.9rem 1rem; border-left:2px solid #d4ba8d; background:rgba(215,188,145,.055); color:#eee9dd; font-size:.93rem; line-height:1.6; }
+.loBookingDetails { margin-bottom:1rem; }
+.paid-film { margin:1rem auto 0; }
+.paid-film summary { cursor:pointer; color:#dbc7a4; padding:.8rem 0; }
+.paid-film video { display:block; width:min(100%,800px); height:auto; border-radius:12px; background:#151414; }
+@media (min-width:701px) and (max-width:1050px) {
+  .paid-model-copy { grid-template-columns:1fr; }
+  .paid-model-copy span { grid-column:auto;grid-row:auto; }
+}
+@media (max-width:700px) {
+  #paid-hero { padding:1.1rem 0 1.3rem; }
+  #paid-hero h1 { font-size:clamp(2.12rem,8.8vw,3.5rem); }
+  .paid-intro { margin-bottom:.95rem; }
+  .paid-eyebrow { font-size:.66rem; margin-bottom:.4rem; }
+  .paid-lead { font-size:.86rem; line-height:1.45; }
+  .paid-offer-grid { grid-template-columns:1fr; gap:.65rem; }
+  .paid-model-card { display:grid; grid-template-columns:37% 1fr; min-height:110px; border-radius:11px; }
+  .paid-image-wrap { height:100%; }
+  .paid-photo { position:absolute; inset:0; height:100%; object-position:center 58%; }
+  .paid-model-copy { display:flex; flex-direction:column; align-items:flex-start; gap:.12rem; justify-content:center; padding:.65rem .7rem; }
+  .paid-car-name { font-size:clamp(1.25rem,5.8vw,1.8rem); }
+  .paid-car-detail { font-size:.75rem; line-height:1.35; }
+  .paid-price { font-size:1.03rem; margin-top:.25rem; }
+  .paid-terms { font-size:.75rem; }
+  .paid-choice-sign { left:.4rem; top:.4rem; }
+  .paid-decision { display:grid; grid-template-columns:1fr; gap:.52rem; margin-top:.9rem; }
+  .paid-current { font-size:.77rem; }
+  #paid-request { display:flex; width:100%; }
+  .paid-rates-link { justify-self:center; min-height:38px; }
+  #packagesGrid.paid-rate-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); padding:0; }
+  #packagesGrid.paid-rate-grid .pricingCard { width:100%; min-width:0; }
+}
+@media (prefers-reduced-motion:reduce) { .paid-model-card { transition:none; } }
+
+/* The two booking choices and the labelled 458 film share the same opening.
+   With a wide viewport the film and offers can be viewed side by side. */
+.drive-composition { display:grid; gap:clamp(1rem,2.2vw,1.9rem); align-items:start; }
+.drive-film { position:relative; min-width:0; aspect-ratio:16/9; overflow:hidden; background:#201c17; border-radius:12px; }
+.drive-film [hidden] { display:none!important; }
+.drive-film a { position:relative; display:block; width:100%; color:#fff; text-decoration:none; }
+.drive-film a:focus-visible { outline:3px solid #fff0b9; outline-offset:-4px; }
+.drive-film img,.drive-film video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.drive-film video { position:absolute; inset:0; height:100%; }
+.drive-film video::-webkit-media-controls-mute-button,
+.drive-film video::-webkit-media-controls-volume-slider { display:none!important; }
+.drive-film-playing { position:absolute; inset:0; z-index:1; display:flex; align-items:end; justify-content:space-between; gap:.5rem; padding:1rem; pointer-events:none; }
+.drive-film-playing > span { position:absolute; left:1rem; top:1rem; background:rgba(13,13,12,.82); border-radius:5px; padding:.38rem .62rem; color:#fff8ec; font-weight:650; font-size:.72rem; line-height:1.3; letter-spacing:.09em; }
+.drive-film-toggle,.drive-film-full { display:inline-flex; justify-content:center; align-items:center; gap:.45rem; min-width:44px; min-height:44px; padding:.5rem .95rem; pointer-events:auto; border:1px solid rgba(250,240,222,.7); border-radius:99px; background:rgba(13,13,12,.88); color:#fff8ec; font:inherit; font-size:.86rem; font-weight:650; cursor:pointer; }
+.drive-film-toggle:focus-visible,.drive-film-full:focus-visible { outline:3px solid #ffdc9d; outline-offset:3px; }
+.drive-film a::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,7,6,.59),transparent 39%,transparent 55%,rgba(8,7,6,.85)); }
+.drive-film-title,.drive-film-action { z-index:1; position:absolute; left:clamp(.85rem,2.5vw,1.65rem); display:flex; }
+.drive-film-title { top:clamp(.85rem,1.7vw,1.45rem); flex-direction:column; text-shadow:0 1px 4px #241a0d; }
+.drive-film-title > span { line-height:1.5; font-family:inherit; font-size:.68rem; font-weight:650; text-transform:uppercase; letter-spacing:.17em; }
+.drive-film-title strong { font:550 clamp(1.6rem,3vw,2.8rem)/1.12 "Cormorant Garamond",Georgia,serif; }
+.drive-film-action { bottom:clamp(.7rem,1.8vw,1.4rem); align-items:center; gap:.65rem; font-size:.84rem; font-weight:600; }
+.drive-film-action i::after { content:""; border-block:4.5px solid transparent; border-left:7px solid currentColor; }
+.drive-film-action i { display:grid; place-items:center; box-sizing:border-box; width:2.15rem; height:2.15rem; padding-left:2px; border-radius:50%; color:#261e18; background:#f7ecd8; font:normal .74rem/1 sans-serif; }
+@media(min-width:980px) {
+  .drive-composition { grid-template-columns:minmax(0,1fr) minmax(0,1.23fr); }
+  .drive-offers .paid-offer-grid { grid-template-columns:1fr; gap:.72rem; }
+  .drive-offers .paid-model-card,.drive-offers .paid-model-card[aria-pressed] { display:grid; grid-template-columns:35% 1fr; }
+  .drive-offers .paid-image-wrap { min-height:121px; height:100%; }
+  .drive-offers .paid-offer-grid .paid-model-card .paid-photo { position:absolute; inset:0; height:100%; object-fit:cover; }
+  .drive-offers .paid-model-copy { display:flex; flex-direction:column; align-items:start; justify-content:center; gap:.14rem; padding:.66rem 1rem; }
+  .drive-offers .paid-car-name { font-size:clamp(1.55rem,2.25vw,2rem); }
+  .drive-offers .paid-price { font-size:1.06rem; }
+  .drive-offers .paid-car-detail,.drive-offers .paid-terms { font-size:.81rem; }
+  .drive-offers .paid-decision { gap:.5rem 1rem; margin-top:.7rem; }
+  .drive-offers .paid-current { width:100%; }
+}
+@media(max-width:700px) {
+  .drive-offers .paid-offer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  .drive-offers .paid-model-card { display:flex; flex-direction:column; }
+  .drive-offers .paid-image-wrap { height:auto; aspect-ratio:1.77; }
+  .drive-offers .paid-model-copy { flex:1; width:100%; justify-content:start; padding:.52rem .58rem .65rem; gap:.18rem; }
+  .drive-offers .paid-car-name { font-size:clamp(1.22rem,4.6vw,1.65rem); }
+  .drive-offers .paid-car-detail { flex:1; font-size:.76rem; margin-bottom:.24rem; }
+  .drive-offers .paid-price { margin:0; }
+}
+@media(max-width:700px) {
+  .drive-composition { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .drive-offers { min-width:0; }
+  .drive-offers .paid-decision { grid-template-columns:minmax(0,1fr) auto; column-gap:.7rem; row-gap:.44rem; }
+  .drive-offers .paid-current { grid-column:1/-1; }
+  .drive-offers .paid-rates-link { font-size:.77rem; }
+}
+
+:is(.drive-cinematic,.paid-location) .drive-offers > .paid-lead { margin: .12rem 0 .9rem; }
+@media(min-width:980px) {
+  .drive-cinematic,.paid-location .drive-composition { grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); }
+}
+/* Set the location layout before scripts run, including direct model links. */
+.paid-location .drive-film { order:1; }
+@media (min-width:980px) {
+  .paid-location .drive-film { order:-1; }
+}
+@media (max-width:979px) {
+  .paid-location .paid-intro { margin-bottom:0; }
+}
+/* Keep the original film composition, including the road beside the car. */
+@media (max-width:700px) {
+  .drive-film { margin-inline:-1rem; border-radius:0; }
+}
+@media (max-width:360px) {
+  .drive-offers #paid-request { min-width:0; padding-inline:.5rem; }
+}
+@media (min-width:1180px) {
+  #paid-hero.paid-drive > .container { max-width:1512px; padding-inline:clamp(24px,3.4vw,58px); }
+  .drive-composition { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); }
+  .drive-cinematic,.paid-location .drive-composition { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+}
+
+@media(max-width:979px) {
+  .drive-cinematic .drive-offers { order:-1; }
+}

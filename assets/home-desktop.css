@@ -1,0 +1,41 @@
+.homeHandover { display: contents; }
+.reviewPaging { display: none; }
+@media (min-width: 1200px) {
+  html[data-fleet-page="home"] {
+    --max: clamp(1120px, 88vw, 1448px);
+  }
+  #showcase .mediaOverlay > .container {
+    width: 100%;
+    max-width: var(--max);
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+  #top .offerCars { gap: clamp(1.5rem, 2vw, 2.5rem); }
+  #top .offerCar picture { display: block; overflow: hidden; }
+  #top .offerCar img { width: 100%; aspect-ratio: 1.95; height: auto; object-fit: cover; }
+  #top .offerCopy { padding: clamp(1.5rem, 2vw, 2rem); }
+  #top .offerCopy p { max-width: 62ch; }
+  #top .container:has(#offerTerms) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2vw, 2.5rem);
+  }
+  #top .container > :is(.eyebrow, h1, .heroPills, .offerCars) { grid-column: 1 / -1; }
+  #top .offerLead { max-width: 62ch; margin-block: .65rem 0; }
+  .homeHandover {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(3rem, 6vw, 7rem);
+    max-width: var(--max);
+    padding: 3rem 1.5rem;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+  .homeHandover > section { min-width: 0; padding-block: 0; }
+  .homeHandover .container { padding-inline: 0; }
+  .reviewPaging { display: inline-flex; gap: .45rem; }
+  .reviewPaging button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+  .reviewPaging button:disabled { opacity: .35; cursor: default; }
+  .loReviewsHeader:has(.reviewPaging) .loReviewsScore { margin-left: auto; }
+  #customer-reviews:has(.reviewPaging) .loReviewsGrid { scrollbar-width: none; }
+}

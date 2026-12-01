@@ -194,7 +194,7 @@ function loRewriteInternalLinks(effectiveLang){
     }
   } catch(_e) {}
 
-  document.querySelectorAll("a[href]").forEach(a => {
+  document.querySelectorAll("a[href]:not([hreflang])").forEach(a => {
     const href = a.getAttribute("href");
     if(!href) return;
     const canonicalHref = loCanonicalInternalHref(href);
@@ -285,7 +285,7 @@ function loRewriteInternalLinks(effectiveLang){
 
       current.searchParams.forEach((value, key) => {
         const normalized = key.toLowerCase();
-        if(!LO_ATTRIBUTION_PARAMS.has(normalized) && !normalized.startsWith("utm_")) return;
+        if(!(normalized === "car" && regionalFleetPaths.has(destination.pathname)) && !LO_ATTRIBUTION_PARAMS.has(normalized) && !normalized.startsWith("utm_")) return;
         if(!destination.searchParams.has(key)) destination.searchParams.append(key, value);
       });
 
@@ -313,7 +313,7 @@ function loRewriteInternalLinks(effectiveLang){
         const h = (l.getAttribute("hreflang") || "").toLowerCase();
         return h === wanted || h.startsWith(wanted + "-");
       });
-      if(!hit) return "";
+      if(!hit) return document.querySelector('#langMenu a[hreflang="' + wanted + '"]')?.pathname || "";
       const url = new URL(hit.getAttribute("href"), window.location.href);
       return url.pathname + url.search;
     } catch(_e) { return ""; }
@@ -433,49 +433,93 @@ function loRewriteInternalLinks(effectiveLang){
     return u.pathname + u.search + u.hash;
   }
 
-  function initLangMenu(lang){
-    const toggle = document.getElementById("langToggle");
-    const menu = document.getElementById("langMenu");
-    const codeEl = document.getElementById("langCode");
-    if(!toggle || !menu || !codeEl) return;
-
-    const codes = { en:"EN", de:"DE", it:"IT" };
-    codeEl.textContent = codes[lang] || "EN";
-
-    menu.querySelectorAll("[data-lang]").forEach(btn => {
-      const code = btn.getAttribute("data-lang");
-      btn.setAttribute("aria-current", code === lang ? "true" : "false");
-    });
-
-    if(toggle.dataset.loBound === "1") return;
-    toggle.dataset.loBound = "1";
-
-    function close(){
-      menu.hidden = true;
-      toggle.setAttribute("aria-expanded","false");
+  // Both header pickers keep their options available until a click has completed.
+  function bindHeaderPicker(button, panel, onChoice) {
+    if (button.dataset.loBound === '1') return;
+    button.dataset.loBound = '1';
+    const wrapper = button.parentElement;
+    const options = Array.from(panel.querySelectorAll('a'));
+    function close() {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
     }
-
-    function open(){
-      menu.hidden = false;
-      toggle.setAttribute("aria-expanded","true");
+    function open() {
+      const hamburger = document.getElementById('hamburger');
+      if (hamburger?.getAttribute('aria-expanded') === 'true') hamburger.click();
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
     }
-
-    toggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if(menu.hidden) open();
-      else close();
+    button.addEventListener('click', () => panel.hidden ? open() : close());
+    document.addEventListener('click', event => {
+      if (!wrapper.contains(event.target)) close();
+    }, true);
+    document.addEventListener('focusin', event => {
+      if (!panel.hidden && !wrapper.contains(event.target)) close();
     });
+    wrapper.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        event.preventDefault();
+        close();
+        button.focus();
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (panel.hidden) open();
+        const index = options.indexOf(document.activeElement);
+        const next = event.key === 'ArrowDown' ? index + 1 : index < 0 ? -1 : index - 1;
+        options[(next + options.length) % options.length].focus();
+      }
+    });
+    panel.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (onChoice) onChoice(event, link);
+      close();
+      button.focus({preventScroll:true});
+    });
+  }
 
-    document.addEventListener("click", () => close(), { passive:true });
-    document.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+  function initCarMenu() {
+    const wrapper = document.querySelector('header .carSelect');
+    if (!wrapper) return;
+    const button = wrapper.querySelector('.carToggle');
+    if (button.dataset.loBound === '1') return;
+    const panel = wrapper.querySelector('.carChoices');
+    const shared = window.LOFleet && document.documentElement.dataset.fleetPage !== 'model';
+    function paint() {
+      const model = planningModel();
+      button.firstElementChild.dataset.car = model;
+      const name = model === 'portofino' ? 'Ferrari Portofino' : 'Ferrari 458 Italia';
+      button.title = wrapper.dataset.label + ' · ' + name;
+      button.setAttribute('aria-label', button.title);
+      for (const link of panel.querySelectorAll('[data-car-choice]')) {
+        const key = link.dataset.carChoice;
+        if (shared) {
+          const tail = window.LOFleet.split(location.hash);
+          link.href = location.pathname + location.search + '#' + key + (tail ? '/' + tail : '');
+        }
+        if (key === model) link.setAttribute('aria-current','true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    bindHeaderPicker(button, panel);
+    document.addEventListener('lo:modelchange', paint);
+    window.addEventListener('pageshow', paint);
+    paint();
+  }
 
-    menu.querySelectorAll("[data-lang]").forEach(btn => {
-      const code = btn.getAttribute("data-lang");
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setLang(code);
-      });
+  function initLangMenu(lang) {
+    const button = document.getElementById('langToggle');
+    const panel = document.getElementById('langMenu');
+    const code = document.getElementById('langCode');
+    if (!button || !panel || !code) return;
+    code.textContent = ({en:'EN', de:'DE', it:'IT'})[lang] || 'EN';
+    for (const link of panel.querySelectorAll('[data-lang]')) {
+      link.setAttribute('aria-current', String(link.dataset.lang === lang));
+    }
+    bindHeaderPicker(button, panel, (event, link) => {
+      event.preventDefault();
+      setLang(link.dataset.lang);
     });
   }
 
@@ -701,13 +745,15 @@ function initFooterLegalLinks(lang){
     ];
 
     for(const c of choices){
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("a");
+      btn.href = loAlternateHrefForLang(c.code) || (c.code === "de" ? "/" : "/" + c.code + "/");
+      btn.hreflang = c.code;
       btn.className = "mobileLangBtn";
       btn.setAttribute("data-lang", c.code);
-      btn.setAttribute("aria-pressed", c.code === effectiveLang ? "true" : "false");
+      btn.setAttribute("aria-current", c.code === effectiveLang ? "true" : "false");
       btn.textContent = c.label;
       btn.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         e.stopPropagation();
         setLang(c.code);
@@ -995,16 +1041,88 @@ function applyPriorityNav(){
   if(langSel) setHidden(langSel, hide.includes("langSelect"));
 }
 
+// Shared planning links carry the selected vehicle in the fragment, before any section ID.
+const fleetPaths = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy']);
+const regionalFleetPaths = new Set(["/standorte", "/en/locations", "/it/locations", "/ferrari-mieten-uster", "/ferrari-mieten-zuerich-flughafen", "/ferrari-mieten-winterthur", "/en/ferrari-rental-naenikon", "/en/ferrari-rental-zurich-airport", "/en/ferrari-rental-winterthur", "/it/noleggio-ferrari-uster", "/it/noleggio-ferrari-aeroporto-zurigo", "/it/noleggio-ferrari-winterthur", "/ferrari-mieten-zug", "/ferrari-mieten-aargau", "/ferrari-mieten-luzern", "/ferrari-mieten-st-gallen", "/ferrari-mieten-bern", "/ferrari-mieten-biel", "/ferrari-mieten-basel", "/ferrari-mieten-solothurn", "/ferrari-mieten-chur", "/ferrari-mieten-davos", "/ferrari-mieten-andermatt", "/en/ferrari-rental-zug", "/en/ferrari-rental-aargau", "/en/ferrari-rental-lucerne", "/en/ferrari-rental-st-gallen", "/en/ferrari-rental-bern", "/en/ferrari-rental-biel", "/en/ferrari-rental-basel", "/en/ferrari-rental-solothurn", "/en/ferrari-rental-chur", "/en/ferrari-rental-davos", "/en/ferrari-rental-andermatt", "/it/noleggio-ferrari-zugo", "/it/noleggio-ferrari-argovia", "/it/noleggio-ferrari-lucerna", "/it/noleggio-ferrari-san-gallo", "/it/noleggio-ferrari-berna", "/it/noleggio-ferrari-bienne", "/it/noleggio-ferrari-basilea", "/it/noleggio-ferrari-soletta", "/it/noleggio-ferrari-coira", "/it/noleggio-ferrari-davos", "/it/noleggio-ferrari-andermatt", "/ferrari-mieten-schweiz", "/en/ferrari-rental-switzerland", "/it/noleggio-ferrari-svizzera"]);
+function planningModel(){
+  if(document.documentElement.dataset.regionModel) return document.documentElement.dataset.regionModel;
+  if (window.LOFleet) return window.LOFleet.current();
+  return /portofino/.test(location.pathname) || new URLSearchParams(location.search).get("car") === "portofino" ? "portofino" : "458";
+}
+function initPlanningLinks(){
+  if (window.__loPlanningLinks) return;
+  window.__loPlanningLinks = true;
+  const sources = new WeakMap();
+  function update(link){
+    const raw = link.getAttribute("href");
+    if (!raw || link.hasAttribute("data-model-link")) return;
+    const prev = sources.get(link);
+    const original = prev?.rendered === raw ? prev.original : raw;
+    let url;
+    try { url = new URL(original, location.href); } catch { return; }
+    if (url.origin !== location.origin) return;
+    let target = original;
+    if (window.LOFleet && /^(?:\/|#|https:\/\/luxuryobsession\.ch\/)/.test(original) && !/^#(?:458|portofino)(?:$|\/)/.test(url.hash)) {
+      target = window.LOFleet.route(original, planningModel());
+    }
+    if (planningModel() === "portofino"){
+      if (regionalFleetPaths.has(url.pathname)){
+        url.searchParams.delete("car");
+        if (!/^#(?:458|portofino)(?:$|\/)/.test(url.hash)) {
+          url.hash = "portofino" + (url.hash ? "/" + url.hash.slice(1) : "");
+        }
+        target = url.pathname + url.search + url.hash;
+      } else if (!window.LOFleet && fleetPaths.has(url.pathname) && !/^#(?:458|portofino)(?:$|\/)/.test(url.hash)){
+        url.hash = "portofino" + (url.hash ? "/" + url.hash.slice(1) : "");
+        target = url.pathname + url.search + url.hash;
+      }
+    }
+    sources.set(link, {original, rendered:target});
+    if (target !== raw) link.setAttribute("href", target);
+  }
+  const updateAll = () => document.querySelectorAll("a[href]").forEach(update);
+  updateAll();
+  document.addEventListener("lo:modelchange", updateAll);
+  new MutationObserver(records => {
+    for (const record of records){
+      if (record.type === "attributes") update(record.target);
+      for (const node of record.addedNodes){
+        if (node.nodeType !== 1) continue;
+        if (node.matches("a[href]")) update(node);
+        node.querySelectorAll("a[href]").forEach(update);
+      }
+    }
+  }).observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:["href"]});
+}
+document.addEventListener("DOMContentLoaded", initPlanningLinks);
+
+// The consent gate controls site-wide coverage, including organic and referral visits.
+document.addEventListener("DOMContentLoaded", () => {
+  function loadClarityJourney() {
+    if (!window.__LO_CONSENT__?.clarityAllowed?.()) return;
+    document.removeEventListener("lo:clarityready", loadClarityJourney);
+    import("/assets/lo.clarity-journey.js")
+      .then(module => module.initClarityJourney(planningModel))
+      .catch(() => {});
+  }
+  document.addEventListener("lo:clarityready", loadClarityJourney);
+  loadClarityJourney();
+});
 function initAnalyticsEvents(){
   if(window.__loAnalyticsEventsBound === true) return;
   window.__loAnalyticsEventsBound = true;
 
-  function sendLoEvent(eventName, params){
-    if(typeof window.gtag !== "function") return;
+  const meta = document.querySelector('link[rel="canonical"][href], meta[property="og:url"][content]');
+  const published = meta && new URL(meta.href || meta.content, location.origin);
+  const pagePath = published?.origin === "https://luxuryobsession.ch" ? published.pathname : null;
 
+  function sendLoEvent(eventName, params){
+    if(typeof window.gtag !== "function" || !window.__LO_CONSENT__?.googleAllowed?.()) return;
+
+    // The consent layer vets Google's native page and campaign attribution.
+    // Custom events carry only the published path and fixed commercial labels.
     const payload = Object.assign({
-      page_location: window.location.href,
-      page_path: window.location.pathname,
+      ...(pagePath ? {page_path: pagePath} : {}),
       language: getLang(),
       transport_type: "beacon"
     }, params || {});
@@ -1012,8 +1130,12 @@ function initAnalyticsEvents(){
     window.gtag("event", eventName, payload);
   }
 
-  function cleanText(el){
-    return ((el && el.textContent) || "").trim().replace(/\s+/g, " ").slice(0, 120);
+  const knownControls = new Set(["btnWhatsApp", "contactWhatsApp", "btnCall", "contactPhone", "btnEmail", "contactEmail", "btnOpenMaps", "navRequest", "showcaseCta", "ctaRequest", "navRates", "ctaPricing", "navGallery"]);
+  function publicDestination(url){
+    if(url.origin !== location.origin || url.username || url.password) return null;
+    const path = url.pathname;
+    if(path === pagePath || fleetPaths.has(path) || regionalFleetPaths.has(path)) return "https://luxuryobsession.ch" + path;
+    return null;
   }
 
   document.addEventListener("click", function(event){
@@ -1023,12 +1145,14 @@ function initAnalyticsEvents(){
     const hrefRaw = link.getAttribute("href") || "";
     const href = hrefRaw.toLowerCase();
     const id = link.id || "";
-    const text = cleanText(link);
+    const destination = new URL(link.href, location.href);
+    const action = destination.hash.slice(1).replace(/^(458|portofino)\/?/, "");
+    const vehicle = /^#(458|portofino)(?:$|\/)/.exec(destination.hash)?.[1] || planningModel();
 
     const params = {
-      link_id: id,
-      link_text: text,
-      link_url: link.href || hrefRaw
+      vehicle_model: vehicle === "458" ? "Ferrari 458 Italia" : "Ferrari Portofino",
+      enquiry_type: /gift|gutschein|buono/.test(destination.pathname + location.pathname + action) ? "voucher" : "rental",
+      ...(knownControls.has(id) ? {link_id: id} : {})
     };
 
     const isWhatsApp =
@@ -1072,12 +1196,15 @@ function initAnalyticsEvents(){
       return;
     }
 
+    const publicUrl = publicDestination(destination);
+    if (publicUrl) params.link_url = publicUrl;
+
     const isRequestCta =
       id === "navRequest" ||
       id === "showcaseCta" ||
       id === "ctaRequest" ||
       href === "#request" ||
-      href.endsWith("#request");
+      /^(?:gift-request|request)(?:$|-)/.test(action);
 
     if(isRequestCta){
       sendLoEvent("request_cta_click", params);
@@ -1087,7 +1214,7 @@ function initAnalyticsEvents(){
     const isPricing =
       id === "navRates" ||
       id === "ctaPricing" ||
-      href.includes("/pricing") ||
+      /\/(?:preise|pricing)\/?$/.test(destination.pathname) ||
       href.includes("pricing.html");
 
     if(isPricing){
@@ -1098,7 +1225,7 @@ function initAnalyticsEvents(){
     const isGallery =
       id === "navGallery" ||
       href.includes("gallerytitle") ||
-      href.includes("/gallery") ||
+      /\/(?:galerie|gallery|galleria)\/?$/.test(destination.pathname) ||
       href.includes("gallery.html");
 
     if(isGallery){
@@ -1109,22 +1236,24 @@ function initAnalyticsEvents(){
 
   document.addEventListener("submit", function(event){
     const form = event.target;
-    if(!form || form.id !== "quoteForm") return;
+    if(!form || !["quoteForm","gift-form"].includes(form.id)) return;
 
     if(typeof form.checkValidity === "function" && !form.checkValidity()) return;
 
-    const name = document.getElementById("fullName");
-    const email = document.getElementById("email");
-    const pkg = document.getElementById("packageId");
-    const date = document.getElementById("preferredDate");
+    const gift = form.id === "gift-form";
+    const name = form.elements.namedItem("full_name");
+    const email = form.elements.namedItem("email");
+    const pkg = document.getElementById(gift ? "gift-package" : "packageId");
 
     if(!name || !email || !pkg) return;
     if(!name.value.trim() || !email.value.trim() || !pkg.value.trim()) return;
 
     sendLoEvent("request_form_submit", {
-      form_id: "quoteForm",
-      package_id: pkg.value || "",
-      preferred_date: date ? date.value.trim() : ""
+      form_id: form.id,
+      vehicle_model: planningModel() === "portofino" ? "Ferrari Portofino" : "Ferrari 458 Italia",
+      enquiry_type: gift ? "voucher" : "rental",
+      ...((window.LOVehicleRates?.[planningModel()]?.some(rate => rate.id === pkg.value) ||
+        (gift ? pkg.value === "AMOUNT" : pkg.value === "RECOMMEND")) ? {package_id: pkg.value} : {})
     });
   }, true);
 }
@@ -1164,6 +1293,7 @@ function initSharedUI
 
     splitBrandWords();
     promoteRequest();
+    initCarMenu();
     applyNavigationOverrides();
 
     initLangMenu(effectiveLang);

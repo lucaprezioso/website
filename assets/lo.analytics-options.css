@@ -1,0 +1,27 @@
+.loConsentModes {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 0 12px;
+  border: 0;
+}
+.loConsentModes legend { padding: 0 0 3px; font-weight: 600; }
+.loConsentMode {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+.loConsentMode input[type="radio"] {
+  appearance: auto;
+  accent-color: var(--lo-consent-gold);
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  margin: 1px 0 0;
+  padding: 0;
+}
+.loConsentMode input:focus-visible { outline: 2px solid var(--lo-consent-gold); outline-offset: 3px; }
+.loConsentMode strong, .loConsentMode span span { display: block; font-size: 14px; line-height: 1.4; }
+.loConsentMode span span { margin-top: 2px; color: var(--lo-consent-muted); font-weight: 400; }
+.loConsentMode[hidden] { display: none; }
