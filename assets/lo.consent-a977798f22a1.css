@@ -1,0 +1,247 @@
+/* The same consent interface is used on normal pages and campaign landings. */
+#loConsentBanner, #loConsentModal {
+  font: 400 15px/1.42 Inter, Arial, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+#loConsentBanner, #loConsentBanner *, #loConsentModal, #loConsentModal * { box-sizing: border-box; }
+#loConsentBanner[hidden], #loConsentBanner [hidden], #loConsentModal[hidden],
+#loConsentModal [hidden], html.loConsentKnown #loConsentBanner,
+html.loConsentBannerOpen .loLangSuggest { display: none !important; }
+html.loConsentModalOpen { overflow: hidden; }
+#loConsentBanner {
+  position: fixed;
+  z-index: 2147483000;
+  inset: auto 0 0;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 12px max(30px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(30px, env(safe-area-inset-left));
+  border: 0;
+  border-top: 2px solid #b6a07c;
+  background: #171615;
+  color: #fcf7ee;
+  color-scheme: dark;
+}
+#loConsentBanner .loConsentBanner__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+#loConsentBanner .loConsentBanner__copy { flex: 1; min-width: 0; }
+#loConsentBanner .loConsentNotice { display: flex; align-items: center; gap: 14px; }
+#loConsentBanner .loConsentMessage { flex: 1; min-width: 0; }
+#loConsentBanner .loConsentReassurance {
+  margin: 4px 0 0;
+  color: #e1dbd0;
+  font: 400 13px/1.4 Inter, Arial, sans-serif;
+  text-align: left;
+}
+#loConsentBanner #loConsentTitle {
+  margin: 0;
+  color: #fcf7ee;
+  font: 400 15px/1.35 Inter, Arial, sans-serif !important;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+#loConsentBanner button, #loConsentModal button, #loConsentModal select {
+  appearance: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: 600 13px/1.16 Inter, Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#loConsentMore, #loConsentBanner .loConsentTextButton {
+  padding: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#loConsentBanner #loConsentMore {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 3px;
+  color: #e3d4b9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#loConsentMore .loConsentChevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.4px solid currentColor;
+  border-bottom: 1.4px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+#loConsentMore[aria-expanded="true"] .loConsentChevron { transform: translateY(2px) rotate(225deg); }
+#loConsentBanner #loConsentInfo {
+  max-height: min(40vh, 270px);
+  max-height: min(40dvh, 270px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-top: 4px;
+  padding: 7px 2px 0;
+  border-top: 1px solid #504a40;
+}
+#loConsentInfo p { max-width: 640px; margin: 4px 0 9px; color: #e1dbd0; font: 400 13px/1.4 Inter, Arial, sans-serif; }
+#loConsentInfo strong { color: #fcf7ed; font-weight: 650; }
+#loConsentInfo p.loConsentFoot { margin: 7px 0; color: #c6bfb4; }
+#loConsentInfo a { color: #ebd8b5; text-decoration: underline; text-underline-offset: 2px; }
+#loConsentBanner .loConsentBanner__actions, #loConsentModal .loConsentPanel__actions { display: flex; align-items: center; gap: 8px; }
+#loConsentBanner .loConsentButton, #loConsentModal .loConsentButton {
+  min-width: 150px;
+  padding: 8px 15px;
+  border: 1px solid #a69a86;
+  border-radius: 30px;
+  background: #282624;
+  color: #fcf7ee;
+}
+#loConsentBanner .loConsentButton--primary {
+  border-color: #dcc49a;
+  background: #514330;
+  color: #fff6e4;
+  box-shadow: inset 0 0 0 1px #dcc49a;
+}
+#loConsentBanner :focus-visible, #loConsentModal :focus-visible, .loConsentManage:focus-visible { outline: 3px solid #97702f; outline-offset: 2px; }
+
+#loConsentModal {
+  position: fixed;
+  z-index: 2147483100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  color: #24221f;
+  color-scheme: light;
+}
+#loConsentModal .loConsentModal__backdrop { position: absolute; inset: 0; background: #12111480; }
+#loConsentModal .loConsentPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(490px, 100%);
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ae9d80;
+  border-radius: 16px;
+  background: #f4f0e8;
+  box-shadow: 0 12px 60px #10101155;
+}
+#loConsentModal .loConsentPanel__header {
+  position: static;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 23px 13px;
+  border: 0;
+  border-bottom: 1px solid #d4cdbf;
+  background: transparent;
+  backdrop-filter: none;
+}
+#loConsentModal h2 {
+  min-width: 0;
+  margin: 0;
+  color: #24221f;
+  font: 600 34px/1 "Cormorant Garamond", Georgia, serif !important;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-transform: none;
+}
+#loConsentModal .loConsentClose { flex: 0 0 44px; border-radius: 50%; color: #4b453b; font: 400 24px/1 Inter, Arial, sans-serif; }
+#loConsentModal .loConsentPanel__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 23px 8px; }
+#loConsentModal .loConsentCategory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid #d5cebf;
+}
+#loConsentModal .loConsentLabel { display: block; margin: 0; color: #24221f; font: 650 14px/1.42 Inter, Arial, sans-serif; }
+#loConsentModal :is(.loConsentDescription, .loConsentProvider, .loConsentStatus) { display: block; margin: 2px 0 0; color: #504a40; font: 400 12px/1.42 Inter, Arial, sans-serif; }
+#loConsentModal .loConsentAlwaysOn { color: #5d594f; font-size: 11px; text-align: right; white-space: nowrap; }
+#loConsentModal .loConsentSwitch { position: relative; display: grid; flex: 0 0 47px; min-height: 44px; margin: 0; place-items: center; }
+#loConsentModal .loConsentSwitch input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+#loConsentModal .loConsentSwitch input + span { display: block; width: 37px; height: 22px; border: 1px solid #8a8377; border-radius: 11px; background: #bfb8aa; pointer-events: none; }
+#loConsentModal .loConsentSwitch input + span::after { content: ""; display: block; width: 16px; height: 16px; margin: 2px; border-radius: 50%; background: white; box-shadow: 0 1px 2px #0005; }
+#loConsentModal .loConsentSwitch input:checked + span { border-color: #514738; background: #514738; }
+#loConsentModal .loConsentSwitch input:checked + span::after { transform: translateX(15px); }
+#loConsentModal .loConsentSwitch input:focus-visible + span { outline: 3px solid #916620; outline-offset: 3px; }
+#loConsentModal .loConsentCategory--mode, #loConsentModal .loConsentCategory--mode label { display: block; }
+#loConsentModal #loConsentClarity {
+  appearance: auto;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 5px 8px;
+  border: 1px solid #897b68;
+  border-radius: 6px;
+  background: #fdfaf3;
+  color: #282521;
+  font-size: 12px;
+}
+#loConsentModal .loConsentProvider { margin-top: 8px; }
+#loConsentModal .loConsentProvider summary { min-height: 30px; padding: 6px 0; color: #4b4132; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#loConsentModal .loConsentProvider p { margin: 3px 0 6px; color: #504a40; font: inherit; }
+#loConsentModal .loConsentProvider a { color: inherit; text-decoration: underline; }
+#loConsentModal .loConsentStatus { padding: 7px 10px; border-radius: 5px; background: #e7dfcf; color: #423a2d; }
+#loConsentModal .loConsentPanel__actions { flex: none; margin: 0; padding: 11px 23px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid #d1c9ba; background: transparent; }
+#loConsentModal .loConsentButton { flex: 1; min-width: 0; padding: 6px; border-color: #8c8171; background: transparent; color: #24221f; }
+#loConsentModal .loConsentButton--primary { border-color: #282521; background: #282521; color: #faf6ee; }
+#loConsentModal button:disabled { opacity: .54; cursor: default; }
+.loConsentManage { appearance: none; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.loConsentManage--floating { position: fixed; z-index: 2147482000; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; min-height: 44px; padding: 9px 14px; border: 1px solid #cbb99a; border-radius: 25px; background: #24221e; color: #fff7eb; font: 600 13px/1.16 Inter, Arial, sans-serif; }
+
+@media (min-width: 701px) and (max-width: 960px) {
+  #loConsentBanner .loConsentBanner__inner { display: block; }
+  #loConsentBanner .loConsentBanner__actions { justify-content: flex-end; margin-top: 6px; }
+}
+@media (max-width: 700px) {
+  #loConsentBanner { padding: 7px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  #loConsentBanner .loConsentBanner__inner { display: block; }
+  #loConsentBanner .loConsentNotice { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; }
+  #loConsentBanner .loConsentMessage { display: contents; }
+  #loConsentBanner #loConsentTitle { grid-column: 1 / -1; font-size: 13px !important; }
+  #loConsentBanner .loConsentReassurance { margin: 0; font-size: 12px; }
+  #loConsentBanner .loConsentBanner__actions { display: grid; grid-template-columns: auto repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 4px; }
+  #loConsentBanner .loConsentTextButton { padding: 0 4px 0 0; font-size: 12px; }
+  #loConsentBanner .loConsentButton { width: 100%; min-width: 0; padding: 6px 2px; font-size: 12px; }
+  #loConsentInfo p { font-size: 12px; }
+  #loConsentModal { align-items: end; padding: 0; }
+  #loConsentModal .loConsentPanel { width: 100%; max-height: 95vh; max-height: 95dvh; border-width: 1px 0 0; border-radius: 15px 15px 0 0; }
+  #loConsentModal .loConsentPanel__header { padding: 10px 17px 6px; }
+  #loConsentModal h2 { font-size: 29px !important; }
+  #loConsentModal .loConsentPanel__body { padding: 1px 17px 7px; }
+  #loConsentModal .loConsentPanel__actions { padding-inline: 16px; }
+}
+@media (max-width: 359px) {
+  #loConsentBanner { padding-inline: max(9px, env(safe-area-inset-left)) max(9px, env(safe-area-inset-right)); }
+  #loConsentBanner .loConsentBanner__actions { gap: 4px; }
+  #loConsentModal .loConsentPanel__header { gap: 4px; }
+  #loConsentModal h2 { font-size: 25px !important; }
+}
+@media (max-height: 430px) { #loConsentBanner #loConsentInfo { max-height: 30vh; max-height: 30dvh; } }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-lo-scrollbars~="calPopup"]) .calPopup, #loConsentInfo, .loConsentPanel__body { scrollbar-width: thin; scrollbar-color: #898c94 transparent; }
+}

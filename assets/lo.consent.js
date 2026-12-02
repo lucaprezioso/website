@@ -11,12 +11,12 @@
 
   var googleTagLoaded = false;
   var currentChoice = readChoice();
+  var lastGoogleChoice = currentChoice;
   // Page URLs, referrers and clicked links can appear in a Clarity recording.
   // Changing Clarity eligibility must never rewrite Google's landing URL.
   var production = location.origin === 'https://luxuryobsession.ch';
   var clarityReleased = false;
   var clarityRetired = false;
-  var lastClarityAds = null;
   var releasedMode = '';
   var publicReferrerCandidate = '';
   var checkGoogleReferrer = false;
@@ -145,19 +145,19 @@
     },
     acceptAll: function () {
       initInterface();
-      applyChoice(true, true);
+      applyChoice(true, true, "full");
     },
     allowPageAnalytics: function () {
       initInterface();
-      applyChoice(false, false, true);
+      applyChoice(false, false, "page");
     },
     rejectAll: function () {
       initInterface();
       applyChoice(false, false);
     },
-    openSettings: function () {
+    openSettings: function (opener) {
       initInterface();
-      openPreferences();
+      openPreferences(opener);
     }
   };
 
@@ -167,8 +167,8 @@
     var pendingAction = window.__LO_CONSENT_PENDING__;
     window.__LO_CONSENT_PENDING__ = "";
 
-    if (pendingAction === "page") applyChoice(false, false, true);
-    if (pendingAction === "accept") applyChoice(true, true);
+    if (pendingAction === "page") applyChoice(false, false, "page");
+    if (pendingAction === "accept") applyChoice(true, true, "full");
     if (pendingAction === "reject") applyChoice(false, false);
     if (pendingAction === "settings") openPreferences();
   }
@@ -178,7 +178,7 @@
       version: choice.version,
       necessary: true,
       clarity: choice.clarity === true,
-      pageClarity: choice.pageClarity === true && choice.analytics === false,
+      pageClarity: choice.pageClarity === true && !choice.clarity && !choice.analytics && !choice.ads,
       analytics: Boolean(choice.analytics),
       ads: Boolean(choice.ads),
       timestamp: choice.timestamp
@@ -284,7 +284,7 @@
       analytics_storage: analytics ? "granted" : "denied",
       ad_storage: ads ? "granted" : "denied",
       ad_user_data: ads ? "granted" : "denied",
-      ad_personalization: ads ? "granted" : "denied"
+      ad_personalization: "denied"
     };
   }
 
@@ -294,19 +294,22 @@
     values.security_storage = "granted";
     values.wait_for_update = choice ? 0 : 500;
     window.gtag("consent", "default", values);
-    // Keep ad-click information in cookieless measurement requests. Storage and
-    // personalization remain governed by the user's explicit consent choice.
+    // Retain campaign attribution for cookieless measurement. The Google Ads
+    // choice grants measurement storage only; personalization stays denied.
     window.gtag("set", "ads_data_redaction", false);
   }
 
   function updateConsent(choice) {
-    // Microsoft's SDK also reads Google's live ad_storage. Retire page-only
-    // observation before the new Google grant becomes visible to the old SDK.
-    // The new document applies the saved Google choice as its initial default.
-    if (clarityReleased && releasedMode !== clarityMode(choice)) {
-      syncClarity(choice);
+    if (clarityReleased) {
+      // Clarity listens to live Google consent updates. Apply real changes as
+      // defaults on a fresh document, before starting the separately permitted
+      // recorder. A repeat save or cross-tab refresh needs no Google update.
+      if (releasedMode === clarityMode(choice) && lastGoogleChoice &&
+          lastGoogleChoice.analytics === choice.analytics && lastGoogleChoice.ads === choice.ads) return true;
+      syncClarity(choice, true);
       return false;
     }
+    lastGoogleChoice = choice;
     window.gtag("consent", "update", consentValues(choice));
     return true;
   }
@@ -486,7 +489,7 @@
   }
 
   function clarityMode(choice) {
-    if (choice && choice.analytics && choice.clarity) return 'full';
+    if (choice && choice.clarity) return 'full';
     if (choice && !choice.analytics && choice.pageClarity && !choice.ads) return 'page';
     return '';
   }
@@ -540,9 +543,9 @@
     }
   }
 
-  function syncClarity(choice) {
+  function syncClarity(choice, restart) {
     var mode = clarityMode(choice);
-    if (clarityReleased && (mode !== releasedMode || !clarityPermitted())) {
+    if (clarityReleased && (restart || mode !== releasedMode || !clarityPermitted())) {
       // Never upgrade an existing page-only identity, or carry a previous
       // linked session into the limited mode. Resume in a fresh document.
       clarityRetired = true;
@@ -561,11 +564,10 @@
     if (!clarityPermitted()) return;
 
     var first = !clarityReleased;
-    if (first && privateLinkerPresent()) {
+    if (first && (privateLinkerPresent() || !clearMicrosoftAdCookies())) {
       clarityRetired = true;
       return;
     }
-    var microsoftAds = mode === 'full' && choice.ads;
     clarityReleased = true;
     releasedMode = mode;
     if (first && typeof window.clarity !== 'function') {
@@ -574,17 +576,48 @@
       queue.q = [];
       window.clarity = queue;
     }
-    if (first || lastClarityAds !== microsoftAds) {
+    if (first) {
       window.clarity('consentv2', {
         analytics_Storage: mode === 'full' ? 'granted' : 'denied',
-        ad_Storage: microsoftAds ? 'granted' : 'denied'
+        ad_Storage: 'denied'
       });
-      lastClarityAds = microsoftAds;
-    }
-    if (first) {
       window.clarity('set', 'measurement_scope', mode === 'full' ? 'full' : 'page_only');
       window.dataLayer.push({ event: 'lo_clarity_ready' });
       document.dispatchEvent(new Event('lo:clarityready'));
+    }
+  }
+
+  function clearMicrosoftAdCookies() {
+    // Returning Clarity sessions can read the project's configured UET cookies
+    // during SDK startup, before its consent queue is consumed.
+    try {
+      function names() {
+        return document.cookie.split(";").map(function (entry) {
+          return entry.split("=")[0].trim();
+        }).filter(function (name) { return /^_(uetvid|uetmsclkid)$/i.test(name); });
+      }
+      var found = new Set(names());
+      if (!found.size) return true;
+      var paths = new Set(["/", location.pathname]);
+      // A cookie visible here may belong to any matching ancestor path.
+      for (var i = 1; i < location.pathname.length; i++) {
+        if (location.pathname[i] === "/") {
+          paths.add(location.pathname.slice(0, i));
+          paths.add(location.pathname.slice(0, i + 1));
+        }
+      }
+      found.forEach(function (name) {
+        paths.forEach(function (path) {
+          // Cookie paths are header fields; only serialize safe literals.
+          if (/[;\x00-\x1f\x7f]/.test(path)) return;
+          var expiry = name + "=; Max-Age=0; Path=" + path + "; Secure; SameSite=Lax";
+          document.cookie = expiry;
+          document.cookie = expiry + "; Domain=" + location.hostname;
+        });
+      });
+      return names().length === 0;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -601,6 +634,14 @@
   function refreshConsent() {
     var stored = readChoice(false);
     currentChoice = stored;
+    if (interfaceReady) {
+      if (stored) closeBanner();
+      else {
+        document.documentElement.classList.remove("loConsentKnown");
+        if (modal.hidden) openBanner();
+      }
+      if (!modal.hidden) populatePreferences();
+    }
     if (updateConsent(stored)) syncClarity(stored);
   }
 
@@ -679,13 +720,13 @@
     } catch (_) { /* The consent selection applies even if cookies are inaccessible. */ }
   }
 
-  function applyChoice(analytics, ads, pageClarity, keepLegacyAnalytics) {
+  function applyChoice(analytics, ads, mode) {
     var choice = {
       version: CONSENT_VERSION,
       necessary: true,
-      clarity: Boolean(analytics),
-      pageClarity: !analytics && pageClarity === true,
-      analytics: Boolean(analytics || (keepLegacyAnalytics && currentChoice && currentChoice.analytics && !currentChoice.clarity)),
+      clarity: mode === "full",
+      pageClarity: mode === "page" && !analytics && !ads,
+      analytics: Boolean(analytics),
       ads: Boolean(ads),
       timestamp: new Date().toISOString()
     };
@@ -709,94 +750,103 @@
 
   var COPY = {
     de: {
-      bannerLabel: "Cookie-Einwilligung",
-      title: "Deine Privatsphäre, deine Wahl",
-      intro: "«Nur einzelne Seiten» erlaubt Microsoft Clarity Heatmaps und maskierte Aufzeichnungen pro Seite ohne Analyse-Cookies. «Alle akzeptieren» erlaubt zusätzlich Google Analytics, seitenübergreifende Analysen und Werbung. Google erhält auch ohne Zustimmung begrenzte Messdaten ohne Cookies.",
-      detail: "Details in den Einstellungen und in unserer",
+      bannerLabel: "Datenschutz",
+      title: "Mit deiner Zustimmung nutzen wir Statistiken und Sitzungsaufzeichnungen, um unsere Website zu verbessern. Ausserdem messen wir die Wirksamkeit unserer Google-Anzeigen.",
+      reassurance: "Deine Formulareingaben bleiben in allen Sitzungsaufzeichnungen verborgen.",
+      more: "Details",
+      infoLabel: "Details zur Datennutzung",
+      gaInfo: "zeigt uns, welche Seiten besucht werden.",
+      clarityInfo: "erstellt Heatmaps und maskierte Aufzeichnungen. Du kannst die Analyse auf einzelne Seiten begrenzen.",
+      adsInfo: "misst, wie erfolgreich unsere Anzeigen sind und ob sie zu Anfragen führen.",
+      signals: "Auch wenn du ablehnst, kann Google begrenzte Messsignale ohne Cookies erhalten.",
       accept: "Alle akzeptieren",
       reject: "Alle ablehnen",
-      legacyTitle: "Bisherige Auswahl beibehalten",
-      legacyBody: "Nur Google Analytics. Microsoft Clarity bleibt ausgeschaltet.",
-      pageAction: "Nur einzelne Seiten",
       settings: "Einstellungen",
       privacy: "Datenschutzerklärung",
-      manage: "Cookie-Einstellungen",
-      preferencesTitle: "Cookie-Einstellungen",
-      preferencesIntro: "Wähle, welche optionalen Technologien verwendet werden dürfen.",
-      necessaryTitle: "Notwendig",
-      necessaryBody: "Speichert deine Sprache und deine Cookie-Auswahl für bis zu 180 Tage. Diese Funktionen sind für den sicheren Betrieb erforderlich.",
+      manage: "Datenschutzeinstellungen",
+      necessary: "Erforderlich",
+      necessaryBody: "Speichert deine Auswahl.",
       alwaysOn: "Immer aktiv",
-      analyticsTitle: "Analyse",
-      analyticsBody: "Erlaubt Google Analytics und Microsoft Clarity mit Analyse-Cookies. Damit können wir Besuche über mehrere Seiten, Klicks und maskierte Aufzeichnungen auswerten.",
-      offTitle: "Aus",
-      offBody: "Keine Heatmaps oder Aufzeichnungen. Google erhält begrenzte Messdaten ohne Analyse-Cookies.",
-      pageTitle: "Einzelne Seiten",
-      pageBody: "Microsoft Clarity erstellt Heatmaps und maskierte Aufzeichnungen einzelner Seiten. Clarity setzt dafür keine Analyse-Cookies und gleicht keine Werbekennungen ab. Wenn du Werbung erlaubst, bleiben diese Aufzeichnungen ausgeschaltet.",
-      fullTitle: "Seitenübergreifende Analyse",
-      adsTitle: "Werbung",
-      adsBody: "Erlaubt Werbe-Cookies, vollständige Conversion- und Zielgruppenmessung sowie – abhängig von den Google-Ads-Einstellungen – personalisierte Werbung.",
-      save: "Auswahl speichern",
-      close: "Einstellungen schliessen"
+      gaBody: "Besuche mit Analyse-Cookies auswerten.",
+      clarityBody: "Heatmaps und maskierte Aufzeichnungen.",
+      off: "Aus",
+      page: "Nur einzelne Seiten · ohne Analyse-Cookies",
+      full: "Seitenübergreifend · mit Analyse-Cookies",
+      ads: "Google Ads",
+      adsBody: "Die Wirksamkeit unserer Google-Anzeigen messen.",
+      providers: "Anbieter und Datenverarbeitung",
+      providerBody: "Google Analytics und Google Ads können auch bei abgelehnten Cookies begrenzte Messsignale erhalten. Microsoft Clarity zeichnet nur mit deiner Erlaubnis auf.",
+      footerInfo: "Deine Auswahl kannst du über die Datenschutzeinstellungen in der Fusszeile ändern.",
+      clash: "Für die Analyse einzelner Seiten müssen Google Analytics und die Google-Ads-Messung ausgeschaltet sein. Bitte passe deine Auswahl an.",
+      rejected: "Alle optionalen Dienste sind abgewählt. Bitte bestätige deine Auswahl.",
+      save: "Auswahl bestätigen",
+      close: "Schliessen"
     },
     en: {
-      bannerLabel: "Cookie consent",
-      title: "Your privacy, your choice",
-      intro: "Page-only analytics allows Microsoft Clarity heatmaps and masked recordings of individual pages without analytics cookies. Accept all also allows Google Analytics, analysis across pages and advertising. Google receives limited cookieless measurements even without consent.",
-      detail: "Details in Preferences and our",
+      bannerLabel: "Privacy",
+      title: "With your permission, we use analytics and session recordings to improve our website. We also measure the performance of our Google Ads campaigns.",
+      reassurance: "Anything you enter in our forms is hidden in all session recordings.",
+      more: "Details",
+      infoLabel: "How we use your data",
+      gaInfo: "shows us which pages people visit.",
+      clarityInfo: "creates heatmaps and masked recordings. You can limit recordings to individual pages.",
+      adsInfo: "measures how our ads perform and whether they lead to enquiries.",
+      signals: "Even if you decline, Google may receive limited measurement signals without cookies.",
       accept: "Accept all",
       reject: "Reject all",
-      legacyTitle: "Keep my previous choice",
-      legacyBody: "Google Analytics only. Microsoft Clarity stays off.",
-      pageAction: "Page-only analytics",
-      settings: "Preferences",
+      settings: "Settings",
       privacy: "Privacy policy",
-      manage: "Cookie settings",
-      preferencesTitle: "Cookie settings",
-      preferencesIntro: "Choose which optional technologies may be used.",
-      necessaryTitle: "Essential",
-      necessaryBody: "Stores your language and cookie choice for up to 180 days. These functions are required for secure website operation.",
+      manage: "Privacy settings",
+      necessary: "Essential",
+      necessaryBody: "Saves your preferences.",
       alwaysOn: "Always active",
-      analyticsTitle: "Analytics",
-      analyticsBody: "Allows Google Analytics and Microsoft Clarity to use analytics cookies. We can follow visits across pages and review clicks and masked recordings.",
-      offTitle: "Off",
-      offBody: "No heatmaps or recordings. Google receives limited measurements without analytics cookies.",
-      pageTitle: "Individual pages",
-      pageBody: "Microsoft Clarity creates heatmaps and masked recordings of individual pages, without analytics cookies or advertising ID matching. If you enable advertising, single-page recording stays off.",
-      fullTitle: "Across pages",
-      adsTitle: "Advertising",
-      adsBody: "Allows advertising cookies, full conversion and audience measurement and, depending on Google Ads settings, personalized advertising.",
-      save: "Save selection",
-      close: "Close settings"
+      gaBody: "Measure visits using analytics cookies.",
+      clarityBody: "Heatmaps and masked recordings.",
+      off: "Off",
+      page: "Individual pages only · without analytics cookies",
+      full: "Across pages · with analytics cookies",
+      ads: "Google Ads",
+      adsBody: "Measure the performance of our Google Ads campaigns.",
+      providers: "Providers and data processing",
+      providerBody: "Google Analytics and Google Ads may receive limited measurement signals even if you decline cookies. Microsoft Clarity only records with your permission.",
+      footerInfo: "You can change your choices in the privacy settings in the footer.",
+      clash: "To record individual pages only, Google Analytics and Google Ads measurement must both be off. Please adjust your selection.",
+      rejected: "All optional services are switched off. Confirm to save your selection.",
+      save: "Confirm selection",
+      close: "Close"
     },
     it: {
-      bannerLabel: "Consenso ai cookie",
-      title: "La tua privacy, la tua scelta",
-      intro: "«Solo singole pagine» consente a Microsoft Clarity di creare mappe di calore e registrazioni mascherate di ogni pagina senza cookie di analisi. «Accetta tutto» consente anche Google Analytics, l’analisi tra più pagine e la pubblicità. Google riceve dati di misurazione limitati senza cookie anche senza consenso.",
-      detail: "Dettagli nelle Preferenze e nella nostra",
+      bannerLabel: "Privacy",
+      title: "Con il tuo consenso utilizziamo statistiche e registrazioni delle sessioni per migliorare il nostro sito. Misuriamo anche l’efficacia delle nostre campagne Google Ads.",
+      reassurance: "I dati che inserisci nei nostri moduli sono oscurati in tutte le registrazioni delle sessioni.",
+      more: "Dettagli",
+      infoLabel: "Dettagli sull’uso dei dati",
+      gaInfo: "ci mostra quali pagine vengono visitate.",
+      clarityInfo: "crea mappe di calore e registrazioni mascherate. Puoi limitare le registrazioni alle singole pagine.",
+      adsInfo: "misura l’efficacia dei nostri annunci e se generano richieste.",
+      signals: "Anche se rifiuti, Google può ricevere segnali di misurazione limitati senza cookie.",
       accept: "Accetta tutto",
       reject: "Rifiuta tutto",
-      legacyTitle: "Mantieni la scelta precedente",
-      legacyBody: "Solo Google Analytics. Microsoft Clarity resta disattivato.",
-      pageAction: "Solo singole pagine",
-      settings: "Preferenze",
-      privacy: "Informativa privacy",
-      manage: "Impostazioni cookie",
-      preferencesTitle: "Impostazioni cookie",
-      preferencesIntro: "Scegli quali tecnologie opzionali possono essere utilizzate.",
-      necessaryTitle: "Necessari",
-      necessaryBody: "Memorizzano la lingua e la scelta sui cookie fino a 180 giorni. Queste funzioni sono necessarie per il funzionamento sicuro del sito.",
+      settings: "Impostazioni",
+      privacy: "Informativa sulla privacy",
+      manage: "Impostazioni privacy",
+      necessary: "Necessari",
+      necessaryBody: "Memorizzano le tue preferenze.",
       alwaysOn: "Sempre attivi",
-      analyticsTitle: "Analisi",
-      analyticsBody: "Consente a Google Analytics e Microsoft Clarity di usare cookie di analisi. Possiamo seguire una visita tra più pagine ed esaminare clic e registrazioni mascherate.",
-      offTitle: "Disattivata",
-      offBody: "Nessuna mappa di calore o registrazione. Google riceve dati di misurazione limitati senza cookie di analisi.",
-      pageTitle: "Singole pagine",
-      pageBody: "Microsoft Clarity crea mappe di calore e registrazioni mascherate delle singole pagine, senza cookie di analisi né associazione di identificatori pubblicitari. Se consenti la pubblicità, la registrazione delle singole pagine resta disattivata.",
-      fullTitle: "Percorso tra le pagine",
-      adsTitle: "Pubblicità",
-      adsBody: "Consente i cookie pubblicitari, la misurazione completa di conversioni e segmenti di pubblico e, in base alle impostazioni Google Ads, la pubblicità personalizzata.",
-      save: "Salva la selezione",
-      close: "Chiudi le impostazioni"
+      gaBody: "Misura le visite con i cookie di analisi.",
+      clarityBody: "Mappe di calore e registrazioni mascherate.",
+      off: "Disattivato",
+      page: "Solo singole pagine · senza cookie di analisi",
+      full: "Su più pagine · con cookie di analisi",
+      ads: "Google Ads",
+      adsBody: "Misurare l’efficacia delle nostre campagne Google Ads.",
+      providers: "Fornitori e trattamento dei dati",
+      providerBody: "Google Analytics e Google Ads possono ricevere segnali di misurazione limitati anche se rifiuti i cookie. Microsoft Clarity registra solo con il tuo consenso.",
+      footerInfo: "Puoi modificare le tue scelte nelle impostazioni privacy in fondo alla pagina.",
+      clash: "Per registrare solo le singole pagine, Google Analytics e la misurazione con Google Ads devono essere disattivati. Modifica la tua scelta.",
+      rejected: "Tutti i servizi facoltativi sono disattivati. Conferma per salvare la tua scelta.",
+      save: "Conferma la scelta",
+      close: "Chiudi"
     }
   };
 
@@ -804,14 +854,12 @@
   var banner;
   var modal;
   var analyticsToggle;
-  var pageToggle;
-  var offToggle;
-  var legacyToggle;
+  var claritySelect;
   var adsToggle;
   var previousFocus;
+  var modalBackground = [];
   var language;
   var text;
-  var reopenBannerAfterPreferences = false;
 
   function detectLanguage() {
     var queryLanguage = "";
@@ -842,6 +890,7 @@
     language = detectLanguage();
     text = COPY[language];
 
+    if (!currentChoice) document.documentElement.classList.remove("loConsentKnown");
     renderBanner();
     renderPreferences();
     renderManageButton();
@@ -854,113 +903,115 @@
     }
   }
 
+  function privacyLink() {
+    return '<a class="loConsentPrivacyLink" href="' + privacyUrl() + '" target="_blank" rel="noopener">' + text.privacy + '</a>';
+  }
+
+  function bannerContents() {
+    return '<div class="loConsentBanner__inner"><div class="loConsentBanner__copy">' +
+      '<div class="loConsentNotice"><div class="loConsentMessage"><p id="loConsentTitle">' + text.title + '</p>' +
+        '<p class="loConsentReassurance">' + text.reassurance + '</p></div>' +
+      '<button type="button" id="loConsentMore" aria-expanded="false" aria-controls="loConsentInfo">' +
+        text.more + ' <span class="loConsentChevron" aria-hidden="true"></span></button></div>' +
+      '<div id="loConsentInfo" role="region" aria-label="' + text.infoLabel + '" tabindex="0" hidden>' +
+        '<p><strong>Google Analytics</strong> ' + text.gaInfo + '</p>' +
+        '<p><strong>Microsoft Clarity</strong> ' + text.clarityInfo + '</p>' +
+        '<p><strong>Google Ads</strong> ' + text.adsInfo + '</p>' +
+        '<p class="loConsentFoot">' + text.signals + ' ' + privacyLink() + '</p></div></div>' +
+      '<div class="loConsentBanner__actions">' +
+        '<button type="button" class="loConsentTextButton" data-lo-consent="settings" aria-haspopup="dialog" aria-controls="loConsentModal">' + text.settings + '</button>' +
+        '<button type="button" class="loConsentButton" data-lo-consent="reject">' + text.reject + '</button>' +
+        '<button type="button" class="loConsentButton loConsentButton--primary" data-lo-consent="accept">' + text.accept + '</button></div></div>';
+  }
+
   function renderBanner() {
     banner = document.getElementById("loConsentBanner");
-
     if (!banner) {
       banner = document.createElement("section");
       banner.className = "loConsentBanner";
       banner.id = "loConsentBanner";
-      banner.setAttribute("role", "dialog");
-      banner.setAttribute("aria-modal", "false");
-      banner.setAttribute("aria-labelledby", "loConsentTitle");
-      banner.setAttribute("aria-label", text.bannerLabel);
       banner.hidden = true;
-      banner.innerHTML =
-        '<div class="loConsentBanner__inner">' +
-          '<div class="loConsentBanner__copy">' +
-            '<p class="loConsentEyebrow">Luxury Obsession</p>' +
-            '<p class="loConsentTitle" id="loConsentTitle">' + text.title + '</p>' +
-            '<p>' + text.intro + '</p>' +
-            '<p class="loConsentDetail">' + text.detail + ' <a href="' + privacyUrl() + '">' + text.privacy + '</a>.</p>' +
-          '</div>' +
-          '<div class="loConsentBanner__actions">' +
-            '<button class="loConsentButton" data-lo-consent="accept" type="button">' + text.accept + '</button>' +
-            '<button class="loConsentButton" data-lo-consent="reject" type="button">' + text.reject + '</button>' +
-            '<button class="loConsentButton" data-lo-consent="page" type="button">' + text.pageAction + '</button>' +
-            '<button class="loConsentButton" data-lo-consent="settings" type="button">' + text.settings + '</button>' +
-          '</div>' +
-        '</div>';
-
       document.body.appendChild(banner);
-    } else if (currentChoice) {
-      banner.classList.remove("is-visible");
-      banner.hidden = true;
-      document.documentElement.classList.remove("loConsentBannerOpen");
     }
+    if (banner.lang !== language || !banner.querySelector(".loConsentReassurance")) {
+      banner.lang = language;
+      banner.setAttribute("aria-label", text.bannerLabel);
+      banner.removeAttribute("aria-labelledby");
+      banner.removeAttribute("aria-modal");
+      banner.setAttribute("role", "region");
+      banner.innerHTML = bannerContents();
+    }
+    if (currentChoice) closeBanner();
 
+    var details = banner.querySelector("#loConsentMore");
+    var info = banner.querySelector("#loConsentInfo");
+    details.addEventListener("click", function () {
+      info.hidden = !info.hidden;
+      details.setAttribute("aria-expanded", String(!info.hidden));
+      if (!info.hidden) info.scrollTop = 0;
+    });
     banner.querySelector('[data-lo-consent="accept"]').addEventListener("click", function () {
-      applyChoice(true, true);
+      applyChoice(true, true, "full");
     });
     banner.querySelector('[data-lo-consent="reject"]').addEventListener("click", function () {
       applyChoice(false, false);
     });
-    banner.querySelector('[data-lo-consent="page"]').addEventListener("click", function () {
-      applyChoice(false, false, true);
+    banner.querySelector('[data-lo-consent="settings"]').addEventListener("click", function (event) {
+      openPreferences(event.currentTarget);
     });
-    banner.querySelector('[data-lo-consent="settings"]').addEventListener("click", openPreferences);
   }
 
-  function modeOption(id, title, description) {
-    return '<label class="loConsentMode" for="' + id + '">' +
-      '<input type="radio" name="lo-analytics-mode" id="' + id + '" aria-labelledby="' + id + '-label" aria-describedby="' + id + '-detail">' +
-      '<span><strong id="' + id + '-label">' + title + '</strong><span id="' + id + '-detail">' + description + '</span></span></label>';
+  function toggleRow(id, label, description) {
+    return '<label class="loConsentCategory loConsentCategory--selectable" for="' + id + '">' +
+      '<span><strong class="loConsentLabel" id="' + id + '-label">' + label + '</strong>' +
+        '<span class="loConsentDescription" id="' + id + '-detail">' + description + '</span></span>' +
+      '<span class="loConsentSwitch"><input id="' + id + '" type="checkbox" aria-labelledby="' + id + '-label" aria-describedby="' + id + '-detail">' +
+        '<span aria-hidden="true"></span></span></label>';
   }
 
   function renderPreferences() {
     modal = document.createElement("div");
     modal.className = "loConsentModal";
     modal.id = "loConsentModal";
-    modal.setAttribute("aria-hidden", "true");
+    modal.lang = language;
     modal.hidden = true;
     modal.innerHTML =
       '<div class="loConsentModal__backdrop" data-lo-modal-close></div>' +
       '<section class="loConsentPanel" role="dialog" aria-modal="true" aria-labelledby="loConsentPreferencesTitle">' +
-        '<button class="loConsentClose" data-lo-modal-close type="button" aria-label="' + text.close + '">×</button>' +
-        '<p class="loConsentEyebrow">Luxury Obsession</p>' +
-        '<h2 id="loConsentPreferencesTitle" tabindex="-1">' + text.preferencesTitle + '</h2>' +
-        '<p class="loConsentPanel__intro">' + text.preferencesIntro + '</p>' +
-        '<div class="loConsentCategory">' +
-          '<div><h3>' + text.necessaryTitle + '</h3><p>' + text.necessaryBody + '</p></div>' +
-          '<span class="loConsentAlwaysOn">' + text.alwaysOn + '</span>' +
-        '</div>' +
-        '<fieldset class="loConsentModes"><legend>' + text.analyticsTitle + '</legend>' +
-          modeOption('loConsentLegacy', text.legacyTitle, text.legacyBody) +
-          modeOption('loConsentOff', text.offTitle, text.offBody) +
-          modeOption('loConsentPage', text.pageTitle, text.pageBody) +
-          modeOption('loConsentAnalytics', text.fullTitle, text.analyticsBody) +
-        '</fieldset>' +
-        '<label class="loConsentCategory loConsentCategory--selectable" for="loConsentAds">' +
-          '<div><h3>' + text.adsTitle + '</h3><p>' + text.adsBody + '</p></div>' +
-          '<span class="loConsentSwitch"><input id="loConsentAds" type="checkbox"/><span aria-hidden="true"></span></span>' +
-        '</label>' +
+        '<div class="loConsentPanel__header"><h2 id="loConsentPreferencesTitle">' + text.manage + '</h2>' +
+          '<button class="loConsentClose" data-lo-modal-close type="button" aria-label="' + text.close + '">×</button></div>' +
+        '<div class="loConsentPanel__body">' +
+          '<div class="loConsentCategory"><div><strong class="loConsentLabel">' + text.necessary + '</strong>' +
+          '<span class="loConsentDescription">' + text.necessaryBody + '</span></div><span class="loConsentAlwaysOn">' + text.alwaysOn + '</span></div>' +
+          toggleRow("loConsentGoogle", "Google Analytics", text.gaBody) +
+          '<div class="loConsentCategory loConsentCategory--mode"><label for="loConsentClarity">' +
+            '<strong class="loConsentLabel" id="loConsentClarityLabel">Microsoft Clarity</strong>' +
+            '<span class="loConsentDescription" id="loConsentClarityDetail">' + text.clarityBody + '</span></label>' +
+            '<select id="loConsentClarity" aria-labelledby="loConsentClarityLabel" aria-describedby="loConsentClarityDetail">' +
+            '<option value="off">' + text.off + '</option><option value="page">' + text.page + '</option><option value="full">' + text.full + '</option></select></div>' +
+          toggleRow("loConsentAds", text.ads, text.adsBody) +
+          '<details class="loConsentProvider"><summary>' + text.providers + '</summary><p>' + text.providerBody + '</p>' +
+            '<p>' + text.footerInfo + ' ' + privacyLink() + '</p></details>' +
+          '<p class="loConsentStatus" role="status" aria-live="polite" hidden></p></div>' +
         '<div class="loConsentPanel__actions">' +
-          '<button class="loConsentButton loConsentButton--primary" data-lo-preferences="save" type="button">' + text.save + '</button>' +
-          '<button class="loConsentButton" data-lo-preferences="reject" type="button">' + text.reject + '</button>' +
-          '<button class="loConsentTextButton" data-lo-preferences="accept" type="button">' + text.accept + '</button>' +
-        '</div>' +
-        '<a class="loConsentPrivacyLink" href="' + privacyUrl() + '">' + text.privacy + '</a>' +
-      '</section>';
-
+          '<button type="button" class="loConsentButton" data-lo-preferences="reject">' + text.reject + '</button>' +
+          '<button type="button" class="loConsentButton loConsentButton--primary" data-lo-preferences="save">' + text.save + '</button></div></section>';
     document.body.appendChild(modal);
-    analyticsToggle = modal.querySelector("#loConsentAnalytics");
-    pageToggle = modal.querySelector("#loConsentPage");
-    offToggle = modal.querySelector("#loConsentOff");
-    legacyToggle = modal.querySelector("#loConsentLegacy");
+    analyticsToggle = modal.querySelector("#loConsentGoogle");
+    claritySelect = modal.querySelector("#loConsentClarity");
     adsToggle = modal.querySelector("#loConsentAds");
-
     modal.querySelectorAll("[data-lo-modal-close]").forEach(function (element) {
       element.addEventListener("click", closePreferences);
     });
     modal.querySelector('[data-lo-preferences="save"]').addEventListener("click", function () {
-      applyChoice(analyticsToggle.checked, adsToggle.checked, pageToggle.checked, legacyToggle.checked);
+      if (validatePreferences()) applyChoice(analyticsToggle.checked, adsToggle.checked, claritySelect.value);
     });
     modal.querySelector('[data-lo-preferences="reject"]').addEventListener("click", function () {
-      applyChoice(false, false);
+      analyticsToggle.checked = adsToggle.checked = false;
+      claritySelect.value = "off";
+      validatePreferences(text.rejected);
     });
-    modal.querySelector('[data-lo-preferences="accept"]').addEventListener("click", function () {
-      applyChoice(true, true);
-    });
+    modal.addEventListener("change", function () { validatePreferences(); });
     modal.addEventListener("keydown", handleModalKeys);
   }
 
@@ -971,7 +1022,7 @@
     button.textContent = text.manage;
     button.setAttribute("aria-haspopup", "dialog");
     button.setAttribute("aria-controls", "loConsentModal");
-    button.addEventListener("click", openPreferences);
+    button.addEventListener("click", function () { openPreferences(button); });
 
     var footerHost = document.querySelector("footer .footerRight") ||
       document.querySelector("footer .footerInner") ||
@@ -1001,52 +1052,62 @@
     document.documentElement.classList.remove("loConsentBannerOpen");
   }
 
-  function openPreferences() {
+  function populatePreferences() {
+    analyticsToggle.checked = Boolean(currentChoice && currentChoice.analytics);
+    adsToggle.checked = Boolean(currentChoice && currentChoice.ads);
+    claritySelect.value = clarityMode(currentChoice) || "off";
+    validatePreferences();
+  }
+
+  function validatePreferences(message) {
+    // Clarity also consumes Google's live storage signals. A Google grant
+    // could otherwise turn a page-only recording into a linked observation.
+    var conflict = claritySelect.value === "page" && (analyticsToggle.checked || adsToggle.checked);
+    var status = modal.querySelector(".loConsentStatus");
+    status.textContent = conflict ? text.clash : (message || "");
+    status.hidden = !status.textContent;
+    modal.querySelector('[data-lo-preferences="save"]').disabled = conflict;
+    return !conflict;
+  }
+
+  function openPreferences(opener) {
     if (!interfaceReady) {
       initInterface();
       if (!interfaceReady) return;
     }
-
-    if (!document.getElementById('loAnalyticsModesStyle')) {
-      var style = document.createElement('link');
-      style.id = 'loAnalyticsModesStyle';
-      style.rel = 'stylesheet';
-      style.href = '/assets/lo.analytics-options.css?v=b8b97fc43d8c';
-      document.head.appendChild(style);
+    if (!modal.hidden) return;
+    previousFocus = opener instanceof HTMLElement ? opener : document.activeElement;
+    if (!currentChoice && (previousFocus === document.body || !previousFocus)) {
+      previousFocus = banner.querySelector('[data-lo-consent="settings"]');
     }
-    previousFocus = document.activeElement;
-    reopenBannerAfterPreferences = Boolean(!currentChoice && banner && !banner.hidden);
-    if (reopenBannerAfterPreferences) closeBanner();
-    // Preserve pre-Clarity GA consent when a visitor only edits advertising.
-    var legacy = Boolean(currentChoice && currentChoice.analytics && !currentChoice.clarity);
-    legacyToggle.closest('label').hidden = !legacy;
-    legacyToggle.checked = legacy;
-    analyticsToggle.checked = Boolean(currentChoice && currentChoice.analytics && currentChoice.clarity);
-    pageToggle.checked = Boolean(currentChoice && currentChoice.pageClarity);
-    offToggle.checked = !legacy && !analyticsToggle.checked && !pageToggle.checked;
-    adsToggle.checked = Boolean(currentChoice && currentChoice.ads);
+    closeBanner();
+    populatePreferences();
+    modal.querySelector(".loConsentProvider").open = false;
     modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
+    modal.removeAttribute("aria-hidden");
+    modal.classList.add("is-visible");
     document.documentElement.classList.add("loConsentModalOpen");
-    window.requestAnimationFrame(function () {
-      modal.classList.add("is-visible");
-      var heading = modal.querySelector("#loConsentPreferencesTitle");
-      if (heading) heading.focus();
+    modal.querySelector(".loConsentPanel__body").scrollTop = 0;
+    modal.querySelector(".loConsentClose").focus({ preventScroll: true });
+    modalBackground = Array.from(document.body.children).filter(function (node) {
+      return node instanceof HTMLElement && node !== modal && !node.inert;
     });
+    modalBackground.forEach(function (node) { node.inert = true; });
   }
 
   function closePreferences() {
     if (!modal || modal.hidden) return;
+    modal.hidden = true;
     modal.classList.remove("is-visible");
     modal.setAttribute("aria-hidden", "true");
     document.documentElement.classList.remove("loConsentModalOpen");
-    window.setTimeout(function () {
-      if (modal.getAttribute("aria-hidden") !== "true") return;
-      modal.hidden = true;
-      if (reopenBannerAfterPreferences && !currentChoice) openBanner();
-      reopenBannerAfterPreferences = false;
-      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
-    }, 180);
+    modalBackground.forEach(function (node) { node.inert = false; });
+    modalBackground = [];
+    if (!currentChoice) openBanner();
+    if (previousFocus && previousFocus.isConnected && previousFocus.getClientRects().length) {
+      previousFocus.focus({ preventScroll: true });
+    }
+    previousFocus = null;
   }
 
   function handleModalKeys(event) {
@@ -1055,18 +1116,12 @@
       closePreferences();
       return;
     }
-
     if (event.key !== "Tab") return;
-    var focusable = Array.prototype.slice.call(modal.querySelectorAll(
-      'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-    )).filter(function (element) {
-      return element.offsetParent !== null;
+    var items = Array.from(modal.querySelectorAll('button:enabled, input:enabled, select:enabled, summary, a[href]')).filter(function (el) {
+      return el.getClientRects().length && (!el.closest("details:not([open])") || el.tagName === "SUMMARY");
     });
-
-    if (!focusable.length) return;
-    var first = focusable[0];
-    var last = focusable[focusable.length - 1];
-
+    var first = items[0];
+    var last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();

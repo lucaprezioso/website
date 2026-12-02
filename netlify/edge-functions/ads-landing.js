@@ -531,7 +531,7 @@ export default async function adsLanding(request) {
   const html = rendered.replace(/(<a\b[^>]*class="brand"[^>]*>[\s\S]*?<\/a>)/i, brand => brand
     .replace(/(<img\b[^>]*?)alt="[^"]*"([^>]*class="brandIcon"[^>]*>)/i, '$1alt=""$2')
     .replace('<span class="brandGold">Luxury Obsession</span>', '<span class="brandGold" data-lo-split="1"><span class="brandWord brandWord1">Luxury</span> <span class="brandWord brandWord2">Obsession</span></span>'));
-  const responseHtml = html.replace('</head>', '<link rel="stylesheet" href="/assets/paid-consent.css"><script defer src="/assets/paid-consent.js"></script></head>');
+  const responseHtml = html.replace('</head>', '<link rel="stylesheet" href="/assets/paid-consent.css?v=662921d512da"></head>');
   const headers = new Headers(upstream.headers);
   headers.delete("content-length");
   headers.delete("content-encoding");
