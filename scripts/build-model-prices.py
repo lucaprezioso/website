@@ -191,6 +191,196 @@ regional_examples = {
     "bern": ("P6_L", 290, ("Bern", "Bern", "Berna")),
     "davos": ("P12_L", 290, ("Chur für Davos", "Chur for Davos", "Coira per Davos")),
 }
+
+
+def regional_amount(amount, lang):
+    value = format(amount, ",")
+    return "CHF " + (value if lang == "en" else value.replace(",", "’"))
+
+
+def regional_distance(package, lang):
+    if package["km"] == "Unlimited":
+        return {"de": "unbegrenzte km", "en": "unlimited km", "it": "km illimitati"}[lang]
+    return f'{package["km"]} km'
+
+
+def regional_duration(package, lang, *, compact=False):
+    hours = re.fullmatch(r"(\d+)h", package["duration"])
+    if hours:
+        if compact and lang == "de":
+            return hours[1] + " Std."
+        units = {"de": ("Stunde", "Stunden"), "en": ("hour", "hours"), "it": ("ora", "ore")}
+        singular, plural = units[lang]
+        return hours[1] + " " + (singular if hours[1] == "1" else plural)
+    # Preserve the catalogue's weekday and weekly formats if either becomes its entry offer.
+    return package_terms(package, lang, regional_distance(package, lang)).split(", ", 1)[0]
+
+
+def regional_terms(package, lang):
+    return regional_duration(package, lang) + " · " + regional_distance(package, lang)
+
+
+def mobile_hq_offer(package, lang):
+    sentence = {
+        "de": "<strong>Ab {price}</strong> für {duration} bei Abholung in Nänikon",
+        "en": "<strong>From {price}</strong> for {duration} with pickup in Nänikon",
+        "it": "<strong>Da {price}</strong> per {duration} con ritiro a Nänikon",
+    }[lang]
+    amount = escape(regional_amount(package["price"], lang))
+    return sentence.format(price=amount,
+                           duration=escape(regional_duration(package, lang, compact=True)))
+
+
+CITY_CARD_COPY = {
+    "de": {
+        "group": "Ferrari-Modell auswählen", "from": "Ab", "more": "Mehr erfahren",
+        "pickup": "Abholung in Nänikon",
+        "458": "Im 458 Italia in Rosso Corsa sitzt der frei saugende V8 direkt hinter dir. Daytona-Sitze, Carbon im Cockpit und die Schalt-LEDs am Carbon-Lenkrad bringen ein Stück Formel 1 auf die Landstrasse.",
+        "portofino": "Mit versenkbarem Hardtop und 600 PS starkem V8 lädt der Portofino zur Ausfahrt zu zweit ein. Das adaptive MagneRide-Fahrwerk sorgt für Komfort, im Cockpit erwarten euch beige Daytona-Sitze und ein Carbon-Lenkrad mit Schalt-LEDs. Auf dem Beifahrerdisplay lassen sich Drehzahl und eingelegter Gang mitverfolgen.",
+    },
+    "en": {
+        "group": "Choose a Ferrari model", "from": "From", "more": "Learn more",
+        "pickup": "Pickup in Nänikon",
+        "458": "In the Rosso Corsa 458 Italia, the naturally aspirated V8 sits just behind you. Daytona seats, carbon-fibre cockpit trim and shift LEDs on the carbon-fibre steering wheel bring a little Formula 1 to a Swiss country road.",
+        "portofino": "Lower the retractable hardtop to enjoy the sound of the 600 PS V8. Adaptive MagneRide suspension smooths the ride, while beige Daytona seats and a carbon-fibre steering wheel with shift LEDs set the scene for a grand tour for two. The passenger display shows the engine revs and the selected gear.",
+    },
+    "it": {
+        "group": "Scegli un modello Ferrari", "from": "Da", "more": "Scopri di più",
+        "pickup": "Ritiro a Nänikon",
+        "458": "Sulla 458 Italia in Rosso Corsa il V8 aspirato è alle tue spalle. I sedili Daytona, gli inserti in carbonio e i LED di cambiata sul volante in carbonio portano un tocco di Formula 1 sulle strade svizzere.",
+        "portofino": "A tetto rigido abbassato, il V8 da 600 CV accompagna la vostra gita in due. Le sospensioni adattive MagneRide rendono il viaggio confortevole. A bordo trovate sedili Daytona beige e un volante in carbonio con LED di cambiata. Il display del passeggero mostra il regime del motore e la marcia inserita.",
+    },
+}
+
+
+def city_handover_label(desktop_card, local, lang):
+    # Reuse the published meeting place and its preposition in each language.
+    # The handover for Davos, for example, is in Chur.
+    field = "cityPickup" if local else "cityAltPlace"
+    match = re.search(rf'<span class="{field}"[^>]*>([^<]+)</span>', desktop_card)
+    if not match:
+        raise ValueError(f"Missing handover location in {field}")
+    label = unescape(match[1]).strip()
+    if local:
+        prefix, suffix = {"de": ("inkl. ", ""), "en": ("includes ", ""), "it": ("", " inclusi")}[lang]
+        label = label.removeprefix(prefix).removesuffix(suffix)
+    return label[0].upper() + label[1:]
+
+
+def city_card(model, lang, featured, fee, handover_label):
+    copy = CITY_CARD_COPY[lang]
+    entry = min(catalogues[model], key=lambda package: package["price"])
+    starting = regional_amount(entry["price"], lang)
+    rows = [(copy["pickup"], regional_terms(entry, lang), starting)]
+    if handover_label:
+        rows.append((handover_label, regional_terms(featured, lang), regional_amount(featured["price"] + fee, lang)))
+
+    # Each desktop summary quotes the actual handover point. An HQ-only page
+    # has just its Nänikon offer, without a second starting price beneath it.
+    place, local_terms, local_amount = rows[-1]
+    long_label, short_label = {
+        "de": ("Übergabe und Rücknahme", "Übergabe"),
+        "en": ("Pickup and return", "Pickup"),
+        "it": ("Ritiro e riconsegna", "Ritiro"),
+    }[lang]
+    short_place = place.replace(long_label, short_label, 1)
+    local_summary = (f'<span class="pd-local"><span class="pd-amount">{escape(local_amount)}</span>'
+                     f'<span class="pd-terms">{escape(local_terms)} · {escape(short_place)}</span></span>')
+    hq_summary = ""
+    if handover_label:
+        period = regional_duration(entry, lang, compact=True)
+        hq_summary = (f'<span class="pd-hq">{escape(copy["pickup"])} · {escape(period)} '
+                      f'{copy["from"].lower()} {escape(starting)}</span>')
+
+    # Different tariffs need their own duration and mileage; equal tariffs share the line above.
+    common_terms = len({terms for _, terms, _ in rows}) == 1
+    duration = f'<p class="zm-duration">{escape(rows[0][1])}</p>' if common_terms else ""
+    rates = []
+    for place, terms, amount in rows:
+        detail = "" if common_terms else f"<small>{escape(terms)}</small>"
+        rates.append(f"<div><dt>{escape(place)}{detail}</dt><dd>{escape(amount)}</dd></div>")
+    return (
+        f'<article class="zm-card" data-model="{model}">\n'
+        f'<button class="zm-toggle" type="button" data-city-car="{model}" aria-controls="zm-details-{model}" aria-expanded="false">\n'
+        '<span class="zm-pic"></span><span class="zm-summary">'
+        f'<span class="zm-name">{MODELS[model]}</span>'
+        f'<span class="zm-price">{copy["from"]} {starting}</span>'
+        f'{local_summary}{hq_summary}<span class="zm-more">{copy["more"]}</span></span></button>\n'
+        f'<div class="zm-details" id="zm-details-{model}" hidden>'
+        f'<p>{escape(copy[model])}</p>{duration}<dl class="zm-rates">'
+        + "".join(rates) + "</dl></div>\n</article>"
+    )
+
+
+def update_city_opening(source, path, lang, package_id, fee):
+    # The source identifies which handover is featured. The amount and mileage
+    # for that model come from the same catalogue as the search description.
+    city_cards = {}
+
+    def update_card(match):
+        model = match["model"]
+        if model not in by_model or model in city_cards:
+            raise ValueError(f"Unexpected city model {model} in {path}")
+        primary = by_model[model][package_id]
+        local = match["pickup"] == "local"
+        fields = {
+            "terms": regional_terms(primary, lang),
+            "amount": regional_amount(primary["price"] + (fee if local else 0), lang),
+        }
+        card = match[0]
+        if model == "458":
+            # The wider source can fill half of the desktop comparison at 2x.
+            card = card.replace("ferrari-458-hotel-compact-1080.webp 1080w\"",
+                                "ferrari-458-hotel-compact-1080.webp 1080w, "
+                                "/media/homepage/ferrari-458-hotel-compact-1280.webp 1280w, "
+                                "/media/homepage/ferrari-458-hotel-compact-1382.webp 1382w\"")
+        if fee:
+            if local:
+                entry = min(catalogues[model], key=lambda p: p["price"])
+                prefix = {"de": "ab ", "en": "from ", "it": "da "}[lang]
+                fields["alt-amount"] = prefix + regional_amount(entry["price"], lang)
+                fields["alt-details"] = regional_terms(entry, lang)
+                card, count = re.subn(r'(<span class="cityAltMobile">).*?(</span>)',
+                                      lambda m: m[1] + mobile_hq_offer(entry, lang) + m[2],
+                                      card, flags=re.S)
+                if count != 1:
+                    raise ValueError(f"Missing or duplicate mobile pickup offer in {path}")
+            else:
+                fields["alt-amount"] = regional_amount(primary["price"] + fee, lang)
+                fee_note = {"de": "inkl. {} Übergabegebühr", "en": "includes the {} handover fee",
+                            "it": "supplemento di {} incluso"}[lang]
+                fields["alt-details"] = fee_note.format(regional_amount(fee, lang))
+
+        def price_text(field):
+            name = field["name"]
+            if name not in fields:
+                raise ValueError(f"Unexpected or duplicate city offer field {name} in {path}")
+            return field["open"] + escape(fields.pop(name)) + "</span>"
+
+        card = re.sub(r'(?P<open><span\b[^>]*\bdata-city-value="(?P<name>[^"]+)"[^>]*>)[^<]*</span>',
+                      price_text, card)
+        if fields:
+            raise ValueError(f"Missing city offer fields {sorted(fields)} in {path}")
+        handover = city_handover_label(card, local, lang) if fee else None
+        city_cards[model] = city_card(model, lang, primary, fee, handover)
+        return card
+
+    pattern = (r'<button\b(?=[^>]*\bdata-city-car="(?P<model>[^"]+)")'
+               r'(?=[^>]*\bdata-city-rate="(?P<pickup>local|hq)")[^>]*>.*?</button>')
+    result = re.sub(pattern, update_card, source, flags=re.S)
+    if set(city_cards) != set(MODELS):
+        raise ValueError(f"Missing city opening model in {path}")
+    # The same responsive pictures serve the native fallback and the enhanced city cards.
+    template = ('<template data-city-cards>\n<div class="zm-cards" role="group" aria-label="'
+                + CITY_CARD_COPY[lang]["group"] + '">\n'
+                + "\n".join(city_cards[model] for model in MODELS) + "\n</div>\n</template>")
+    pattern = r'(<div class="cityModels"[^>]*>.*?</button>\s*</div>)(?:\s*<template data-city-(?:mobile-)?cards>.*?</template>)?'
+    result, count = re.subn(pattern, lambda match: match[1] + "\n" + template, result, flags=re.S)
+    if count != 1:
+        raise ValueError(f"Expected one city opening in {path}")
+    return result
+
+
 for region, (package_id, fee, places) in regional_examples.items():
     for lang, place, directory in zip(("de", "en", "it"), places, ("pages/de", "pages", "pages/it")):
         filename = "ferrari-rental-" + region
@@ -200,12 +390,9 @@ for region, (package_id, fee, places) in regional_examples.items():
         examples = []
         for model in ("portofino", "458"):
             package = by_model[model][package_id]
-            mileage = package["km"] + " km" if package["km"] != "Unlimited" else {
-                "de":"unbegrenzte km", "en":"unlimited km", "it":"km illimitati"}[lang]
-            amount = format(package["price"] + fee, ",")
-            if lang != "en":
-                amount = amount.replace(",", "’")
-            examples.append(f'{MODELS[model]} CHF {amount} ({mileage})')
+            mileage = regional_distance(package, lang)
+            amount = regional_amount(package["price"] + fee, lang)
+            examples.append(f'{MODELS[model]} {amount} ({mileage})')
         hours = by_model["458"][package_id]["duration"][:-1]
         prefix = {"en":f"{hours} hours with handover in {place}", "it":f"{hours} ore con ritiro a {place}",
                   "de":f"{hours} Stunden mit Übergabe in {place}"}[lang]
@@ -218,11 +405,48 @@ for region, (package_id, fee, places) in regional_examples.items():
             if re.search(r'(?:name|property)="(?:description|og:description|twitter:description)"', tag):
                 tag = re.sub(r'content="[^"]*"', lambda _: 'content="' + escape(description, quote=True) + '"', tag)
             return tag
-        path.write_text(re.sub(r'<meta\b[^>]+>', update_meta, path.read_text()))
+        source = re.sub(r'<meta\b[^>]+>', update_meta, path.read_text())
+        if region == "basel":
+            seen_models = set()
+            def upgrade_mileage(match):
+                model = match["model"]
+                if model in seen_models or model not in by_model:
+                    raise ValueError(f"Unexpected Basel model {model} in {path}")
+                seen_models.add(model)
+                rates = by_model[model]
+                difference = int(rates["P12_L"]["km"]) - int(rates["P6_L"]["km"])
+                return match["opening"] + str(difference) + "</span>"
+            pattern = (r'(?P<opening><span\b(?=[^>]*\bdata-region-panel="(?P<model>[^"]+)")'
+                       r'(?=[^>]*\bdata-mileage-upgrade\b)[^>]*>)[^<]*</span>')
+            source = re.sub(pattern, upgrade_mileage, source)
+            if seen_models != set(MODELS):
+                raise ValueError(f"Missing model-specific Basel mileage comparison in {path}")
+        path.write_text(update_city_opening(source, path, lang, package_id, fee))
 
 # Service-wide and model-specific offers use different price ranges.
 bounds = {key: (min(p["price"] for p in rates), max(p["price"] for p in rates))
           for key, rates in catalogues.items()}
+
+# The national selector quotes the lowest catalogue price in both its static
+# fallback and its interactive card. Its delivery table is independent.
+national_pages = {
+    "de": "pages/de/ferrari-mieten-schweiz.html",
+    "en": "en/ferrari-rental-switzerland.html",
+    "it": "it/noleggio-ferrari-svizzera.html",
+}
+for lang, filename in national_pages.items():
+    path = ROOT / filename
+    source = path.read_text()
+    updated = source
+    for model, (lowest, _) in bounds.items():
+        amount = escape(regional_amount(lowest, lang))
+        pattern = rf'(<span\b[^>]*\bdata-swiss-price="{model}"[^>]*>[^<]*?)CHF[^<]*(</span>)'
+        updated, count = re.subn(pattern, lambda m: m[1] + amount + m[2], updated)
+        if count != 2:
+            raise ValueError(f"Expected fallback and interactive starting prices for {model} in {filename}")
+    if updated != source:
+        path.write_text(updated)
+
 fleet_range = min(lo for lo, hi in bounds.values()), max(hi for lo, hi in bounds.values())
 shared_services = {"/", "/en/", "/it/", "/ferrari-mieten-uster", "/ferrari-mieten-schweiz"}
 
@@ -261,7 +485,7 @@ for path in ROOT.rglob("*.html"):
         path.write_text(result)
 
 intro_templates = {
-    "de": "Den {car} mietest du für drei Stunden ab CHF {p3} mit {km3}. Zwölf Stunden kosten ab CHF {p12} mit {km12} km, 24 Stunden ab CHF {p24} mit {km24} km und 48 Stunden ab CHF {p48} mit {km48} km.",
+    "de": "Zwölf Stunden im {car} kosten ab CHF {p12} mit {km12} km, 24 Stunden ab CHF {p24} mit {km24} km und 48 Stunden ab CHF {p48} mit {km48} km.",
     "en": "Rent the {car} for three hours from CHF {p3} with {km3}. Twelve-hour packages start at CHF {p12} with {km12} km, 24 hours at CHF {p24} with {km24} km and 48 hours at CHF {p48} with {km48} km.",
     "it": "Puoi noleggiare la {car} per tre ore da CHF {p3} con {km3}. Per 12 ore i prezzi partono da CHF {p12} con {km12} km, per 24 ore da CHF {p24} con {km24} km e per 48 ore da CHF {p48} con {km48} km.",
 }

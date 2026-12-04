@@ -24,15 +24,17 @@
 .expHeroFacts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}
 .expHeroFact{padding:.42rem .68rem;border:1px solid var(--exp-line);border-radius:999px;background:rgba(255,255,255,.025);color:rgba(243,241,238,.72);font-size:.76rem}
 .expMosaic{display:grid;grid-template-columns:1.08fr .92fr;grid-template-rows:1fr 1fr;gap:.72rem;min-height:600px;transform:rotate(.25deg)}
-.expMosaic figure{position:relative;min-width:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#0b0c10;box-shadow:0 26px 75px rgba(0,0,0,.28)}
-.expMosaic figure:first-child{grid-row:1 / span 2}
+.expMosaic > a{display:block;text-decoration:none;position:relative;min-width:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#0b0c10;box-shadow:0 26px 75px rgba(0,0,0,.28)}
+.expMosaic > a:first-child{grid-row:1 / span 2}
+.expMosaic > a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.expMosaic > a:is(:hover,:focus-visible) .expMosaicCaption{text-decoration:underline;text-underline-offset:.18em}
 .expMosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .8s ease;filter:saturate(.96) contrast(1.03)}
-.expMosaic figure:first-child img{object-position:center 45%}
-.expMosaic figure:nth-child(2) img{object-position:center 54%}
-.expMosaic figure:nth-child(3) img{object-position:center 62%}
-.expMosaic figure:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,transparent,rgba(5,5,9,.76));pointer-events:none}
-.expMosaic figcaption{position:absolute;z-index:1;left:1rem;right:1rem;bottom:.85rem;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-shadow:0 2px 14px rgba(0,0,0,.75)}
-@media(hover:hover){.expMosaic figure:hover img{transform:scale(1.035);filter:saturate(1.08) contrast(1.04)}}
+.expMosaic > a:first-child img{object-position:center 45%}
+.expMosaic > a:nth-child(2) img{object-position:center 54%}
+.expMosaic > a:nth-child(3) img{object-position:center 62%}
+.expMosaic > a:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,transparent,rgba(5,5,9,.76));pointer-events:none}
+.expMosaic .expMosaicCaption{position:absolute;z-index:1;left:1rem;right:1rem;bottom:.85rem;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+@media(hover:hover){.expMosaic > a:hover img{transform:scale(1.035);filter:saturate(1.08) contrast(1.04)}}
 .expSection{padding:clamp(3.8rem,8vw,7.2rem) 0}
 .expSectionAlt{background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,.035),rgba(255,255,255,.012));border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
 .expSectionHead{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,5vw,4.8rem);align-items:end;margin-bottom:2rem}
@@ -114,9 +116,9 @@
   .expHero{padding-top:2.2rem}
   .expHero h1{font-size:clamp(2.8rem,14vw,4.5rem)}
   .expMosaic{grid-template-columns:1fr 1fr;grid-template-rows:330px 205px;min-height:0;gap:.55rem;transform:none}
-  .expMosaic figure:first-child{grid-column:1/-1;grid-row:auto}
-  .expMosaic figure{border-radius:20px}
-  .expMosaic figcaption{font-size:.7rem}
+  .expMosaic > a:first-child{grid-column:1/-1;grid-row:auto}
+  .expMosaic > a{border-radius:20px}
+  .expMosaic .expMosaicCaption{font-size:.7rem}
   .expExperienceGrid{grid-template-columns:1fr}
   .expCard,.expCard:nth-child(3),.expCard:nth-child(4){grid-column:auto;min-height:0}
   .expCardMedia{height:260px}

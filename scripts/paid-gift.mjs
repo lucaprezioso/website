@@ -56,9 +56,11 @@ function hero(lang, offers) {
 export function renderPaidGift(html, route, publicUrl, offers) {
   const { lang, languageUrls, home } = route;
   const config = `<script>window.LO_IS_ADS_LANDING=true;window.LO_ADS_INTENT="gift";window.LO_HOME_URL=${JSON.stringify(home)};window.LO_LANGUAGE_URLS=${JSON.stringify(languageUrls)};window.LO_NAV_REQUEST_URL="#458/gift-request";window.LO_NAV_VOUCHER_URL="#458/gift-options";</script>`;
-  // Remove organic-only discovery metadata and the old hero's mobile preload.
+  // The paid gift opening supplies its own model cards.
+  html = html.replace(/<script\b[^>]*\bdata-lo-voucher-picker\b[^>]*><\/script>/gi, '');
+  // Remove organic-only discovery metadata, selector styles and the old hero's mobile preload.
   html = html.replace(/<link\b[^>]*>/gi, tag => {
-    if (/\brel="canonical"|\bhreflang=|\bas="image"/i.test(tag)) return '';
+    if (/\bdata-lo-voucher-picker\b|\brel="canonical"|\bhreflang=|\bas="image"/i.test(tag)) return '';
     return tag;
   });
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')

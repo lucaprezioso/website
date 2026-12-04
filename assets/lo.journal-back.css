@@ -109,3 +109,11 @@
     transform:none;
   }
 }
+
+/* Let long German compounds fit inside narrow journal headings. */
+@media (max-width: 400px) {
+  html:lang(de) .articleWrap :is(h1, h2) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}

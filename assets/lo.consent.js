@@ -761,6 +761,7 @@
       signals: "Auch wenn du ablehnst, kann Google begrenzte Messsignale ohne Cookies erhalten.",
       accept: "Alle akzeptieren",
       reject: "Alle ablehnen",
+      deselect: "Alle abwählen",
       settings: "Einstellungen",
       privacy: "Datenschutzerklärung",
       manage: "Datenschutzeinstellungen",
@@ -794,6 +795,7 @@
       signals: "Even if you decline, Google may receive limited measurement signals without cookies.",
       accept: "Accept all",
       reject: "Reject all",
+      deselect: "Deselect all",
       settings: "Settings",
       privacy: "Privacy policy",
       manage: "Privacy settings",
@@ -827,6 +829,7 @@
       signals: "Anche se rifiuti, Google può ricevere segnali di misurazione limitati senza cookie.",
       accept: "Accetta tutto",
       reject: "Rifiuta tutto",
+      deselect: "Deseleziona tutto",
       settings: "Impostazioni",
       privacy: "Informativa sulla privacy",
       manage: "Impostazioni privacy",
@@ -994,7 +997,7 @@
             '<p>' + text.footerInfo + ' ' + privacyLink() + '</p></details>' +
           '<p class="loConsentStatus" role="status" aria-live="polite" hidden></p></div>' +
         '<div class="loConsentPanel__actions">' +
-          '<button type="button" class="loConsentButton" data-lo-preferences="reject">' + text.reject + '</button>' +
+          '<button type="button" class="loConsentButton" data-lo-preferences="reject">' + text.deselect + '</button>' +
           '<button type="button" class="loConsentButton loConsentButton--primary" data-lo-preferences="save">' + text.save + '</button></div></section>';
     document.body.appendChild(modal);
     analyticsToggle = modal.querySelector("#loConsentGoogle");

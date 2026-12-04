@@ -600,6 +600,8 @@ function initFooterLegalLinks(lang){
     const request = navLinks.querySelector("a.navCta, a#navRequest");
     const currentId = navLinks.querySelector('[aria-current="page"]')?.id || "";
     navLinks.innerHTML = "";
+    // The replacement links need fresh visibility measurements at the current width.
+    loNavLayoutKey = "";
 
     for(const item of primaryNavItems(effectiveLang)){
       const a = document.createElement("a");
@@ -751,7 +753,8 @@ function initFooterLegalLinks(lang){
       btn.className = "mobileLangBtn";
       btn.setAttribute("data-lang", c.code);
       btn.setAttribute("aria-current", c.code === effectiveLang ? "true" : "false");
-      btn.textContent = c.label;
+      const desktopOption = document.querySelector('#langMenu a[data-lang="' + c.code + '"]');
+      btn.textContent = desktopOption?.textContent.trim() || c.label;
       btn.addEventListener("click", (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
@@ -811,7 +814,12 @@ function initFooterLegalLinks(lang){
 
     // Close when clicking outside
     document.addEventListener("click", () => close(), { passive:true });
-    document.addEventListener("keydown", (e) => { if(e.key === "Escape") close(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || menu.getAttribute("data-open") !== "1") return;
+      const focusInMenu = menu.contains(document.activeElement);
+      close();
+      if (focusInMenu) btn.focus({preventScroll: true});
+    });
 
     // Close when clicking an item inside
     menu.addEventListener("click", (e) => {

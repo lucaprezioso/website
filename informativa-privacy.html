@@ -100,7 +100,12 @@
         border-radius: 16px;
       }
     }
-  </style>
+  @media (max-width: 760px) {
+  main .pageProse p, main .pageProse li { text-align: start !important; }
+  main .pageHero { padding-bottom: 1rem; }
+  main .pageHero + section { padding-top: 1rem; }
+}
+</style>
 <style data-lo-accessibility>
 
 /* Keyboard access and booking details; initial hero layout is unchanged. */

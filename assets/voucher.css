@@ -66,13 +66,14 @@
 .vg-card{padding:23px}
 .vg-card h3{font-size:1.3rem}
 .vg-card .vg-price{font-size:1.7rem}}
-@media(max-width:760px){.vg-hero{min-height:0;padding:380px 0 30px;align-items:flex-start}
-.vg-hero picture{height:480px}
-.vg-hero>.container{width:calc(100% - 32px)}
-.vg-hero picture img{object-position:center 55%}
-.vg-hero:after{background:linear-gradient(180deg,transparent 300px,rgba(8,11,16,.2) 380px,#080b10 480px)}
+@media(max-width:760px){.vg-hero{--poster-height:clamp(132px, 25svh, 250px);min-height:0;padding:var(--poster-height) 0 30px;align-items:flex-start}
+.vg-hero picture{height:var(--poster-height)}
+.vg-hero>.container{width:100%;padding-inline:16px}
+.vg-hero picture img{object-position:center 57%}
+.vg-hero:after{background:linear-gradient(180deg,transparent 62%,#080b10 100%);height:var(--poster-height)}
 .vg-hero-copy{max-width:none}
-.vg h1{font-size:2.65rem;line-height:1.07}
+.vg h1{font-size:clamp(1.95rem,8vw,2.65rem);line-height:1.06;margin-block:12px}
+.vg-hero .vg-actions{margin-block:16px}
 .vg .vg-breadcrumb{display:none}
 .vg-hero .vg-eyebrow{margin:0}
 .vg-content{padding:0 20px 40px}
@@ -88,6 +89,10 @@
 .vg-card .btn{align-self:stretch}
 .vg-actions .btn{flex-grow:1}
 .vg-hero-copy>p:not(.vg-eyebrow){font-size:1rem}}
+@media(max-width:360px) and (max-height:660px){
+.vg-hero{--poster-height:clamp(108px,20svh,132px)}
+.vg-hero h1,.vg-hero .vg-actions{margin-block:8px}
+.vg-hero .vg-actions .btn{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){.vg *{scroll-behavior:auto!important}}
 
 .vg-form>label{display:flex;flex-direction:column;gap:8px;min-width:0}

@@ -7,7 +7,7 @@ window.LOHomeCopy = {
     "eyebrow": "Zurich, Switzerland",
     "heroTitleA": "Ferrari rental in Zurich",
     "heroTitleB": "– your Ferrari 458 Italia",
-    "heroSubtitle": "Rent a meticulously maintained Ferrari 458 Italia in Zurich and experience its 570 hp naturally aspirated V8. Luxury Obsession offers flexible multi-day and full-week Ferrari rentals, as well as shorter driving experiences, with transparent pricing, clear rental terms and a professional vehicle handover. Pickup is available in the Zurich area; handover at Zurich Airport or selected locations across Switzerland can be arranged on request.",
+    "heroSubtitle": "Rent a meticulously maintained Ferrari 458 Italia in Zurich and experience its 570 PS naturally aspirated V8. Luxury Obsession offers flexible multi-day and full-week Ferrari rentals, as well as shorter driving experiences, with transparent pricing, clear rental terms and a professional vehicle handover. Pickup is available in the Zurich area; handover at Zurich Airport or selected locations across Switzerland can be arranged on request.",
     "pill0": "Ferrari 458 Italia",
     "pill1": "Naturally aspirated V8",
     "pill2": "Zurich & airport pickup",

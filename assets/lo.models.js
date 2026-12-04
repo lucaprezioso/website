@@ -71,21 +71,21 @@
   function scrollToSection() {
     const tail = split(location.hash);
     if (prefix.test(location.hash.slice(1)) && tail && !tail.startsWith('request-') && !tail.startsWith('experience-')) {
-      document.getElementById(tail)?.scrollIntoView();
+      const target = document.getElementById(tail);
+      if (tail === 'main-content') target?.focus({preventScroll: true});
+      target?.scrollIntoView();
     }
   }
   function init() {
-    if (window.LO_IS_ADS_LANDING) {
-      // The paid rental and voucher forms keep the selected offer in the fragment.
-      document.querySelector('.loSkipLink')?.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const main = document.getElementById('main-content');
-        if (!main) return;
-        event.preventDefault();
-        main.focus({preventScroll: true});
-        main.scrollIntoView({block: 'start'});
-      });
-    }
+    document.querySelector('.loSkipLink')?.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const main = document.getElementById('main-content');
+      if (!main) return;
+      // Paid enquiry URLs carry the offer. Organic links retain native fragment history.
+      if (window.LO_IS_ADS_LANDING) event.preventDefault();
+      main.focus({preventScroll: true});
+      main.scrollIntoView({block: 'start'});
+    });
 
     document.addEventListener('change', e => {
       if (!e.target.matches('[data-model-select]')) return;

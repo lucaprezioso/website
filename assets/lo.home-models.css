@@ -16,6 +16,7 @@
 .portIntro img {display:block;width:100%;height:auto;border-radius:16px}
 @media(max-width:760px){
   #showcase .mediaCaptionBox {padding:.7rem 1rem .9rem; width:min(94%,25rem)}
+  #showcase #showcaseMicro {margin-bottom:0}
   #showcase .modelChoices {justify-content:center; gap:0 .85rem}
   #showcase .modelDescription {text-align:left;font-size:.9rem}
   #top .modelPortrait {width:100%;margin:1rem auto 0}
@@ -37,4 +38,54 @@
 }
 @media(min-width:761px){
   #showcase .mediaFull{height:calc(100vh - 4rem)!important;min-height:calc(100vh - 4rem)!important;height:calc(100svh - 4rem)!important;min-height:calc(100svh - 4rem)!important}
+}
+
+#top .offerSelect { display: none; }
+#top .offerCar[data-offer-model] { position: relative; }
+#top .offerCar:has(.offerSelect:not([hidden])) { cursor: pointer; }
+#top .offerCar[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #ddc597;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#top .offerSelect:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  padding: 7px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+#top .offerSelect span {
+  display: none;
+  box-sizing: border-box;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid #a08d66;
+  border-radius: 50%;
+  background: #ddc597;
+  color: #221e17;
+  font: 700 13px/1 Inter, Arial, sans-serif;
+}
+#top .offerSelect[aria-pressed="true"] span { display: grid; }
+#top .offerSelect:focus-visible { outline: 2px solid white !important; outline-offset: -3px !important; }
+#top .offerCar:has(.offerSelect:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+#top .offerCar:has(.offerSelect:focus-visible) .offerSelect { outline: 0 !important; }
+
+@media (forced-colors: active) {
+  #top .offerCar[data-selected]::after { border-color: Highlight; }
+  #top .offerCar:has(.offerSelect:focus-visible) { outline-color: CanvasText; }
+  #top .offerSelect span { border-color: Highlight; color: HighlightText; background: Highlight; forced-color-adjust: none; }
 }

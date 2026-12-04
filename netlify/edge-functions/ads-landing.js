@@ -144,7 +144,7 @@ const SWITZERLAND_COPY = {
     requestTitle: "Ferrari Miete in der Schweiz anfragen",
     requestSub: "Wähle Tarif, Datum, Uhrzeit und Übergabeort. Wir bestätigen Verfügbarkeit, Gesamtpreis und Übergabedetails persönlich.",
     pickupTitle: "Abholung & Lieferung in der Schweiz",
-    pickupNote: "Nänikon nahe Zürich kostenlos; ausgewählte Lieferorte ab CHF 140.",
+    pickupNote: "Die Abholung in Nänikon ist inbegriffen. Regionale Übergaben kosten ab CHF 140. Für Zürich Flughafen, Zürich und Winterthur gelten je nach Mietpaket eigene Tarife.",
     faqSub: "Antworten zur Ferrari Vermietung, Abholung und Lieferung in der Schweiz.",
     faqQ7: "Wo kann ich den Ferrari in der Schweiz übernehmen?",
     faqA7: "Die Hauptabholung in Nänikon nahe Zürich ist kostenlos. Lieferung nach Zug und Aargau kostet CHF 140, nach Luzern und St. Gallen CHF 190; nach Bern, Basel und Chur CHF 290. Weitere Orte prüfen wir auf Anfrage.",
@@ -153,7 +153,7 @@ const SWITZERLAND_COPY = {
     requestTitle: "Request your Ferrari rental in Switzerland",
     requestSub: "Choose your rate, date, time and handover location. We confirm availability, total price and handover details personally.",
     pickupTitle: "Pickup & delivery in Switzerland",
-    pickupNote: "Free pickup in Nänikon near Zurich; selected delivery locations from CHF 140.",
+    pickupNote: "Pickup in Nänikon is included. Regional handover starts at CHF 140. Zurich Airport, Zurich and Winterthur have separate rates depending on the rental package.",
     faqSub: "Answers about Ferrari rental, pickup and delivery in Switzerland.",
     faqQ7: "Where can I collect the Ferrari in Switzerland?",
     faqA7: "Main pickup in Nänikon near Zurich is free. Delivery to Zug and Aargau costs CHF 140, and to Lucerne and St. Gallen CHF 190; delivery to Bern, Basel and Chur costs CHF 290. We can review other locations on request.",
@@ -162,7 +162,7 @@ const SWITZERLAND_COPY = {
     requestTitle: "Richiedi il noleggio Ferrari in Svizzera",
     requestSub: "Scegli tariffa, data, orario e luogo di consegna. Confermiamo personalmente disponibilità, prezzo totale e dettagli.",
     pickupTitle: "Ritiro & consegna in Svizzera",
-    pickupNote: "Ritiro gratuito a Nänikon vicino a Zurigo; località di consegna selezionate da CHF 140.",
+    pickupNote: "Il ritiro a Nänikon è incluso. La consegna nelle altre regioni parte da CHF 140. Per Zurigo, Winterthur e l’aeroporto di Zurigo la tariffa dipende dal pacchetto scelto.",
     faqSub: "Risposte sul noleggio Ferrari, il ritiro e la consegna in Svizzera.",
     faqQ7: "Dove posso ritirare la Ferrari in Svizzera?",
     faqA7: "Il ritiro principale a Nänikon vicino a Zurigo è gratuito. La consegna a Zugo e Argovia costa CHF 140, a Lucerna e San Gallo CHF 190; a Berna, Basilea e Coira CHF 290. Valutiamo altre località su richiesta.",
@@ -201,9 +201,11 @@ const DRIVE_COPY = {
 
 const WEDDING_COPY = {
   de: {
-    requestTitle: "Ferrari für deine Hochzeit anfragen",
-    requestSub: "Sende Hochzeitsdatum, gewünschte Uhrzeit, Location und geplanten Einsatz. Wir bestätigen die Verfügbarkeit und stimmen die Übergabe persönlich mit dir ab.",
-    formTitle: "Deine Hochzeitsanfrage",
+    requestTitle: "Ferrari für eure Hochzeit anfragen",
+    requestSub: "Nennt uns euer Hochzeitsdatum, die gewünschte Uhrzeit und den Ort. Wir bestätigen die Verfügbarkeit und stimmen die Übergabe mit euch ab.",
+    formTitle: "Eure Hochzeitsanfrage",
+    directBody: "Wenn ihr uns lieber schreibt oder anruft, helfen wir euch persönlich.",
+    carNote: "Bei der Übergabe in Nänikon zeigen wir euch den Ferrari in Ruhe. Datum, Paket und Preis bestätigen wir euch persönlich.",
     notesHint: "Location, Ablauf, gewünschte Nutzung (Ankunft, Fotos, Fahrt) und weitere Wünsche",
     faqSub: "Antworten zur Ferrari Miete als Hochzeitsauto in Zürich.",
     faqQ1: "Kann ich den Ferrari als Hochzeitsauto selbst fahren?",
@@ -219,9 +221,11 @@ const WEDDING_COPY = {
     faqA1: "Yes. The Ferrari is handed over as a self-drive rental. The driver must meet the rental requirements and receives a personal briefing before departure.",
   },
   it: {
-    requestTitle: "Richiedi la Ferrari per il tuo matrimonio",
-    requestSub: "Indicaci data del matrimonio, orario, location e utilizzo previsto. Confermiamo la disponibilità e coordiniamo personalmente la consegna con te.",
-    formTitle: "La tua richiesta matrimonio",
+    requestTitle: "Richiedete la Ferrari per il vostro matrimonio",
+    requestSub: "Indicate la data, l’orario e il luogo del matrimonio. Vi confermiamo la disponibilità e concordiamo con voi la consegna.",
+    formTitle: "La vostra richiesta per il matrimonio",
+    directBody: "Se preferite scriverci o chiamarci, siamo a vostra disposizione.",
+    carNote: "Alla consegna a Nänikon vi mostriamo i comandi della Ferrari con calma. Vi confermiamo personalmente data, pacchetto e prezzo.",
     notesHint: "Location, programma, utilizzo previsto (arrivo, foto, guida) e richieste particolari",
     faqSub: "Risposte sul noleggio della Ferrari come auto per matrimonio a Zurigo.",
     faqQ1: "Posso guidare personalmente la Ferrari per il matrimonio?",
@@ -255,7 +259,7 @@ function buildCityCopy(lang, city) {
       pickupNote: `Ritiro principale vicino a Zurigo. Consegna ${deliveryPhrase}: CHF ${fee}.`,
       faqSub: `Domande frequenti sul noleggio Ferrari ${locative}.`,
       faqQ7: `Quanto costa la consegna ${deliveryPhrase}?`,
-      faqA7: `I prezzi indicati per il ritiro ${locative} comprendono già i CHF ${fee} per la consegna. Se ritiri la vettura a Nänikon, la consegna non si paga.`,
+      faqA7: `I prezzi indicati per il ritiro ${locative} includono un supplemento di CHF ${fee} per la consegna e il ritiro. Se ritiri la vettura a Nänikon, risparmi CHF ${fee}.`,
     };
   }
 
@@ -318,7 +322,7 @@ function removeOrganicDiscoveryLinks(html) {
 }
 
 function campaignSettings(copy, lang) {
-  const keys = ["packagesTitle", "packagesSub", "packagesNote", "requestTitle", "requestSub", "formTitle", "notesHint", "date", "time", "pickupTitle", "pickupNote", "faqSub"];
+  const keys = ["directBody", "carNote", "packagesTitle", "packagesSub", "packagesNote", "requestTitle", "requestSub", "formTitle", "notesHint", "date", "time", "pickupTitle", "pickupNote", "faqSub"];
   const text = Object.fromEntries(keys.filter(key => copy[key] != null).map(key => [key, copy[key]]));
   const faqs = Array.from({length: 10}, (_, index) => {
     const q = copy[`faqQ${index + 1}`];
@@ -421,6 +425,9 @@ function transformHtml(html, route, publicUrl) {
     title: paid.heading + " | Luxury Obsession", description: paid.lead,
     packagesTitle: paid.packagesTitle, packagesSub: paid.packagesSub, packagesNote: paid.packagesNote,
   });
+  // Reuse the marked notice in the localized home enquiry; when it is removed there
+  // the paid form automatically stops showing it as well.
+  const season = html.match(/<span data-rental-season>([^<]+)<\/span>/)?.[1];
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(c.title)}</title>`);
   html = setMetaContent(html, "name", "description", c.description);
   html = setMetaContent(html, "property", "og:title", c.title);
@@ -439,11 +446,33 @@ function transformHtml(html, route, publicUrl) {
   const textKeys = [
     "showcaseEyebrow", "showcaseTitle", "showcaseMicro", "showcaseBody", "showcaseCta",
     "ctaRequest", "quoteOpen", "packagesTitle", "packagesSub", "packagesNote", "requestTitle",
-    "requestSub", "formTitle", "notesHint", "date", "time", "pickupTitle", "pickupNote", "faqSub",
+    "requestSub", "formTitle", "directBody", "carNote", "notesHint", "date", "time", "pickupTitle", "pickupNote", "faqSub",
     ...Array.from({ length: 10 }, (_unused, index) => [`faqQ${index + 1}`, `faqA${index + 1}`]).flat(),
   ];
   for (const key of textKeys) {
     if (c[key] != null) html = replaceElementText(html, key, c[key]);
+  }
+
+  if (season) {
+    html = html.replace(/(<p\b[^>]*\bid="requestSub"[^>]*>[\s\S]*?<\/p>)/, (_, lead) =>
+      lead + '<p class="pricingNote" data-rental-season>' + season + '</p>');
+  }
+  const handoverLinks = [];
+  if (route.mode === "switzerland") {
+    const fees = {
+      de: ["/preise", "Übergabetarife nach Paket ansehen"],
+      en: ["/en/pricing", "View handover fees by package"],
+      it: ["/it/pricing", "Tariffe di consegna per pacchetto"],
+    }[lang];
+    handoverLinks.push('<a href="' + fees[0] + '#pickupCard">' + fees[1] + '</a>');
+  }
+  if (lang === "en" && route.mode !== "rental") {
+    html = removeSectionById(html, "airport-handover");
+    handoverLinks.push('<a href="/en/ferrari-rental-zurich-airport">Zurich Airport handover guide</a>');
+  }
+  if (handoverLinks.length) {
+    html = html.replace(/(<span id="pickupNote">[^<]*<\/span>)/,
+      (_, note) => note + '<br>' + handoverLinks.join(' · '));
   }
 
   // Keep the full homepage implementation, but remove content that dilutes paid-search

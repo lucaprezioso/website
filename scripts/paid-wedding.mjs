@@ -43,7 +43,7 @@ const copy = {
     cars: 'Scegliete la Ferrari per il matrimonio', reasons: ['Una coupé supersportiva per un arrivo scenografico e le foto di coppia.', 'Se il tempo lo permette, partite insieme a cielo aperto.'],
     sel: 'La vostra scelta', date: 'Richiedete la disponibilità', base: 'Ritiro a Nänikon incluso.',
     delivery: 'Consegna in hotel o nel luogo del ricevimento', venueFee: 'Se vi portiamo la Ferrari, la mattina delle nozze vi risparmiate il viaggio a Nänikon. Per un noleggio di sei ore nel 2027, la consegna costa CHF 80 a Zurigo o Winterthur, CHF 140 a Zugo e CHF 190 a Lucerna. A Zurigo e Winterthur è inclusa a partire da dodici ore. Vi confermeremo il punto d’incontro, l’orario e il costo per il vostro itinerario.',
-    tariff: '/it/pricing', tariffLabel: 'Consulta le tariffe di consegna',
+    tariff: '/it/pricing', tariffLabel: 'Tariffe di consegna',
     plans: 'Quanto tempo vi serve?', options: ['Per l’arrivo o qualche foto di coppia', 'La durata che consigliamo per la maggior parte dei matrimoni'],
     explain: ['Tre ore possono bastare per arrivare al ricevimento o per qualche ritratto nei dintorni. Se prevedete anche la cerimonia e uno spostamento, il tempo diventa stretto.', 'Dopo il sì ci sono gli abbracci e gli auguri degli invitati. Con sei ore avete tempo anche per il tragitto fino al ricevimento e le foto di coppia, con un po’ di margine se la cerimonia finisce più tardi.'],
     select: ['Richiedete tre ore', 'Richiedete sei ore'], other: 'Tutte le durate di noleggio',
@@ -102,6 +102,13 @@ export function renderPaidWedding(source, shell, route, rates) {
   const faq = '<section id="faq" class="wd-band wd-advice"><div class="container"><h2>'+t.faq+'</h2>'+venueAndWeather+'</div></section>';
   const field = '<label for="wedding-venue">'+t.venue+'</label><input data-clarity-mask="true" id="wedding-venue" type="text" maxlength="240" autocomplete="off">';
   // Keep the Netlify submission schema and preserve venue in its masked notes field.
+  if (route.lang === 'de') {
+    shell = shell.replace('<summary>Vor deiner Buchung</summary>', '<summary>Vor der Buchung</summary>')
+      .replace('Deine Angaben verwenden wir zur Bearbeitung dieser Anfrage.', 'Eure Angaben verwenden wir zur Bearbeitung dieser Anfrage.');
+  } else if (route.lang === 'it') {
+    shell = shell.replace('Scegli la Ferrari<select id="rateModel"', 'Modello Ferrari<select id="rateModel"')
+      .replace('id="contactTitle">Richiedi il tuo noleggio Ferrari a Zurigo', 'id="contactTitle">Contatti');
+  }
   return shell
     .replace(/<section id="paid-hero"[^>]*>[\s\S]*?(?=<section id="pricing">)/, () => hero + plan + advice)
     .replace(/<div class="container paid-film"><details>[\s\S]*?<\/details><\/div>/,'')

@@ -1779,3 +1779,10 @@ footer{
 .loBookingDetails p{margin:6px 0 10px}
 .loFormPrivacy{margin:8px 0;font-size:.78rem;line-height:1.5;color:rgba(255,255,255,.75)}
 .loFormPrivacy a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width: 400px) {
+  html:lang(de) .pageHero .sectionTitle {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}

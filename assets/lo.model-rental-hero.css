@@ -1,0 +1,69 @@
+  .modelRentalHero{
+    --model-hero-image: url("/media/unwatermarked/gallery/hotel-grand-front-1600.webp");
+    position:relative;
+    overflow:hidden;
+    padding:clamp(8.5rem,14vw,12.8rem) 0 clamp(4.2rem,7vw,6.2rem);
+    color:#fff;
+    background:
+      radial-gradient(circle at 16% 22%, rgba(214,181,109,.22), transparent 28rem),
+      linear-gradient(92deg, rgba(5,5,9,.96) 0%, rgba(9,10,13,.92) 34%, rgba(8,9,12,.80) 52%, rgba(5,5,9,.58) 100%),
+      var(--model-hero-image) 62% 48%/cover no-repeat;
+  }
+  .modelRentalHero::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 0;
+    height:42%;
+    background:linear-gradient(180deg, transparent, rgba(5,5,9,.94));
+    pointer-events:none;
+  }
+  .modelRentalHero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, rgba(5,5,9,.30), transparent 28%, rgba(0,0,0,.18) 100%);
+    pointer-events:none;
+  }
+  .modelRentalHero .container{position:relative;z-index:1;}
+  .modelRentalHero .eyebrow{
+    color:#d6b56d;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    font-size:.76rem;
+    margin:0 0 .75rem;
+  }
+  .modelRentalHero h1{
+    max-width:1040px;
+    font-size:clamp(2.55rem,5.5vw,5.35rem);
+    line-height:.92;
+    letter-spacing:-.045em;
+    margin:0 0 1.1rem;
+    text-wrap:balance;
+  }
+  .modelRentalHero p{
+    max-width:820px;
+    color:rgba(255,255,255,.84);
+    font-size:clamp(1.02rem,1.6vw,1.18rem);
+    line-height:1.78;
+  }
+  .modelRentalHero .seoActions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.55rem}.modelRentalHero .seoActions .btn{box-shadow:0 14px 34px rgba(0,0,0,.24)}
+
+.modelRentalHero[data-car="portofino"] { --model-hero-image: url("/media/portofino/portofino-roof-down.webp"); }
+.modelRentalHero.has-local-picture { background: #090a0c; isolation: isolate; }
+.modelRentalHero.has-local-picture::before {
+  z-index: -1;
+  background: radial-gradient(circle at 16% 22%, rgb(214 181 109 / .16), transparent 28rem),
+    linear-gradient(92deg, rgb(5 5 9 / .96), rgb(9 10 13 / .89) 34%, rgb(8 9 12 / .74) 52%, rgb(5 5 9 / .56));
+}
+.modelRentalHero.has-local-picture .heroBackdrop,
+.modelRentalHero.has-local-picture .heroBackdrop img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 62% 48%; z-index: -2;
+}
+.modelRentalHero .modelHeroContext { margin-top: 1.25rem; }
+.modelRentalHero .modelHeroContext p { font-size: .85rem; margin-block: .65rem 0; }
+.modelRentalHero .modelHeroStatus { font-size: .8rem; color: #d6d2c9; }
+@media (max-width: 900px) {
+  .modelRentalHero { padding-top: 8.2rem; background-position: 62% center; }
+  .modelRentalHero .seoActions .btn { width: 100%; justify-content: center; }
+}

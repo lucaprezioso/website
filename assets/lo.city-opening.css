@@ -1,0 +1,940 @@
+/* Shared by the organic city openings. The rest of each location page keeps its own theme. */
+.cityOpening {
+  --city-paper: #f1efe9;
+  --city-muted: #d4d1c9;
+  --city-edge: #454442;
+  --city-focus: #e4d5b2;
+  --city-gutter: clamp(22px, 3vw, 48px);
+  isolation: isolate;
+  color: var(--city-paper);
+  background: #111112;
+  font-family: Inter, Arial, sans-serif;
+}
+.cityOpening .cityShell {
+  box-sizing: border-box;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: 18px var(--city-gutter) 28px;
+}
+.cityOpening .locationTrailWrap { width: auto; margin: 0; padding: 0; }
+.cityOpening .locationTrail { margin: 0 0 10px; }
+.cityOpening .eyebrow {
+  margin: 0 0 6px;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .15em;
+  color: #c3c1bb;
+}
+.cityOpening h1 {
+  max-width: 37ch;
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 57px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -.021em;
+  color: var(--city-paper);
+}
+.cityOpening .heroHighlight { color: #e2dac8 !important; }
+.cityOpening .cityScene {
+  display: grid;
+  grid-template-areas: "story story" "film choices";
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px 22px;
+  margin-top: 18px;
+}
+.cityOpening .cityStory { grid-area: story; min-width: 0; }
+.cityOpening .cityStory :is(.heroSubtitle, p) {
+  max-width: 83ch;
+  margin: 0;
+  color: #d8d6d0;
+  font-size: .9375rem;
+  line-height: 1.55;
+  white-space: normal;
+}
+.cityOpening .cityStory p + p { margin-top: .55em; }
+.cityOpening .heroPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 11px 0 0;
+}
+.cityOpening .heroPill {
+  padding: 3px 10px;
+  border: 1px solid #41403e;
+  border-radius: 18px;
+  color: #d6d3cc;
+  background: none;
+  font-size: .6875rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+.cityOpening .cityChoices { grid-area: choices; min-width: 0; }
+.cityOpening .cityModels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cityOpening .cityCar {
+  appearance: none;
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  background: #171718;
+  border: 1px solid var(--city-edge);
+  border-radius: 9px;
+  font: inherit;
+  letter-spacing: normal;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cityOpening .cityCar[aria-pressed="true"] { border-color: #d2c7aa; }
+.cityOpening .cityCarPhoto {
+  grid-row: 1 / 3;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #252525;
+}
+.cityOpening .cityCarPhoto img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+@media (min-width: 601px) {
+  /* Match the hotel photograph's approved crop from its 4:3 source. */
+  .cityOpening [data-city-car="458"] .cityCarPhoto img {
+    inset: 37.7% auto auto 50.4%;
+    width: 121.83%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50.4%, -37.7%);
+  }
+}
+.cityOpening .cityCarCopy {
+  display: flex;
+  flex-flow: column;
+  align-self: end;
+  gap: 3px;
+  min-width: 0;
+  padding: 10px 27px 0 12px;
+}
+.cityOpening .cityCarName {
+  color: var(--city-paper);
+  font: 600 clamp(20px, 2.05vw, 26px)/1.15 "Cormorant Garamond", Georgia, serif;
+}
+.cityOpening .cityCarTerms { color: var(--city-muted); font-size: .8125rem; line-height: 1.4; }
+.cityOpening .cityCarPrice { margin-top: 2px; color: var(--city-paper); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.cityOpening .cityPickup { color: #d9d6cd; font-size: .75rem; line-height: 1.35; }
+.cityOpening .cityOfferAlt {
+  display: block;
+  align-self: start;
+  grid-column: 2;
+  min-width: 0;
+  padding: 5px 12px 9px;
+  color: #bdbab4;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.cityOpening .cityAltPlace::after { content: " "; }
+.cityOpening .cityAltAmount { white-space: nowrap; }
+.cityOpening .cityAltDetails::before { content: " · "; }
+.cityOpening .cityAltMobile { display: none; }
+.cityOpening .cityCheck {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid #aaa393;
+  border-radius: 50%;
+  background: #101011;
+  color: #f1e6c9;
+  font: 600 12px/1 Inter, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+.cityOpening .cityCar[aria-pressed="true"] .cityCheck { opacity: 1; }
+.cityOpening .cityStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #c6c4bd;
+  font-size: .6875rem;
+  line-height: 1.5;
+}
+.cityOpening .cityStatus:empty { display: none; }
+.cityOpening .cityStatus:not(:empty)::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #76b890;
+}
+.cityOpening .cityStatus > :last-child:not(:first-child) { margin-inline-start: auto; }
+.cityOpening .cityActions,
+.cityOpening .cityActions :is(.heroActions, .seoActions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+.cityOpening .cityActions { margin-top: 15px; }
+.cityOpening .cityActions a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #53524e;
+  border-radius: 24px;
+  color: #ece9e2;
+  background: transparent;
+  font: 650 .8125rem/1.35 Inter, Arial, sans-serif;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: center;
+}
+.cityOpening .cityActions .btnPrimary {
+  background: #e4dfd2 !important;
+  color: #121212 !important;
+  border: 1px solid #e4dfd2 !important;
+  box-shadow: none !important;
+}
+.cityOpening .cityNote {
+  margin: 14px 0 0;
+  color: #c2bfb7;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.cityOpening .cityNote :is(.heroNote, p) { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.cityOpening .cityFilm {
+  grid-area: film;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #171718;
+}
+.cityOpening .cityFilmButton, .cityOpening .cityFilmVideo {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+}
+.cityOpening .cityFilmVideo { background: #0c0c0c; object-fit: contain; }
+.cityOpening .cityFilmButton {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 14px 14px;
+  border-radius: inherit;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  background: #171718 center center / cover no-repeat;
+}
+/* Compact entry never requests a film poster. */
+html:not([data-city-entry="compact"]) .cityOpening .cityFilmButton {
+  background-image: url("/media/poster_720.webp");
+}
+@media (min-resolution: 1.5dppx) {
+  html:not([data-city-entry="compact"]) .cityOpening .cityFilmButton { background-image: url("/media/poster_1365.webp"); }
+}
+.cityOpening .cityFilmPlay {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 50%;
+  background: rgb(18 18 20 / 76%);
+  color: #fff;
+  font-size: 0;
+}
+.cityOpening .cityFilmPlay::before {
+  content: "";
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+  transform: translateX(1px);
+}
+/* The unenhanced link gets its accessible name from this caption. */
+.cityOpening .cityFilmCaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The full film is one keyboard target. Keep the poster until the first
+   moving frame and retain that frame when the visitor pauses playback. */
+.cityOpening .cityFilm[data-film-frame] .cityFilmButton { background: transparent; }
+.cityOpening .cityFilm[data-film-playing] .cityFilmPlay::before {
+  width: 9px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 0;
+  border-inline: 3px solid currentColor;
+  transform: none;
+}
+@media (max-width: 979px) {
+  html[data-city-entry="direct"] .cityOpening .cityFilm:not([data-film-visible]) .cityFilmButton {
+    background-image: none;
+  }
+}
+.cityOpening .cityFilmButton:focus-visible { outline-offset: -5px !important; }
+.cityOpening .cityFilmButton:focus-visible .cityFilmPlay {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #151516;
+}
+.cityOpening :is(.cityCar, .cityFilmButton, .cityActions a):focus-visible {
+  outline: 3px solid var(--city-focus) !important;
+}
+@media (hover: hover) {
+  .cityOpening .cityCar:hover { border-color: #a8a297; }
+  .cityOpening .cityCar:hover .cityCarName { text-decoration: underline; text-underline-offset: .15em; }
+  .cityOpening .cityFilmButton:hover .cityFilmPlay { border-color: #fff; }
+}
+
+html[data-city-entry="compact"] .cityOpening .cityFilm { display: none; }
+html[data-city-entry="compact"] .cityOpening .cityScene { display: flex; flex-direction: column; align-items: stretch; }
+@media (min-width: 980px) {
+  html[data-city-entry="compact"] .cityOpening .cityModels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  html[data-city-entry="compact"] .cityOpening .cityCar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; }
+  html[data-city-entry="compact"] .cityOpening .cityCarPhoto { grid-row: auto; }
+  html[data-city-entry="compact"] .cityOpening .cityCarCopy { align-self: start; padding: 13px 17px; }
+  html[data-city-entry="compact"] .cityOpening .cityOfferAlt {
+    grid-column: 1; display: grid; align-self: stretch; align-items: center;
+    grid-template-areas: "place amount" "detail amount"; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px;
+    padding: 8px 17px; border-top: 1px solid #393835; background: #1a1a1a;
+  }
+  html[data-city-entry="compact"] .cityOpening .cityAltPlace { grid-area: place; color: #ede9de; font-size: .8125rem; }
+  html[data-city-entry="compact"] .cityOpening .cityAltAmount { grid-area: amount; color: #e5ddca; font-size: .875rem; font-weight: 600; }
+  html[data-city-entry="compact"] .cityOpening .cityAltDetails { grid-area: detail; color: #c6c4be; }
+  html[data-city-entry="compact"] .cityOpening .cityAltDetails::before { content: none; }
+}
+@media (max-width: 979px) {
+  .cityOpening .cityScene { display: flex; flex-direction: column; align-items: stretch; gap: 16px; margin-top: 13px; reading-flow: flex-visual; }
+  .cityOpening .cityStory { order: -1; }
+  .cityOpening .cityChoices { order: 0; }
+  .cityOpening .cityFilm { order: 1; }
+  .cityOpening .cityModels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cityOpening .cityCar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; }
+  .cityOpening .cityCarPhoto { grid-row: auto; }
+  .cityOpening .cityCarCopy { align-self: start; padding: 11px 13px; }
+  .cityOpening .cityCarName { font-size: 1.4375rem; }
+  .cityOpening .cityOfferAlt {
+    grid-column: 1; display: grid; align-items: center; align-self: stretch;
+    grid-template-areas: "place amount" "detail amount"; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px;
+    padding: 8px 13px; border-top: 1px solid #393835; background: #1a1a1a;
+  }
+  .cityOpening .cityAltPlace { grid-area: place; color: #ede9de; font-size: .8125rem; }
+  .cityOpening .cityAltAmount { grid-area: amount; color: #e5ddca; font-size: .875rem; font-weight: 600; }
+  .cityOpening .cityAltDetails { grid-area: detail; color: #c6c4be; }
+  .cityOpening .cityAltDetails::before { content: none; }
+}
+@media (max-width: 600px) {
+  .cityOpening { --city-gutter: 16px; }
+  .cityOpening .cityShell { padding-block: 13px 18px; }
+  .cityOpening .eyebrow { font-size: .6875rem; }
+  .cityOpening h1 { font-size: clamp(28px, 9vw, 35px); }
+  .cityOpening .cityScene { gap: 13px; margin-top: 10px; }
+  .cityOpening .cityStory :is(.heroSubtitle, p) { font-size: .8125rem; line-height: 1.5; }
+  .cityOpening .heroPills { gap: 4px !important; margin-top: 8px; }
+  .cityOpening .heroPill { padding: 2px 7px; font-size: .625rem; }
+  .cityOpening .cityModels { grid-template-rows: auto auto auto; gap: 0 6px; margin-inline: calc(-1 * var(--city-gutter)); }
+  .cityOpening .cityCar {
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    align-items: start;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .cityOpening .cityCarPhoto { aspect-ratio: 1.85; }
+  .cityOpening .cityCarCopy { padding: 8px 8px 8px 12px; }
+  .cityOpening .cityCarName { font-size: 1.25rem; }
+  .cityOpening .cityCarTerms { font-size: .75rem; }
+  .cityOpening .cityCarPrice { font-size: 1.0625rem; }
+  .cityOpening .cityCheck { top: 5px; right: 5px; }
+  .cityOpening .cityOfferAlt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "place" "amount" "detail";
+    align-content: start;
+    gap: 3px;
+    padding: 8px 8px 9px 12px;
+  }
+  .cityOpening .cityAltPlace { font-size: .75rem; }
+  .cityOpening .cityOfferAlt.hasMobilePickup { display: block; }
+  .cityOpening .hasMobilePickup > :not(.cityAltMobile) { display: none; }
+  .cityOpening .cityAltMobile { display: inline; font-weight: 400; }
+  .cityOpening .cityAltMobile strong { font-weight: 600; white-space: nowrap; }
+  .cityOpening .cityCar:focus-visible { outline-offset: -3px !important; }
+  .cityOpening .cityFilm {
+    width: auto;
+    margin-inline: calc(-1 * var(--city-gutter));
+    border-radius: 0;
+  }
+  .cityOpening .cityFilmButton { padding-bottom: 9px; }
+  .cityOpening .cityActions, .cityOpening .cityActions :is(.heroActions,.seoActions) { gap: 6px; }
+  .cityOpening .cityActions { margin-top: 9px; }
+  .cityOpening .cityActions a { padding: 8px 12px; font-size: .75rem; }
+  .cityOpening .cityStatus { margin-top: 5px; }
+  .cityOpening .cityNote { font-size: .75rem; }
+}
+@media (forced-colors: active) {
+  .cityOpening .cityCar[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .cityOpening .cityCheck { color: HighlightText; background: Highlight; }
+  .cityOpening .cityFilmPlay { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+}
+
+/* Keep the original offers visible until the interactive city cards are ready. */
+html[data-city-cards-pending] .cityChoices .cityCarPhoto img { display: none !important; }
+.cityOpening [data-city-cards-ready] > .cityModels { display: none; }
+.cityOpening .zm-cards { display: none; }
+@media (max-width: 600px) {
+  #top.cityOpening, .cityOpening { padding-top: 0; }
+  .cityOpening .cityShell { padding-top: 12px; }
+  .cityOpening [data-city-cards-ready] > .zm-cards { display: grid; }
+  .cityOpening [data-city-cards-ready] .cityStatus { margin-top: 10px; }
+  .zm-cards {
+    --zm-surface: #171718;
+    --zm-line: #494640;
+    --zm-text: #f2efe8;
+    --zm-muted: #d0cbc0;
+    --zm-accent: #ddc597;
+    --zm-rail: clamp(72px, 20%, 94px);
+    --zm-gap: 8px;
+    --zm-sticky-top: 52px;
+    container-type: inline-size;
+    grid-template-columns: calc((100% - var(--zm-gap)) / 2) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--zm-gap);
+    width: auto;
+    margin-inline: calc(6px - var(--city-gutter));
+    color: var(--zm-text);
+  }
+  .zm-cards[data-open="458"] { grid-template-columns: calc(100% - var(--zm-rail) - var(--zm-gap)) minmax(0, 1fr); }
+  .zm-cards[data-open="portofino"] { grid-template-columns: var(--zm-rail) minmax(0, 1fr); }
+  .zm-card, .zm-card * { box-sizing: border-box; }
+  .zm-card {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--zm-line);
+    border-radius: 9px;
+    background: var(--zm-surface);
+    text-align: left;
+  }
+  .zm-card[data-selected]::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--zm-accent);
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+  }
+  .zm-card:has(.zm-toggle:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+  .zm-card .zm-toggle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  /* Override the shared button ring: place one ring around the whole expanded
+     card, or inside the native button in browsers without :has() support. */
+  .zm-card .zm-toggle:focus-visible { outline: 2px solid white !important; outline-offset: -3px !important; }
+  .zm-card:has(.zm-toggle:focus-visible) .zm-toggle { outline: 0 !important; }
+  .zm-card .zm-pic {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1.74;
+    background: #272626;
+  }
+  .cityOpening .zm-pic > .cityCarPhoto {
+    display: block;
+    position: static;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .zm-card .zm-pic img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 53%;
+    transform: scale(var(--zm-zoom, 1.17));
+    transform-origin: 50% 53%;
+  }
+  .zm-card[data-model="458"]:not([data-rail]) .zm-pic { --zm-zoom: 1.23; }
+  .zm-card[data-model="portofino"]:not([data-rail]) .zm-pic { --zm-zoom: 1.27; }
+  .zm-card[data-model="portofino"] .zm-pic img { object-position: 50% 59%; transform-origin: 50% 59%; }
+  .zm-card .zm-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    padding: 10px 10px 12px;
+  }
+  .zm-card .zm-name {
+    color: var(--zm-text);
+    font: 600 clamp(18px, 4.7vw, 22px)/1.14 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .zm-card .zm-price { color: var(--zm-text); font: 600 .91rem/1.35 Inter, Arial, sans-serif; }
+  .zm-card .zm-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    color: var(--zm-muted);
+    font: 500 .75rem/1.4 Inter, Arial, sans-serif;
+  }
+  .zm-card .zm-more::after {
+    width: 5px;
+    height: 5px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .zm-toggle[aria-expanded="true"] .zm-more::after { margin-top: 3px; transform: rotate(225deg); }
+  .zm-card .zm-check {
+    display: none;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 21px;
+    height: 21px;
+    place-items: center;
+    border: 1px solid #a08d66;
+    border-radius: 50%;
+    background: var(--zm-accent);
+    color: #221e17;
+    font: 700 13px/1 Inter, Arial, sans-serif;
+  }
+  .zm-card[data-selected] .zm-check { display: grid; }
+  .zm-card :is(.zm-short, .zm-switch) { display: none; }
+  .zm-card[data-rail] {
+    position: sticky;
+    top: var(--zm-sticky-top, 72px);
+    align-self: start;
+    background: #1b1a19;
+  }
+  .zm-card[data-rail] .zm-pic { aspect-ratio: 1.32; }
+  .zm-card[data-rail] .zm-pic img { --zm-zoom: 1; }
+  .zm-card[data-rail] .zm-summary { align-items: center; gap: 4px; padding: 9px 3px 10px; }
+  .zm-card[data-rail] :is(.zm-name, .zm-price, .zm-more) { display: none; }
+  .zm-card[data-rail] .zm-short {
+    display: block;
+    color: var(--zm-muted);
+    font: 600 .75rem/1.35 Inter, Arial, sans-serif;
+  }
+  .zm-card[data-rail] .zm-switch {
+    display: block;
+    color: var(--zm-accent);
+    font: 500 .6875rem/1.4 Inter, Arial, sans-serif;
+  }
+  .zm-card .zm-details {
+    padding: 0 12px 12px;
+    color: var(--zm-muted);
+    font: 400 .8125rem/1.5 Inter, Arial, sans-serif;
+  }
+  .zm-card .zm-details[hidden] { display: none; }
+  .zm-card .zm-details p { margin: 0 0 9px; color: inherit; font: inherit; }
+  .zm-card .zm-details .zm-duration { margin: 13px 0 3px; color: #f1ede3; font-size: .77rem; font-weight: 600; }
+  .zm-card .zm-rates { margin: 0; }
+  .zm-card .zm-rates > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2px 8px;
+    padding: 6px 0;
+    border-top: 1px solid var(--zm-line);
+  }
+  .zm-card .zm-rates > div:last-child { padding-bottom: 0; }
+  .zm-card .zm-rates dt, .zm-card .zm-rates dd { min-width: 0; margin: 0; }
+  .zm-card .zm-rates dt { flex: 1 1 125px; color: #e6e2db; font-weight: 500; line-height: 1.35; }
+  .zm-card .zm-rates dt small { display: block; margin-top: 2px; color: #bdb9b1; font-size: .72rem; font-weight: 400; }
+  .zm-card .zm-rates dd { align-self: flex-start; color: var(--zm-text); font-weight: 600; line-height: 1.35; white-space: nowrap; }
+  /* Reveal at the final line length, so copy never wraps through a narrow rail. */
+  .zm-cards[data-open] .zm-card:not([data-rail]) :is(.zm-summary, .zm-details) {
+    width: calc(100cqi - clamp(72px, 20cqi, 94px) - var(--zm-gap) - 2px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .zm-cards { transition: grid-template-columns 160ms ease-out; }
+    .zm-card .zm-details:not([hidden]) { animation: zm-reveal 150ms ease-out; }
+    @keyframes zm-reveal { from { opacity: .3; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+  }
+  @media (forced-colors: active) {
+    .zm-card[data-selected]::after { border-color: Highlight; }
+    .zm-card:has(.zm-toggle:focus-visible) { outline-color: CanvasText; }
+    .zm-card .zm-check { border-color: Highlight; color: HighlightText; background: Highlight; forced-color-adjust: none; }
+  }
+}
+
+/* The phone keeps the published city cards. Its headline is the starting price. */
+.pd-local, .pd-hq { display: none; }
+
+@media (min-width: 601px) {
+  .cityOpening .zm-cards {
+    --pd-line: #45423f;
+    --pd-accent: #ddc597;
+    --pd-paper: #f2efe8;
+    --pd-muted: #d0ccc4;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+    min-width: 0;
+    color: var(--pd-paper);
+  }
+  .zm-card, .zm-card * { box-sizing: border-box; }
+  .zm-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--pd-line);
+    border-radius: 10px;
+    background: #181819;
+    color: var(--pd-paper);
+  }
+  .zm-card[data-selected]::after {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--pd-accent);
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+  }
+  .zm-card:has(.zm-toggle:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+  .zm-card .zm-toggle:focus-visible { outline: 2px solid white !important; outline-offset: -3px !important; }
+  .zm-card:has(.zm-toggle:focus-visible) .zm-toggle { outline: 0 !important; }
+  .zm-card .zm-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 39%) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .zm-card .zm-pic {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 118px;
+    overflow: hidden;
+    background: #262526;
+  }
+  .zm-card .zm-pic img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 50% 54%;
+  }
+  .zm-card[data-model="portofino"] .zm-pic img { object-position: 50% 60%; }
+  .zm-card .zm-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 27px 11px 14px;
+  }
+  .zm-card .zm-name {
+    color: var(--pd-paper);
+    font: 600 clamp(21px, 2.1vw, 27px)/1.1 "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .zm-card :is(.zm-price, .zm-short, .zm-switch) { display: none; }
+  .zm-card .pd-local { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .zm-card .pd-amount { color: #f1eee8; font: 600 1rem/1.3 Inter, Arial, sans-serif; }
+  .zm-card .pd-terms { color: var(--pd-muted); font: 400 .75rem/1.4 Inter, Arial, sans-serif; }
+  .zm-cards[data-presentation="disclosure"]:not([data-open]) .pd-hq {
+    display: block;
+    color: #c5bfb3;
+    font: 400 .73rem/1.4 Inter, Arial, sans-serif;
+  }
+  .zm-card .zm-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-top: 2px;
+    color: #dfcfad;
+    font: 500 .75rem/1.4 Inter, Arial, sans-serif;
+  }
+  .zm-cards[data-presentation="disclosure"] .zm-more::after {
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .zm-cards[data-presentation="disclosure"] [aria-expanded="true"] .zm-more::after { transform: rotate(225deg); margin-top: 3px; }
+  .zm-card .zm-check {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: none;
+    width: 21px;
+    height: 21px;
+    place-items: center;
+    border: 1px solid #a79570;
+    border-radius: 50%;
+    background: var(--pd-accent);
+    color: #241f18;
+    font: 700 13px/1 Inter, Arial, sans-serif;
+  }
+  .zm-card[data-selected] .zm-check { display: grid; }
+  .zm-card .zm-details {
+    padding: 15px 16px 13px;
+    border-top: 1px solid var(--pd-line);
+    color: var(--pd-muted);
+    font: 400 .855rem/1.57 Inter, Arial, sans-serif;
+  }
+  .zm-card .zm-details[hidden] { display: none; }
+  .zm-card .zm-details p { margin: 0 0 10px; color: inherit; font: inherit; }
+  .zm-card .zm-details .zm-duration { margin: 12px 0 3px; color: var(--pd-paper); font: 600 .78rem/1.45 Inter, Arial, sans-serif; }
+  .zm-card .zm-rates { margin: 0; font-size: .8125rem; line-height: 1.4; }
+  .zm-card .zm-rates > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 7px 0; border-top: 1px solid var(--pd-line); }
+  .zm-card .zm-rates dt, .zm-card .zm-rates dd { margin: 0; }
+  .zm-card .zm-rates dt { color: #e6e2da; }
+  .zm-card .zm-rates dt small { display: block; margin-top: 2px; color: #c7c2b8; font-size: .75rem; }
+  .zm-card .zm-rates dd { flex-shrink: 0; color: var(--pd-paper); font-weight: 600; }
+  .zm-card .zm-rates > div:last-child { padding-bottom: 0; }
+  .zm-card[data-rail] .zm-toggle { grid-template-columns: minmax(86px, 25%) minmax(0, 1fr); }
+  .zm-card[data-rail] .zm-pic { min-height: 73px; }
+  .zm-card[data-rail] .zm-summary { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: baseline; gap: 3px 6px; padding: 9px 12px; }
+  .zm-card[data-rail] .zm-name { font-size: 1.15rem; }
+  .zm-card[data-rail] .pd-local { grid-column: 1 / -1; grid-row: 2; flex-flow: row wrap; align-items: baseline; gap: 2px 8px; }
+  .zm-card[data-rail] .pd-amount { font-size: .79rem; }
+  .zm-card[data-rail] .pd-terms { font-size: .72rem; }
+  .zm-card[data-rail] .zm-more { grid-column: 2; grid-row: 1; margin: 0; }
+  .zm-card[data-rail] .zm-more::after { content: none; }
+
+  /* Location-directory arrivals can compare both offers without opening a panel. */
+  html[data-city-entry="compact"] .cityOpening .zm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 22px); }
+  [data-presentation="compare"] .zm-toggle { display: flex; flex-direction: column; }
+  [data-presentation="compare"] .zm-pic { aspect-ratio: 2.05; min-height: 0; }
+  [data-presentation="compare"] .zm-summary {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 7px 15px;
+    width: 100%;
+    padding: 15px 18px 12px;
+  }
+  [data-presentation="compare"] .pd-local { display: none; }
+  [data-presentation="compare"] .zm-name { font-size: clamp(22px, 2.5vw, 30px); }
+  [data-presentation="compare"] .zm-more { flex-shrink: 0; color: var(--pd-muted); }
+  [data-presentation="compare"] [data-selected] .zm-more { color: var(--pd-accent); }
+  [data-presentation="compare"] .zm-details { display: flex; flex: 1; flex-direction: column; padding: 15px 18px; }
+  [data-presentation="compare"] .zm-details > p:first-child { flex: 1; }
+  [data-presentation="compare"] .zm-rates { font-size: .86rem; }
+  [data-presentation="compare"] .zm-rates > div { padding-block: 9px; }
+  [data-presentation="compare"] .zm-check { top: 11px; right: 11px; }
+}
+
+@media (min-width: 980px) {
+  html:not([data-city-entry="compact"]) .cityOpening .cityScene { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
+}
+@media (min-width: 601px) and (max-width: 979px) {
+  [data-presentation="disclosure"] .zm-toggle { grid-template-columns: clamp(135px, 31%, 225px) minmax(0, 1fr); }
+  [data-presentation="disclosure"] .zm-pic { min-height: 116px; }
+  [data-presentation="disclosure"] .zm-card[data-rail] .zm-pic { min-height: 73px; }
+  [data-presentation="compare"] .zm-summary { flex-wrap: wrap; gap: 3px 10px; }
+}
+@media (min-width: 601px) and (hover: hover) {
+  .zm-card .zm-toggle:hover .zm-more { color: #fff5dd; text-decoration: underline; text-underline-offset: .22em; }
+}
+@media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+  [data-presentation="disclosure"] .zm-details:not([hidden]) { animation: pd-reveal 150ms ease-out; }
+  @keyframes pd-reveal { from { opacity: .4; transform: translateY(-2px); } to { opacity: 1; transform: none; } }
+}
+@media (forced-colors: active) {
+  .zm-card[data-selected]::after { border-color: Highlight; }
+  .zm-card:has(.zm-toggle:focus-visible) { outline-color: CanvasText; }
+  .zm-card .zm-check { color: HighlightText; background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+}
+/* Action links share one size and visual hierarchy across the location page. */
+main .pa-row,
+main .cityOpening .pa-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: clamp(6px, .72vw, 10px);
+  row-gap: 8px;
+  min-inline-size: 0;
+}
+
+main .pa-button {
+  --pa-fill: #181819;
+  --pa-ink: #f0ece3;
+  --pa-line: #68645d;
+}
+main .pa-button,
+main .pa-row a.pa-button:is(.pa-primary, .pa-secondary, .pa-gallery) {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  inline-size: max-content;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 8px clamp(9px, 1.1vw, 16px) !important;
+  border-radius: 999px;
+  /* Legacy hero and lower-page button classes set these properties as important. */
+  border: 1px solid var(--pa-line) !important;
+  background: var(--pa-fill) !important;
+  color: var(--pa-ink) !important;
+  box-shadow: none !important;
+  font: 600 .8125rem/1.35 var(--font-sans, Inter, Arial, sans-serif);
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+main .pa-button.pa-primary {
+  --pa-fill: #e4dfd2;
+  --pa-line: #e4dfd2;
+  --pa-ink: #161514;
+}
+main .pa-button.pa-gallery {
+  --pa-fill: transparent;
+  --pa-line: #55524c;
+  --pa-ink: #ded8cd;
+}
+main .pa-row .pa-button:focus-visible,
+main .pa-button:focus-visible {
+  outline: 2px solid #f5e5c2 !important;
+  outline-offset: 3px !important;
+}
+@media (hover: hover) {
+  main .pa-button:hover { --pa-fill: #242322; --pa-line: #b8ac91; --pa-ink: #fffaf0; }
+  main .pa-button.pa-primary:hover { --pa-fill: #f3ede0; --pa-line: #f3ede0; --pa-ink: #161514; }
+  main .pa-button.pa-gallery:hover { --pa-fill: #211f1d; --pa-line: #a39882; --pa-ink: #fffaf0; }
+}
+main .pa-row .pa-button[hidden] { display: none !important; }
+/* Measure the actual translated link in the same font without adding a grid or tab stop. */
+main .pa-row[data-pa-measure] > .pa-gallery[hidden] {
+  display: inline-flex !important;
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+main .cityActions.pa-row[data-pa-measure] > .pa-button {
+  max-inline-size: none;
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  main .pa-button { --pa-fill: ButtonFace; --pa-ink: ButtonText; --pa-line: ButtonText; }
+  main .pa-button.pa-primary { --pa-fill: Highlight; --pa-ink: HighlightText; --pa-line: Highlight; }
+  main .pa-button.pa-gallery { --pa-fill: ButtonFace; --pa-ink: ButtonText; --pa-line: ButtonText; }
+  main .pa-button:focus-visible, main .pa-row .pa-button:focus-visible { outline-color: Highlight !important; }
+}
+
+/* Reuse the original site's picture nodes in the desktop photo slots. */
+@media (min-width: 601px) {
+  .cityOpening .zm-pic > .cityCarPhoto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .cityOpening .zm-card .zm-pic .cityCarPhoto img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    object-fit: cover;
+  }
+}
+.footerCenter .footerModelLink { color: inherit; text-decoration: underline; text-decoration-color: #6e695e; text-underline-offset: .22em; }
+.footerCenter .footerModelLink:hover { color: #f3e5c8; }
+@media (max-width: 353px) {
+  header .navInner .brandGold { display: none !important; }
+}
