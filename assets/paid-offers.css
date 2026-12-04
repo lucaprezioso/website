@@ -149,6 +149,11 @@ html[data-paid-focus][data-model="458"] .paid-for-458, html[data-paid-focus][dat
 @media (max-width:360px) {
   .drive-offers #paid-request { min-width:0; padding-inline:.5rem; }
 }
+/* Give each action its own row when the two translated labels cannot fit. */
+@media (max-width:359px) {
+  .drive-offers .paid-decision { grid-template-columns:minmax(0,1fr); }
+  .drive-offers .paid-rates-link { justify-self:center; }
+}
 @media (min-width:1180px) {
   #paid-hero.paid-drive > .container { max-width:1512px; padding-inline:clamp(24px,3.4vw,58px); }
   .drive-composition { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); }

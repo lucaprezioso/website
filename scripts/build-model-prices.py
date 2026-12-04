@@ -406,6 +406,15 @@ for region, (package_id, fee, places) in regional_examples.items():
                 tag = re.sub(r'content="[^"]*"', lambda _: 'content="' + escape(description, quote=True) + '"', tag)
             return tag
         source = re.sub(r'<meta\b[^>]+>', update_meta, path.read_text())
+        if lang == "de" and region in ("aargau", "st-gallen", "solothurn"):
+            for model in MODELS:
+                base_price = by_model[model][package_id]["price"]
+                for pickup, total in (("base", base_price), ("local", base_price + fee)):
+                    marker = f'<span data-intro-fare="{model}-{pickup}">'
+                    pattern = re.escape(marker) + r'[^<]*</span>'
+                    source, count = re.subn(pattern, marker + regional_amount(total, lang) + "</span>", source)
+                    if count != 1:
+                        raise ValueError(f"Expected one {model}/{pickup} opening fare in {path}")
         if region == "basel":
             seen_models = set()
             def upgrade_mileage(match):

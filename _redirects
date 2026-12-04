@@ -1,3 +1,7 @@
+# Keep old confirmation links usable without loading legacy conversion rules.
+/submitted_form/index.html /enquiry-received/ 301!
+/submitted_form /enquiry-received/ 301!
+/submitted_form/ /enquiry-received/ 301!
 # Direct requests for backing files resolve to their public canonical URL.
 /pages/de/alpenpaesse-sportwagen-touren.html  /de/alpenpaesse-sportwagen-touren  301!
 /pages/de/alpenpaesse-sportwagen-touren  /de/alpenpaesse-sportwagen-touren  301!
@@ -1013,3 +1017,7 @@ http://luxuryobsession.ch/*  https://luxuryobsession.ch/:splat  301!
 
 /it/noleggio-ferrari-portofino-zurigo.html  /it/noleggio-ferrari-portofino-zurigo  301!
 /it/noleggio-ferrari-portofino-zurigo  /it/noleggio-ferrari-portofino-zurigo.html  200
+
+# Localized error documents follow all valid routes and legacy redirects.
+/en/*  /en/404.html  404
+/it/*  /it/404.html  404

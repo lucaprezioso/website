@@ -62,43 +62,43 @@ window.LOHomeCopy = {
     "faqSub": "Common questions about Ferrari rental in Zurich.",
     "faqs": [
       {
-        "q": "What is included in the Ferrari rental experience",
+        "q": "What is included in the Ferrari rental experience?",
         "a": "Personal support, a full handover and briefing, and concierge assistance during your booking."
       },
       {
-        "q": "How do I request a date",
+        "q": "How do I request a date?",
         "a": "Use the request form or WhatsApp. We confirm availability and terms personally."
       },
       {
-        "q": "Do I pay in advance",
+        "q": "Do I pay in advance?",
         "a": "Yes. Payment is always in advance. Your booking is confirmed after payment and written acceptance of the terms."
       },
       {
-        "q": "Is a security deposit required",
+        "q": "Is a security deposit required?",
         "a": "Yes. A refundable deposit is required. CHF 1,500 for drivers aged 25 or above, CHF 3,000 otherwise. It is refunded after the return check."
       },
       {
-        "q": "What documents do I need",
+        "q": "What documents do I need?",
         "a": "A valid driving licence and a valid ID or passport. We may request additional details for insurance."
       },
       {
-        "q": "Can tourists or international visitors rent",
+        "q": "Can tourists or international visitors rent?",
         "a": "Yes, if your licence is valid for driving in Switzerland and you meet our requirements."
       },
       {
-        "q": "Where is pickup and do you offer delivery in Zurich",
+        "q": "Where is pickup and do you offer delivery in Zurich?",
         "a": "Pickup is near Zurich. Delivery or alternative pickup is available on request, with transparent fees shared during confirmation."
       },
       {
-        "q": "How many kilometres are included",
+        "q": "How many kilometres are included?",
         "a": "Each package includes a stated kilometre allowance. Extra kilometres are charged as confirmed for your booking."
       },
       {
-        "q": "Can I add a second driver",
+        "q": "Can I add a second driver?",
         "a": "Yes, on request. The second driver must meet the same requirements."
       },
       {
-        "q": "What is your cancellation policy",
+        "q": "What is your cancellation policy?",
         "a": "It depends on timing and availability. We confirm the exact cancellation and rescheduling terms in writing before payment."
       }
     ]
@@ -166,43 +166,43 @@ window.LOHomeCopy = {
     "faqSub": "Häufige Fragen zur Ferrari Miete in Zürich.",
     "faqs": [
       {
-        "q": "Was ist in der Ferrari Miete enthalten",
+        "q": "Was ist in der Ferrari-Miete enthalten?",
         "a": "Persönliche Betreuung, ausführliche Übergabe und Einweisung sowie Unterstützung während deiner Buchung."
       },
       {
-        "q": "Wie frage ich einen Termin an",
+        "q": "Wie frage ich einen Termin an?",
         "a": "Über das Anfrageformular oder per WhatsApp. Wir bestätigen Verfügbarkeit und Konditionen persönlich."
       },
       {
-        "q": "Muss ich im Voraus bezahlen",
+        "q": "Muss ich im Voraus bezahlen?",
         "a": "Ja. Die Zahlung erfolgt immer im Voraus. Die Buchung gilt nach Zahlung und schriftlicher Bestätigung der Bedingungen als fix."
       },
       {
-        "q": "Ist eine Kaution erforderlich",
-        "a": "Ja. Eine rückerstattbare Kaution ist erforderlich. CHF 1,500 ab 25 Jahren, CHF 3,000 unter 25. Rückzahlung nach Rückgabe und Kontrolle."
+        "q": "Ist eine Kaution erforderlich?",
+        "a": "Ja. Eine rückerstattbare Kaution ist erforderlich. CHF 1’500 ab 25 Jahren, CHF 3’000 unter 25. Rückzahlung nach Rückgabe und Kontrolle."
       },
       {
-        "q": "Welche Dokumente brauche ich",
+        "q": "Welche Dokumente brauche ich?",
         "a": "Gültiger Führerausweis sowie gültiger Ausweis oder Reisepass. Für die Versicherung können weitere Angaben nötig sein."
       },
       {
-        "q": "Können Touristen mieten",
+        "q": "Können Touristen mieten?",
         "a": "Ja, sofern dein Führerausweis in der Schweiz gültig ist und du die Anforderungen erfüllst."
       },
       {
-        "q": "Wo findet die Übergabe statt und bietet ihr Lieferung an",
+        "q": "Wo findet die Übergabe statt und bietet ihr Lieferung an?",
         "a": "Die Übergabe ist nahe Zürich. Lieferung oder alternative Übergabe ist auf Anfrage möglich, mit transparenten Gebühren bei der Bestätigung."
       },
       {
-        "q": "Wie viele Kilometer sind inklusive",
+        "q": "Wie viele Kilometer sind inklusive?",
         "a": "Jedes Paket enthält ein definiertes Kilometerkontingent. Mehrkilometer werden gemäss Bestätigung verrechnet."
       },
       {
-        "q": "Kann ich einen zweiten Fahrer hinzufügen",
+        "q": "Kann ich einen zweiten Fahrer hinzufügen?",
         "a": "Ja, auf Anfrage. Der zweite Fahrer muss die gleichen Anforderungen erfüllen."
       },
       {
-        "q": "Wie sind Storno und Umbuchung geregelt",
+        "q": "Wie sind Storno und Umbuchung geregelt?",
         "a": "Das hängt vom Zeitpunkt und von der Verfügbarkeit ab. Die genauen Bedingungen bestätigen wir schriftlich vor der Zahlung."
       }
     ]
@@ -270,43 +270,43 @@ window.LOHomeCopy = {
     "faqSub": "Domande frequenti sul noleggio Ferrari a Zurigo.",
     "faqs": [
       {
-        "q": "Cosa è incluso nel noleggio",
+        "q": "Cosa è incluso nel noleggio?",
         "a": "Assistenza personale, consegna con briefing completo e supporto durante la tua esperienza."
       },
       {
-        "q": "Come posso richiedere una data",
+        "q": "Come posso richiedere una data?",
         "a": "Compila il modulo di richiesta o scrivici su WhatsApp. Confermiamo disponibilità e condizioni personalmente."
       },
       {
-        "q": "Il pagamento è anticipato",
+        "q": "Il pagamento è anticipato?",
         "a": "Sì. Il pagamento è sempre anticipato. La prenotazione è confermata dopo il pagamento e l'accettazione scritta delle condizioni."
       },
       {
-        "q": "È richiesta una cauzione",
-        "a": "Sì. È richiesta una cauzione rimborsabile. CHF 1,500 dai 25 anni in su, CHF 3,000 sotto i 25. Rimborso dopo riconsegna e controllo."
+        "q": "È richiesta una cauzione?",
+        "a": "Sì. È richiesta una cauzione rimborsabile. CHF 1’500 dai 25 anni in su, CHF 3’000 sotto i 25. Rimborso dopo riconsegna e controllo."
       },
       {
-        "q": "Quali documenti servono",
+        "q": "Quali documenti servono?",
         "a": "Patente valida e documento di identità o passaporto. Potremmo richiedere ulteriori informazioni per l'assicurazione."
       },
       {
-        "q": "Possono noleggiare anche i turisti",
+        "q": "Possono noleggiare anche i turisti?",
         "a": "Sì, se la tua patente è valida per guidare in Svizzera e soddisfi i requisiti."
       },
       {
-        "q": "Dove avviene la consegna e fate anche delivery a Zurigo",
-        "a": "La consegna è vicino a Zurigo. Consegna a domicilio o punto alternativo su richiesta, con costi chiari al momento della conferma."
+        "q": "Dove posso ritirare la Ferrari? È possibile la consegna a Zurigo?",
+        "a": "Il ritiro a Nänikon, vicino a Zurigo, è incluso in tutti i pacchetti. Possiamo anche consegnarti la Ferrari a Zurigo su richiesta. Ti confermiamo il punto d’incontro e gli eventuali costi prima della prenotazione."
       },
       {
-        "q": "Quanti chilometri sono inclusi",
-        "a": "Ogni pacchetto include un limite chilometrico. I chilometri extra sono addebitati come indicato nella conferma."
+        "q": "Quanti chilometri sono inclusi?",
+        "a": "Per tre ore, la Ferrari 458 Italia include chilometri illimitati e la Ferrari Portofino include 100 km. Per entrambe le auto sono disponibili anche pacchetti da 6, 12 e 24 ore con chilometri illimitati. Nei pacchetti con un limite, ogni chilometro in più costa CHF 5."
       },
       {
-        "q": "Posso aggiungere un secondo guidatore",
+        "q": "Posso aggiungere un secondo guidatore?",
         "a": "Sì, su richiesta. Il secondo guidatore deve soddisfare gli stessi requisiti."
       },
       {
-        "q": "Qual è la politica di cancellazione",
+        "q": "Qual è la politica di cancellazione?",
         "a": "Dipende dal momento e dalla disponibilità. Confermiamo le condizioni di cancellazione e riprogrammazione per iscritto prima del pagamento."
       }
     ]

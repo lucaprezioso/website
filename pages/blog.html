@@ -349,7 +349,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a href="/en/experiences" id="mExperiences">Experiences<span>›</span></a>
 <a aria-current="page" href="/en/journal" id="mBlog">Journal<span>›</span></a>
 <a href="/en/#contact" id="mContact">Contact<span>›</span></a>
-<a href="/impressum" id="mImpressum">Impressum<span>›</span></a>
+<a href="/imprint" id="mImpressum">Imprint<span>›</span></a>
 <div class="mobileMenuDivider"></div>
 <a class="mobileMenuCta" href="/en/#request" id="mRequest">Request</a>
 </div>
@@ -719,7 +719,7 @@ const I18N = {
     note:"New entries are added regularly. If you have a route in mind, we will refine it with timing, stops, and the right amount of kilometres.",
     readLabel:"Read",
     footerCenter:"Ferrari 458 Italia · Ferrari Portofino",
-    impressum:"Impressum",
+    impressum:"Imprint",
     searchLabel:"Search",
     searchPlaceholder:"Search articles",
     filterLabel:"Category",
@@ -755,7 +755,7 @@ const I18N = {
     note:"Nuovi articoli regolarmente. Se hai un itinerario in mente, lo ottimizziamo con tempi, soste e i chilometri giusti.",
     readLabel:"Leggi",
     footerCenter:"Ferrari 458 Italia · Ferrari Portofino",
-    impressum:"Impressum",
+    impressum:"Note legali",
     searchLabel:"Cerca",
     searchPlaceholder:"Cerca articoli",
     filterLabel:"Categoria",
@@ -1136,7 +1136,6 @@ function init(){
   document.getElementById("note").textContent = t.note;
 
   const footerCenterEl = document.getElementById("footerCenter"); if(footerCenterEl) footerCenterEl.textContent = t.footerCenter;
-  const footerImpEl = document.getElementById("footerImpressum"); if(footerImpEl) footerImpEl.textContent = t.impressum;
   if(footerImpEl) footerImpEl.href = window.__LO__.buildUrl("../impressum.html", lang, "top");
 
   initControls(lang);

@@ -125,6 +125,24 @@
   var delayedGoogle = script && script.hasAttribute("data-lo-defer-gtm");
   if (delayedGoogle) scheduleGoogleTag(); else loadGoogleTag();
 
+  // Ads contact actions use only the business destination and user activation.
+  // Text, contact details, and voucher messages never enter this GTM event.
+  if (trackingEnabled && production) document.addEventListener('click', function (event) {
+    if (!event.isTrusted || !safeGoogleEntry || googleRetired || !googleAddress(new URL(location.href))) return;
+    var control = event.target.closest && event.target.closest('a[href], #gift-whatsapp, #gift-email');
+    if (!control) return;
+    var channel;
+    if (control.matches('#gift-whatsapp')) channel = 'whatsapp';
+    else if (control.matches('#gift-email')) channel = 'email';
+    else {
+      var destination = new URL(control.href, location.href);
+      if (destination.protocol === 'tel:' && destination.pathname.replace(/(?:%20|[\s().-])/gi, '') === '+41765870458') channel = 'phone';
+      if (destination.protocol === 'mailto:' && destination.pathname.toLowerCase() === 'info@luxuryobsession.ch') channel = 'email';
+      if (destination.origin === 'https://wa.me' && destination.pathname === '/41765870458') channel = 'whatsapp';
+    }
+    if (channel) window.dataLayer.push({event: 'lo_contact_' + channel});
+  });
+
   syncClarity(currentChoice);
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY || e.key === null) refreshConsent();
@@ -402,7 +420,7 @@
     if (key === 'lang') return /^(?:de|en|it)$/.test(value);
     if (key === 'gtm_debug') return /^(?:x|[0-9]{10,13})$/.test(value);
     if (key === '_gl') return googleLinker(value);
-    return samePath(url.pathname, '/submitted_form') &&
+    return samePath(url.pathname, '/enquiry-received') &&
       /^(?:submitted|local|conversion_fallback)$/.test(key) && value === '1';
   }
 
@@ -440,13 +458,13 @@
 
   function safeClarityAddress(url) {
     return Boolean(publicPath && url.origin === location.origin && !url.username && !url.password &&
-      samePath(url.pathname, publicPath) && !url.pathname.startsWith('/submitted_form') &&
+      samePath(url.pathname, publicPath) && !url.pathname.startsWith('/enquiry-received') &&
       safeQuery(url) && safeFragment(url.hash));
   }
 
   function googleAddress(url) {
     return url.origin === location.origin && !url.username && !url.password &&
-      (samePath(url.pathname, publicPath) || samePath(url.pathname, '/submitted_form')) &&
+      (samePath(url.pathname, publicPath) || samePath(url.pathname, '/enquiry-received')) &&
       safeQuery(url, true) && safeFragment(url.hash);
   }
 
@@ -475,7 +493,7 @@
     try { url = new URL(referrer); } catch (_) { return false; }
     if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.hash) return false;
     if (url.pathname === '/' && !url.search) return true;
-    if (url.origin !== location.origin || !safeQuery(url, google) || url.pathname.startsWith('/submitted_form')) return false;
+    if (url.origin !== location.origin || !safeQuery(url, google) || url.pathname.startsWith('/enquiry-received')) return false;
     // The current page and its authored internal links are known public
     // destinations. Never accept an arbitrary external path or private referrer.
     var linked = samePath(url.pathname, publicPath) || Array.from(document.links).some(function (link) {

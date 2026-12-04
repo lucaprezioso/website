@@ -478,8 +478,9 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><style>.handoverInfo{margin-top:.3rem}.handoverInfo summary{width:fit-content;cursor:pointer;color:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:.16em;padding:.25rem 0}</style><script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/lo.home-models.css"><script defer src="/assets/lo.home-models.js"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/home-desktop.css"><script defer src="/assets/home-review-paging.js"></script><script defer src="/assets/enquiry-success.js"></script><link rel="stylesheet" href="/assets/language-links.css">
+<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><style>.handoverInfo{margin-top:.3rem}.handoverInfo summary{width:fit-content;cursor:pointer;color:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:.16em;padding:.25rem 0}</style><script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/lo.home-models.css"><script defer src="/assets/lo.home-models.js"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/home-desktop.css"><script defer src="/assets/home-review-paging.js"></script><script defer src="/assets/enquiry-validation.js"></script><script defer src="/assets/enquiry-success.js"></script><link rel="stylesheet" href="/assets/language-links.css">
 <link rel="stylesheet" href="/assets/lo.consent-a977798f22a1.css">
+<style>#quoteForm[hidden],#rentalAssist[hidden]{display:none!important}</style>
 </head>
 <body>
 <a class="loSkipLink" href="#main-content">Zum Inhalt springen</a>
@@ -846,7 +847,15 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <a class="ctaBtn" href="mailto:info@luxuryobsession.ch" id="btnEmail">E-Mail</a>
 </div>
 </div>
-<form data-clarity-mask="true" action="/submitted_form/?lang=de&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
+<div id="rentalAssist" class="card carbonPanel carbonDark formCard">
+<h3 style="margin-top:0">Fahrt per E-Mail anfragen</h3>
+<p>Wähle deinen Ferrari und nenne uns deinen Wunschtermin. Wir bestätigen dir die Verfügbarkeit, den Preis und die enthaltenen Kilometer persönlich.</p>
+<div class="ctaRow">
+<a class="ctaBtn" href="mailto:info@luxuryobsession.ch?subject=Mietanfrage%20%E2%80%93%20Ferrari%20458%20Italia">Ferrari 458 Italia</a>
+<a class="ctaBtn" href="mailto:info@luxuryobsession.ch?subject=Mietanfrage%20%E2%80%93%20Ferrari%20Portofino">Ferrari Portofino</a>
+</div>
+</div>
+<form hidden data-clarity-mask="true" action="/enquiry-received/?lang=de&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="quote-request-summary-v6">
 <input id="formLanguage" name="language" type="hidden" value="de">
 <input id="requestSummary" name="request_summary" type="hidden">
@@ -864,7 +873,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <div class="grid12">
 <div class="fieldGroup span-4 span-md-6 span-sm-12">
 <label for="fullName" id="lblName">Name</label>
-<input autocomplete="name" id="fullName" maxlength="120" name="full_name" required="">
+<input autocomplete="name" id="fullName" pattern=".*\S.*" title="Gib bitte deinen Namen ein." maxlength="120" name="full_name" required="">
 </div>
 <div class="fieldGroup span-4 span-md-6 span-sm-12">
 <label for="email" id="lblEmail">E-Mail</label>
@@ -884,7 +893,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div></div>
 <div class="loBookingDateRow"><div class="fieldGroup calWrap">
 <label for="preferredDate" id="lblDate">Wunschtermin</label>
-<input aria-controls="calPopup" aria-expanded="false" aria-haspopup="dialog" id="preferredDate" readonly role="combobox" type="text"><noscript><style>#preferredDate{display:none!important}</style><input aria-label="Wunschtermin" id="preferredDateNoJs" name="preferred_date" type="date"></noscript>
+<input aria-controls="calPopup" aria-expanded="false" aria-haspopup="dialog" id="preferredDate" name="preferred_date" readonly role="combobox" type="text">
 <div aria-label="Kalender" class="calPopup" id="calPopup" role="dialog">
 <div class="calHeader">
 <button aria-label="Vorheriger Monat" class="calNavBtn" id="calPrev" type="button">‹</button>
@@ -1051,43 +1060,43 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <p class="sectionSubtitle" id="faqSub">Häufige Fragen zur Ferrari Miete in Zürich.</p>
 <div class="faqList"><details class="card carbonPanel carbonDark faqItem"><summary class="faqSummary">Welche Ferrari kann ich in Zürich mieten und welcher passt zu mir?</summary><div class="faqAnswer"><p>Du kannst zwischen unserem Ferrari 458 Italia und unserem Ferrari Portofino wählen. Wenn du einen hochdrehenden V8 hören und jede Kurve aus der tiefen Sitzposition eines Mittelmotor-Coupés erleben möchtest, empfehlen wir den 458 Italia. Für eine offene Fahrt zu zweit, eine Hochzeit oder ein entspanntes Wochenende mit Gepäck ist der Portofino mit seinem versenkbaren Hardtop unsere Wahl.</p></div></details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ1">Was ist in der Ferrari Miete enthalten</summary>
+<summary class="faqSummary" id="faqQ1">Was ist in der Ferrari-Miete enthalten?</summary>
 <div class="faqAnswer"><p id="faqA1">Persönliche Betreuung, ausführliche Übergabe und Einweisung sowie Unterstützung während deiner Buchung.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ2">Wie frage ich einen Termin an</summary>
+<summary class="faqSummary" id="faqQ2">Wie frage ich einen Termin an?</summary>
 <div class="faqAnswer"><p id="faqA2">Über das Anfrageformular oder per WhatsApp. Wir bestätigen Verfügbarkeit und Konditionen persönlich.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ3">Muss ich im Voraus bezahlen</summary>
+<summary class="faqSummary" id="faqQ3">Muss ich im Voraus bezahlen?</summary>
 <div class="faqAnswer"><p id="faqA3">Ja. Die Zahlung erfolgt immer im Voraus. Die Buchung gilt nach Zahlung und schriftlicher Bestätigung der Bedingungen als fix.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ4">Ist eine Kaution erforderlich</summary>
-<div class="faqAnswer"><p id="faqA4">Ja. Eine rückerstattbare Kaution ist erforderlich. CHF 1,500 ab 25 Jahren, CHF 3,000 unter 25. Rückzahlung nach Rückgabe und Kontrolle.</p></div>
+<summary class="faqSummary" id="faqQ4">Ist eine Kaution erforderlich?</summary>
+<div class="faqAnswer"><p id="faqA4">Ja. Eine rückerstattbare Kaution ist erforderlich. CHF 1’500 ab 25 Jahren, CHF 3’000 unter 25. Rückzahlung nach Rückgabe und Kontrolle.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ5">Welche Dokumente brauche ich</summary>
+<summary class="faqSummary" id="faqQ5">Welche Dokumente brauche ich?</summary>
 <div class="faqAnswer"><p id="faqA5">Gültiger Führerausweis sowie gültiger Ausweis oder Reisepass. Für die Versicherung können weitere Angaben nötig sein.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ6">Können Touristen mieten</summary>
+<summary class="faqSummary" id="faqQ6">Können Touristen mieten?</summary>
 <div class="faqAnswer"><p id="faqA6">Ja, sofern dein Führerausweis in der Schweiz gültig ist und du die Anforderungen erfüllst.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ7">Wo findet die Übergabe statt und bietet ihr Lieferung an</summary>
+<summary class="faqSummary" id="faqQ7">Wo findet die Übergabe statt und bietet ihr Lieferung an?</summary>
 <div class="faqAnswer"><p id="faqA7">Die Übergabe ist nahe Zürich. Lieferung oder alternative Übergabe ist auf Anfrage möglich, mit transparenten Gebühren bei der Bestätigung.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ8">Wie viele Kilometer sind inklusive</summary>
+<summary class="faqSummary" id="faqQ8">Wie viele Kilometer sind inklusive?</summary>
 <div class="faqAnswer"><p id="faqA8">Jedes Paket enthält ein definiertes Kilometerkontingent. Mehrkilometer werden gemäss Bestätigung verrechnet.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ9">Kann ich einen zweiten Fahrer hinzufügen</summary>
+<summary class="faqSummary" id="faqQ9">Kann ich einen zweiten Fahrer hinzufügen?</summary>
 <div class="faqAnswer"><p id="faqA9">Ja, auf Anfrage. Der zweite Fahrer muss die gleichen Anforderungen erfüllen.</p></div>
 </details>
 <details class="card carbonPanel carbonDark faqItem">
-<summary class="faqSummary" id="faqQ10">Wie sind Storno und Umbuchung geregelt</summary>
+<summary class="faqSummary" id="faqQ10">Wie sind Storno und Umbuchung geregelt?</summary>
 <div class="faqAnswer"><p id="faqA10">Das hängt vom Zeitpunkt und von der Verfügbarkeit ab. Die genauen Bedingungen bestätigen wir schriftlich vor der Zahlung.</p></div>
 </details><details class="card carbonPanel carbonDark faqItem"><summary class="faqSummary">Darf ich mit dem Ferrari ins Ausland fahren?</summary><div class="faqAnswer"><p>Die Miete gilt für Fahrten in der Schweiz. Wenn du ins Ausland fahren möchtest, nenne uns bei der Anfrage die Länder und deine geplante Route. Dafür brauchst du vorab unsere schriftliche Zustimmung. Versicherungsschutz und allfällige Zusatzkosten bestätigen wir vor der Buchung.</p></div></details>
 </div>
@@ -1860,7 +1869,7 @@ renderPackagesPreview();
             (formLanguage ? formLanguage.value : "") ||
             "en";
 
-          const rawSuccessPath = "/submitted_form/?lang=" + encodeURIComponent(formLang) + "&submitted=1";
+          const rawSuccessPath = "/enquiry-received/?lang=" + encodeURIComponent(formLang) + "&submitted=1";
           const successPath = window.__LO__ && typeof window.__LO__.withAttributionParams === "function"
             ? window.__LO__.withAttributionParams(rawSuccessPath)
             : rawSuccessPath;
@@ -1974,6 +1983,8 @@ renderPackagesPreview();
             }
           }
         });
+        form.hidden = false;
+        document.getElementById("rentalAssist").hidden = true;
       }
 	  if (window.LOBookingState) window.LOBookingState.init({lang});
 	}
