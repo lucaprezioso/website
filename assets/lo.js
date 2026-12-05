@@ -785,6 +785,12 @@ function initFooterLegalLinks(lang){
     if(wasOpen) menu.setAttribute("data-open","1");
   }
 
+  function setHamburgerOpen(button, menu, open){
+    menu.style.removeProperty("display");
+    menu.setAttribute("data-open", open ? "1" : "0");
+    button.setAttribute("aria-expanded", String(open));
+  }
+
   function initHamburger(){
     const btn = document.getElementById("hamburger");
     const menu = document.getElementById("mobileMenu");
@@ -793,23 +799,17 @@ function initFooterLegalLinks(lang){
     if(btn.dataset.loBound === "1") return;
     btn.dataset.loBound = "1";
 
-    function close(){
-      menu.style.removeProperty("display");
-      menu.setAttribute("data-open","0");
-      btn.setAttribute("aria-expanded","false");
-    }
+    // The static hamburger uses a native popover. Switch to the enhanced
+    // menu only after its localized links and bindings are ready.
+    btn.removeAttribute("popovertarget");
+    menu.removeAttribute("popover");
 
-    function open(){
-      menu.style.removeProperty("display");
-      menu.setAttribute("data-open","1");
-      btn.setAttribute("aria-expanded","true");
-    }
+    const close = () => setHamburgerOpen(btn, menu, false);
 
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isOpen = menu.getAttribute("data-open") === "1";
-      if(isOpen) close();
-      else open();
+      setHamburgerOpen(btn, menu, !isOpen);
     });
 
     // Close when clicking outside
@@ -959,11 +959,10 @@ function applyPriorityNav(){
   const width = Math.ceil(navInner.clientWidth || 0);
   if(width <= 0) return;
 
-  // Mobile keeps Request, language and hamburger visible by design. Measure
-  // that exact fixed cluster and wrap the brand only when the one-line name
-  // would overflow; desktop link-priority rules are not relevant here.
-  const isMobile = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
-  if(isMobile){
+  // On compact headers the actions share one row. Stack just the two words
+  // in the brand if the single-line wordmark would run into those controls.
+  const compact = window.matchMedia("(max-width: 1120px)").matches;
+  if(compact){
     const mobileOneLine = loMeasureNav({ width, burger:true, wrap:false, hideKeys:[], measureWidths:false });
     const shouldWrapBrand = !mobileOneLine || mobileOneLine.overflow > 1;
 
@@ -981,6 +980,17 @@ function applyPriorityNav(){
     header.setAttribute("data-burger", "0");
     for(const a of links) setHidden(a, false);
     if(langSel) setHidden(langSel, false);
+    // When a resize exposes the inline navigation, retire any open compact menu.
+    const button = el("hamburger");
+    const menu = el("mobileMenu");
+    if(menu && button?.getAttribute("aria-expanded") === "true"){
+      const focused = menu.contains(document.activeElement) ? document.activeElement : null;
+      setHamburgerOpen(button, menu, false);
+      if(focused){
+        const target = links.find(link => link.href === focused.href) || el("navRequest");
+        target?.focus({preventScroll:true});
+      }
+    }
     return;
   }
 

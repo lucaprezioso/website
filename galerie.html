@@ -45,7 +45,7 @@
   
 
 
-  <script defer src="/assets/lo.js?v=header-pickers-2"></script>
+  <script defer src="/assets/lo.js?v=compact-header-28"></script>
   <script defer src="/assets/gallery.js?v=modal-focus-v2"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","name":"Ferrari Galerie in Zürich","url":"https://luxuryobsession.ch/galerie","about":[{"@type":"Car","name":"Ferrari 458 Italia","url":"https://luxuryobsession.ch/ferrari-mieten-zuerich"},{"@type":"Car","name":"Ferrari Portofino","url":"https://luxuryobsession.ch/ferrari-portofino-mieten-zuerich"}],"publisher":{"@id":"https://luxuryobsession.ch/#business"},"description":"Ferrari 458 Italia · Ferrari Portofino"}</script>
 
@@ -67,7 +67,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><style>.portofinoGrid .galleryCard{aspect-ratio:3 / 2}.portofinoGrid .galleryCard picture,.portofinoGrid .galleryCard img{width:100%;height:100%;object-fit:cover}</style><link rel="stylesheet" href="/assets/language-links.css">
+<script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/car-navigation.css?v=compact-header-28"><style>.portofinoGrid .galleryCard{aspect-ratio:3 / 2}.portofinoGrid .galleryCard picture,.portofinoGrid .galleryCard img{width:100%;height:100%;object-fit:cover}</style><link rel="stylesheet" href="/assets/language-links.css">
 <link rel="stylesheet" href="/assets/lo.consent-a977798f22a1.css">
 </head>
 <body class="galleryPage">
@@ -95,10 +95,18 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
             <a href="/it/galleria" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
           </div>
         </div>
-        <button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button"><span class="hamburgerLines"><span></span><span></span><span></span></span></button>
+        <button aria-label="Menü" class="hamburger" id="hamburger" popovertarget="mobileMenu" aria-controls="mobileMenu" type="button"><span class="hamburgerLines"><span></span><span></span><span></span></span></button>
       </div>
     </div>
-    <div aria-label="Mobile Navigation" class="mobileMenu" data-open="0" id="mobileMenu" role="navigation"></div>
+    <div aria-label="Mobile Navigation" class="mobileMenu" data-open="0" id="mobileMenu" popover="auto" role="navigation">
+<a href="/preise">Tarife</a>
+<a href="/galerie" aria-current="page">Galerie</a>
+<a href="/philosophie">Unsere Philosophie</a>
+<a href="/erlebnisse">Anlässe</a>
+<a href="/ferrari-gutschein-zuerich">Gutschein</a>
+<a href="/journal">Journal</a>
+<a href="/#contact">Kontakt</a>
+</div>
   </div>
 </header>
 <main data-gallery-page data-showing-template="{shown} von {total} Fotos werden angezeigt" data-more-label="Mehr anzeigen" data-less-label="Weniger anzeigen" id="main-content" tabindex="-1">

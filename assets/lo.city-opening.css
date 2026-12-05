@@ -1,10 +1,11 @@
-/* Shared by the organic city openings. The rest of each location page keeps its own theme. */
+/* The opening and the Swiss article use the existing page container's measure.
+   The gutter also positions the deliberately full-width media on phones. */
 .cityOpening {
+  --city-gutter: var(--lo-page-gutter, 1.5rem);
   --city-paper: #f1efe9;
   --city-muted: #d4d1c9;
   --city-edge: #454442;
   --city-focus: #e4d5b2;
-  --city-gutter: clamp(22px, 3vw, 48px);
   isolation: isolate;
   color: var(--city-paper);
   background: #111112;
@@ -12,7 +13,7 @@
 }
 .cityOpening .cityShell {
   box-sizing: border-box;
-  width: min(100%, 1200px);
+  width: min(100%, var(--max, 1120px));
   margin-inline: auto;
   padding: 18px var(--city-gutter) 28px;
 }
@@ -365,7 +366,6 @@ html[data-city-entry="compact"] .cityOpening .cityScene { display: flex; flex-di
   .cityOpening .cityAltDetails::before { content: none; }
 }
 @media (max-width: 600px) {
-  .cityOpening { --city-gutter: 16px; }
   .cityOpening .cityShell { padding-block: 13px 18px; }
   .cityOpening .eyebrow { font-size: .6875rem; }
   .cityOpening h1 { font-size: clamp(28px, 9vw, 35px); }

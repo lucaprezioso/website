@@ -47,7 +47,7 @@
 <link href="assets/lo.css" rel="stylesheet">
 <link rel="stylesheet" href="/assets/lo.site-consistency.css?v=a1d730ba180f"/>
 
-<script defer="" src="assets/lo.js?v=header-pickers-2"></script>
+<script defer="" src="assets/lo.js?v=compact-header-28"></script>
 <style>
     /* Legal pages: show only the selected language block */
     .langBlock{ display:none; }
@@ -131,7 +131,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+<link rel="stylesheet" href="/assets/car-navigation.css?v=compact-header-28"><link rel="stylesheet" href="/assets/language-links.css">
 <link rel="stylesheet" href="/assets/lo.consent-a977798f22a1.css">
 </head>
 <body>
@@ -164,12 +164,20 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <a href="/informativa-privacy" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a>
 </div>
 </div>
-<button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button">
+<button aria-label="Menu" class="hamburger" id="hamburger" popovertarget="mobileMenu" aria-controls="mobileMenu" type="button">
 <div class="hamburgerLines"><span></span><span></span><span></span></div>
 </button>
 </div>
 </div>
-<div aria-label="Navigazione mobile" class="mobileMenu" data-open="0" id="mobileMenu" role="navigation"></div>
+<div aria-label="Navigazione mobile" class="mobileMenu" data-open="0" id="mobileMenu" popover="auto" role="navigation">
+<a href="/it/pricing">Tariffe</a>
+<a href="/it/galleria">Galleria</a>
+<a href="/it/philosophy">La nostra filosofia</a>
+<a href="/it/experiences">Esperienze</a>
+<a href="/it/buono-regalo-ferrari-zurigo">Buono regalo</a>
+<a href="/it/blog">Journal</a>
+<a href="/it/#contact">Contatti</a>
+</div>
 </div>
 </header>
 <main id="main-content" tabindex="-1">

@@ -1,3 +1,7 @@
+:root { --lo-page-gutter: 1.5rem; }
+@media (max-width: 760px) { :root { --lo-page-gutter: 1rem; } }
+@media (max-width: 375px) { :root { --lo-page-gutter: 10px; } }
+
 .carSelect{position:relative;display:inline-flex;align-items:center;flex:none}
 header .navRight .langToggle{box-sizing:border-box;height:2.25rem;justify-content:center}
 .carIcon{width:38px;height:17px;display:inline-block;flex:none;background:#e8d8ba;mask:var(--car-profile) center/contain no-repeat;mask-mode:alpha}
@@ -65,7 +69,7 @@ header :is(.langOption,.carChoices a):focus-visible{outline:2px solid #e8d8ba;ou
 @media(max-width:375px){
  header .navInner .brandIcon{width:28px!important;height:28px!important;flex-basis:28px!important}
  header .navInner .brandGold,header .navInner .brandWord{font-size:10px!important}
- header>.container{padding-inline:10px!important}
+ header>.container{padding-inline:var(--lo-page-gutter)!important}
 }
 
 @media (scripting: none) {
@@ -73,3 +77,83 @@ header :is(.langOption,.carChoices a):focus-visible{outline:2px solid #e8d8ba;ou
   header .carSelect:hover .carChoices[hidden] { display:block }
 }
 html[data-model="portofino"] .carToggle .carIcon{--car-profile:var(--portofino-icon)}
+
+/* The same localized panel works as a native popover before enhancement. */
+header:has(#hamburger) > .container { position:relative }
+header #mobileMenu {
+  box-sizing:border-box;
+  position:absolute;
+  inset:100% var(--lo-page-gutter) auto auto;
+  width:min(20rem, calc(100% - 2 * var(--lo-page-gutter)));
+  max-height:calc(100vh - 5rem);
+  max-height:calc(100dvh - 5rem);
+  overflow:auto;
+  overscroll-behavior:contain;
+  margin:0 !important;
+  padding:.45rem !important;
+  z-index:100;
+  background:rgba(15,15,18,.98) !important;
+  box-shadow:0 12px 36px rgba(0,0,0,.4);
+  color:#f3f1ee;
+}
+header #mobileMenu > a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  box-sizing:border-box;
+}
+header #mobileMenu a:focus-visible, header #hamburger:focus-visible {
+  outline:2px solid #e8d8ba;
+  outline-offset:-2px;
+}
+header .navInner { anchor-name:--lo-navigation-row }
+header #hamburger { anchor-name:--lo-navigation-button }
+header #mobileMenu[popover] {
+  position:fixed;
+  inset:4rem var(--lo-page-gutter) auto auto;
+  width:min(20rem,calc(100vw - 2 * var(--lo-page-gutter)));
+}
+@supports (top:anchor(bottom)) {
+  header #mobileMenu[popover] {
+    top:anchor(--lo-navigation-row bottom);
+    right:anchor(--lo-navigation-button right);
+  }
+}
+header #mobileMenu[popover]:popover-open { display:block !important }
+header #mobileMenu[popover]:not(:popover-open) { display:none !important }
+
+/* A compact header leaves all primary destinations in the hamburger. */
+@media (max-width:1120px) {
+  header .navRight .navLinks { display:none !important }
+  header .navRight #hamburger { display:inline-flex !important; align-items:center; justify-content:center }
+}
+@media (scripting:none) {
+  header:has(#hamburger) > .container { container:lo-header / inline-size }
+  header .navInner {
+    flex-wrap:nowrap;
+  }
+  header .navInner .navRight { flex:0 0 auto; flex-wrap:nowrap }
+  header .navRight .navLinks { display:none !important }
+  header .navRight #hamburger { display:inline-flex !important; align-items:center; justify-content:center }
+  /* Longer versions carry up to eight items. Use available header width, including
+     the space reserved for its wordmark and the actions, before exposing the list. */
+  @media (min-width:1121px) {
+    @container lo-header (min-width:64rem) {
+      header .navRight:not(:has(.navLinks a:nth-child(5))) .navLinks { display:flex !important }
+      header .navRight:not(:has(.navLinks a:nth-child(5))) #hamburger,
+      header .navInner:not(:has(.navLinks a:nth-child(5))) + #mobileMenu:popover-open { display:none !important }
+    }
+    @container lo-header (min-width:84rem) {
+      header .navRight .navLinks { display:flex !important }
+      header .navRight #hamburger, header #mobileMenu:popover-open { display:none !important }
+    }
+  }
+  @media (max-width:520px) {
+    header .navInner .brandGold {
+      display:block;
+      white-space:normal;
+      max-width:8em;
+      line-height:1.05;
+    }
+  }
+}

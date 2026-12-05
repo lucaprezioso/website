@@ -52,6 +52,28 @@
   paint();
 })();
 
+// Move the continuation before its toggle so the expanded description reads as one paragraph.
+for (const details of document.querySelectorAll('#top .offerStory > .offerDisclosure')) {
+  const story = details.parentElement;
+  const paragraph = story.querySelector('p');
+  const continuation = details.querySelector('.offerContinuation');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'offerRead';
+  toggle.setAttribute('aria-controls', continuation.id);
+  toggle.append(...details.querySelector('summary').childNodes);
+
+  function setExpanded(expanded) {
+    continuation.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+  }
+  setExpanded(details.open);
+  toggle.addEventListener('click', () => setExpanded(continuation.hidden));
+  paragraph.className = 'offerStory';
+  paragraph.append(' ', continuation, ' ', toggle);
+  story.replaceWith(paragraph);
+}
+
 // Each model card has one native selection button and two independent destination links.
 (() => {
   const fleet = window.LOFleet;
@@ -77,7 +99,7 @@
     card.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 ||
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const control = event.target.closest('a, button');
+      const control = event.target.closest('a, button, .offerDisclosure');
       if (control !== button) {
         if (control) return;
         const selection = window.getSelection();

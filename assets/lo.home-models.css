@@ -89,3 +89,62 @@
   #top .offerCar:has(.offerSelect:focus-visible) { outline-color: CanvasText; }
   #top .offerSelect span { border-color: Highlight; color: HighlightText; background: Highlight; forced-color-adjust: none; }
 }
+
+
+/* The native disclosure stays usable while the enhancement script loads. */
+#top .offerStory {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  color: var(--muted, #cbc8c2);
+  line-height: 1.65;
+}
+#top .offerStory > p,
+#top .offerDisclosure,
+#top .offerDisclosure summary {
+  display: inline;
+  margin: 0;
+}
+#top .offerDisclosure::details-content { display: inline; }
+#top .offerDisclosure:not([open]) > .offerContinuation { display: none; }
+#top .offerDisclosure summary::-webkit-details-marker { display: none; }
+#top .offerRead,
+#top .offerDisclosure summary {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #e8d8ba;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#top .offerRead:hover,
+#top .offerDisclosure summary:hover { text-decoration: underline; text-underline-offset: .16em; }
+#top .offerRead:focus-visible,
+#top .offerDisclosure summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#top .offerReadLess,
+#top .offerDisclosure[open] .offerReadMore,
+#top .offerRead[aria-expanded="true"] .offerReadMore { display: none; }
+#top .offerDisclosure[open] .offerReadLess,
+#top .offerRead[aria-expanded="true"] .offerReadLess { display: inline; }
+#top .offerCars:has(.offerDisclosure[open], .offerRead[aria-expanded="true"]) { align-items: start; }
+#top .offerModelShort { display: none; }
+
+#top .offerAccessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  #top .offerLinks { flex-wrap: nowrap; gap: clamp(.65rem, 3vw, 1rem); }
+  #top .offerRates { display: inline-flex; align-items: center; min-height: 44px; }
+  #top .offerLinks a { white-space: nowrap; }
+  #top .offerModelFull { display: none; }
+  #top .offerModelShort { display: inline; }
+}

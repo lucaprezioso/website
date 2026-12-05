@@ -23,3 +23,8 @@ html .fleetHero{padding-bottom:0}
 .fleetHero .heroPills[hidden],.fleetHero .heroNote[hidden]{display:none!important}
 .fleetCar{display:flex;flex-direction:column}.fleetCar .fleetActions{margin-top:auto;padding-top:.45rem}
 .fleetHero+.fleetChoice{padding-top:clamp(18px,2.8vw,40px)}
+
+/* The legacy rates theme applies a more specific main-container inset on phones. */
+@media (max-width: 760px) {
+  html[data-fleet-page="rates"] main .container { padding-inline: var(--lo-page-gutter, 1rem); }
+}

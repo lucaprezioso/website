@@ -117,3 +117,7 @@
     overflow-wrap: anywhere;
   }
 }
+
+@media screen and (max-width: 760px) {
+  main.weddingGuide { padding-inline: var(--lo-page-gutter, 1rem); }
+}

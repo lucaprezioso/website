@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="/assets/lo.bundle-5b7a4e72291d.css"/>
 
 
-<script defer src="/assets/lo.js?v=header-pickers-2"></script>
+<script defer src="/assets/lo.js?v=compact-header-28"></script>
 
 
 <style id="lo-compact-header">
@@ -56,7 +56,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<link rel="stylesheet" href="/assets/car-navigation.css?v=header-pickers-2"><link rel="stylesheet" href="/assets/language-links.css">
+<link rel="stylesheet" href="/assets/car-navigation.css?v=compact-header-28"><link rel="stylesheet" href="/assets/language-links.css">
 <link rel="stylesheet" href="/assets/lo.consent-a977798f22a1.css">
 </head>
 <body id="top">
@@ -77,10 +77,15 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <button aria-expanded="false" aria-haspopup="menu" class="langToggle" id="langToggle" type="button"><span aria-label="Current language" id="langCode">EN</span><span aria-hidden="true" class="langChevron">▾</span></button>
 <div aria-label="Select language" class="langMenu" hidden id="langMenu" role="menu"><a href="/en/about-us" hreflang="en" class="langOption" data-lang="en" role="menuitem">English</a><a href="/ueber-uns" hreflang="de" class="langOption" data-lang="de" role="menuitem">Deutsch</a><a href="/it/chi-siamo" hreflang="it" class="langOption" data-lang="it" role="menuitem">Italiano</a></div>
 </div>
-<button aria-expanded="false" aria-label="menu" class="hamburger" id="hamburger" type="button"><div class="hamburgerLines"><span></span><span></span><span></span></div></button>
+<button aria-label="Menu" class="hamburger" id="hamburger" popovertarget="mobileMenu" aria-controls="mobileMenu" type="button"><div class="hamburgerLines"><span></span><span></span><span></span></div></button>
 </div>
 </div>
-<div aria-label="Mobile" class="mobileMenu" data-open="0" id="mobileMenu" role="navigation"></div>
+<div aria-label="Primary" class="mobileMenu" data-open="0" id="mobileMenu" popover="auto" role="navigation">
+<a href="/en/pricing">Rates</a>
+<a href="/en/gallery">Gallery</a>
+<a href="/en/ferrari-gift-voucher-zurich">Gift voucher</a>
+<a href="/en/about-us" aria-current="page">About us</a>
+</div>
 </div>
 </header>
 <main class="aboutPage" id="main-content" tabindex="-1">

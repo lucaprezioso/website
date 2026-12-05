@@ -6,7 +6,6 @@
   border-bottom: 1px solid var(--paid-line);
   background: radial-gradient(ellipse at 90% 10%,rgba(120,81,43,.12),transparent 59%);
 }
-#paid-hero > .container { max-width: 1296px; }
 .paid-intro { margin-bottom: clamp(1rem,2.2vw,1.8rem); }
 .paid-eyebrow { font-size: .72rem; line-height: 1.35; letter-spacing: .18em; font-weight: 650; text-transform: uppercase; color: #d9c7a5; margin: 0 0 .5rem; }
 #paid-hero h1 { margin: 0 0 .48rem; font: 550 clamp(2.65rem,5vw,5.5rem)/1.02 "Cormorant Garamond",Georgia,serif; letter-spacing: -.035em; color: #f6f0e5; }
@@ -155,7 +154,6 @@ html[data-paid-focus][data-model="458"] .paid-for-458, html[data-paid-focus][dat
   .drive-offers .paid-rates-link { justify-self:center; }
 }
 @media (min-width:1180px) {
-  #paid-hero.paid-drive > .container { max-width:1512px; padding-inline:clamp(24px,3.4vw,58px); }
   .drive-composition { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr); }
   .drive-cinematic,.paid-location .drive-composition { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
 }

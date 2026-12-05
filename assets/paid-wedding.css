@@ -5,7 +5,6 @@
   background: linear-gradient(142deg,#241d1a,#171414 47%,#100f10);
   padding: clamp(1.5rem,3.6vw,3.25rem) 0 clamp(1.3rem,3vw,2.4rem);
 }
-.wedding-hero > .container,#wedding-duration .container,.wd-advice .container { max-width:1130px!important; }
 .wd-intro { margin:0 0 clamp(1rem,2vw,1.7rem); }
 #paid-hero.wedding-hero h1 { max-width:19em;font-size:clamp(2.25rem,4.9vw,4.4rem); }
 .wd-intro-text { max-width:66ch;color:#d8cec2;line-height:1.52;margin:.5rem 0 0; }

@@ -1,0 +1,79 @@
+/* Use the same two columns in the initial catalogue and in filtered results. */
+#blogGrid > .blogCard {
+  grid-template-columns: minmax(0, min(35%, 170px)) minmax(0, 1fr);
+  grid-template-rows: minmax(214px, auto);
+  align-items: stretch;
+}
+#blogGrid .blogThumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  contain: size;
+  object-fit: cover;
+  border-radius: 16px;
+  filter: none;
+}
+/* The cars face opposite ways. Keep their front wheels and headlamps in the crop. */
+#blogGrid img[src*="/roma-coupe-profile-"] { object-position: 88% center; }
+#blogGrid img[src*="/california-t-profile-"] { object-position: 20% center; }
+#blogGrid .blogCardInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+#blogGrid .blogTitle {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#blogGrid .blogRead {
+  margin-top: .65rem;
+}
+@media (max-width: 560px) {
+  #blogGrid > .blogCard {
+    grid-template-columns: clamp(86px, 29vw, 145px) minmax(0, 1fr);
+    grid-template-rows: minmax(186px, auto);
+    gap: clamp(10px, 3vw, 16px);
+    padding: clamp(10px, 3vw, 16px);
+  }
+  #blogGrid .blogThumb {
+    border-radius: 12px;
+  }
+  #blogGrid .blogCardInner {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  #blogGrid .blogMeta {
+    font-size: .74rem;
+    gap: .18rem .45rem;
+    line-height: 1.4;
+  }
+  #blogGrid .blogMeta > span:nth-child(even) { display: none; }
+  #blogGrid .blogTitle {
+    margin: .45rem 0 .38rem;
+    font-size: 1.1rem;
+    line-height: 1.21;
+  }
+  #blogGrid .blogExcerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: .88rem;
+    line-height: 1.48;
+  }
+}
+.journalPhotoCredits {
+  margin: 1.2rem 0 0;
+  font-size: .85rem;
+}
+.journalPhotoCredits a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
