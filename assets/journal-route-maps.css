@@ -1,0 +1,31 @@
+/* Locally rendered road maps inside Journal route panels. */
+#main-content .routeMap > .journalRouteGraphic {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#main-content .routeMap > .journalRouteGraphic > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+#main-content .routeMap > .journalRouteGraphic > figcaption {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: .5rem .9rem .15rem;
+  color: #b8b6b0;
+  font: 400 .74rem/1.5 var(--ed-ui, system-ui, sans-serif);
+}
+#main-content .journalRouteGraphic > figcaption a {
+  color: inherit;
+  text-underline-offset: .15em;
+}

@@ -1,0 +1,1253 @@
+#main-content .ed-rail {
+  --ed-muted: #bbb6ae;
+  --ed-rule: rgba(236,228,216,.22);
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: none;
+  margin: 42px auto 0;
+  padding: 15px 0 0;
+  color: #f3f1ee;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+  border-radius: 0;
+  background: transparent;
+}
+#main-content .ed-rail > h2#ed-reading-next {
+  margin: 0 0 17px;
+  padding: 0;
+  color: #e7dcc6;
+  font: 550 .76rem/1.4 Inter,Arial,sans-serif;
+  font-family: Inter,Arial,sans-serif!important;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  border: 0;
+}
+#main-content .ed-rail .ed-suggestions {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#main-content .ed-rail .ed-suggestions li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 0;
+}
+#main-content .ed-rail .ed-suggestions li + li {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ed-rule);
+}
+#main-content .ed-rail .ed-rec-link {
+  display: inline-block;
+  color: #f3f1ee;
+  font: 550 clamp(1.4rem,1.72vw,1.57rem)/1.08 'Cormorant Garamond',Georgia,serif;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+#main-content .ed-rail .ed-rec-link:hover,
+#main-content .ed-rail .ed-rec-link:focus-visible {
+  color: #e7dcc6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+#main-content .ed-rail .ed-rec-note {
+  margin: .5rem 0 0;
+  max-width: 37ch;
+  color: var(--ed-muted);
+  font: 400 .82rem/1.48 Inter,Arial,sans-serif;
+}
+#main-content .ed-rail .ed-rec-index {
+  display: inline-block;
+  margin: 14px 0 0;
+  padding: 6px 0;
+  color: #e7dcc6;
+  font: 500 .78rem/1.4 Inter,Arial,sans-serif;
+  text-decoration: none;
+}
+#main-content .ed-rail .ed-rec-index span { margin-inline-start: .35em; }
+#main-content .ed-rail .ed-rec-index:hover,
+#main-content .ed-rail .ed-rec-index:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#main-content .ed-rail :focus-visible { outline: 2px solid #e7dcc6; outline-offset: 4px; }
+/* A reading column, a breathing space, and a useful-width recommendation
+   column fit at 54rem. Height determines stickiness only. */
+#main-content.edRoma {
+  --ed-column: 42rem;
+  --ed-rail-column: clamp(13rem, calc(21.55vw + 1.37rem), 16.85rem);
+}
+#main-content.edF8,
+#main-content .jr-spread {
+  --ed-column: var(--jr-measure,43.5rem);
+  --ed-rail-column: clamp(13rem, calc(16.8vw + 3.95rem), 16rem);
+}
+#main-content .jr-spread {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#main-content .jr-spread > .jr-reading {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (min-width:54rem) {
+  /* Clip the film backdrop to the page without making the article a scroll
+     container. Its recommendation rail sticks to the window. */
+  #main-content.jr-special.philosophyPage {
+    overflow: clip;
+  }
+  #main-content.edRoma .ed-edition-body,
+  #main-content.edF8 .f8Spread,
+  #main-content .jr-spread {
+    display: grid;
+    grid-template-columns: minmax(0,var(--ed-column)) var(--ed-rail-column);
+    column-gap: clamp(2rem,calc(12vw - 4.5rem),5.5rem);
+    row-gap: 0;
+    justify-content: space-between;
+    align-items: start;
+  }
+  #main-content:is(.edRoma,.edF8) :is(.ed-reading,.f8Reading),
+  #main-content .jr-spread > .jr-reading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #main-content .ed-rail-track {
+    min-width: 0;
+    align-self: stretch;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  #main-content.edF8 .ed-rail-track {grid-row: 1 / 3;}
+  #main-content.edRoma .ed-terminal {grid-column: 1 / -1; grid-row: 2;}
+  #main-content.edF8 .f8Notes {grid-column: 1; grid-row: 2;}
+  #main-content .ed-rail {
+    align-self: start;
+    margin: 0;
+  }
+  #main-content .ed-rail[data-can-stick] {
+    position: sticky;
+    top: var(--ed-sticky-top,86px);
+  }
+}
+@media (width < 54rem) {
+  #main-content .jr-spread > .jr-reading > p:not([class]) {
+    font-size: clamp(1.125rem,2.7vw,1.45rem);
+  }
+  #main-content.edRoma :is(.ed-data .comparisonNote,.ed-terminal .ed-verdict) {max-width:none;width:100%}
+  #main-content.edRoma .ed-reading p,
+  #main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
+    font-size: clamp(1.125rem,2.7vw,1.45rem);
+  }
+  #main-content.edF8 .f8Standfirst {
+    font-size: clamp(1.125rem,2.94vw,1.57rem);
+  }
+  #main-content.edRoma .ed-intro .ed-first-paragraph {
+    font-size: clamp(1.22rem,2.94vw,1.57rem);
+  }
+}
+@media (min-width:650px) and (width < 54rem) {
+  #main-content .ed-rail .ed-suggestions {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: start;
+    gap: clamp(25px,4vw,50px);
+  }
+  #main-content .ed-rail .ed-suggestions li + li { margin: 0; padding: 0; border-top: 0; }
+}
+@media (max-width:649px) {
+  #main-content .ed-rail .ed-rec-index { min-height: 32px; }
+}
+
+/* Use the site’s local face for desktop reading copy. Narrow layouts retain
+   the established mobile treatment. */
+@media (min-width: 54rem) {
+  #main-content:is(.jr-feature, .jr-special, .edRoma, .edF8) {
+    --jr-site-text: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --jr-section-size: clamp(2rem, 2.65vw, 2.4rem);
+    --jr-copy-size: 1.0625rem;
+    --gt-read: var(--jr-site-text);
+    --gt-body: var(--jr-site-text);
+    --gt-prose: var(--jr-site-text);
+    --jr-serif: var(--jr-site-text);
+    --f8-text: var(--jr-site-text);
+  }
+
+  #main-content.jr-feature .gtFeatureHero .gtDeck,
+  #main-content.jr-special .jr-special-cover .jr-special-deck,
+  #main-content.edRoma .ed-intro .ed-first-paragraph,
+  #main-content.edF8 .f8Standfirst {
+    font: 400 1.125rem/1.58 var(--jr-site-text);
+    margin-inline: 0;
+  }
+  #main-content.jr-feature .gtFeatureBody :is(.gtReading, .gtLeadText) > :is(p, ul, ol, blockquote),
+  #main-content.jr-feature .gtFeatureBody > p,
+  #main-content.jr-feature .gtFeatureBody :is(.storyIntro, .f12Engine) p,
+  #main-content.jr-special .jr-reading :is(.gtProse, .content, .phCopy, .vaIntro, .vaArticleBody, .watchCard, .phCta, .wg-cta, .vaCtaPanel) p:not([class]),
+  #main-content.jr-special .jr-reading > p:not([class]),
+  #main-content.jr-special .jr-reading li:not([class]),
+  #main-content.edRoma .ed-reading p:where(:not(.ed-first-paragraph)),
+  #main-content.edRoma .ed-terminal .ed-verdict > p,
+  #main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
+    font: 400 var(--jr-copy-size)/1.65 var(--jr-site-text);
+  }
+  #main-content.jr-feature .gtFeatureBody h2,
+  #main-content.jr-special .jr-reading h2,
+  #main-content.edRoma .ed-chapter > h2,
+  #main-content.edF8 :is(.f8Chapter, .f8Film) h2 {
+    font-size: var(--jr-section-size);
+    line-height: 1.12;
+  }
+  #main-content.jr-feature .gtFeatureBody h3,
+  #main-content.jr-special .jr-reading h3 {
+    font-size: clamp(1.45rem, 1.9vw, 1.7rem);
+  }
+}
+
+/* The F12 road test and the owner's short are two separate editorial readings. */
+#main-content.f12Story .f12Videos {
+  display: block;
+  container-type: inline-size;
+}
+#main-content.f12Story .f12Videos h3 {
+  margin: 0 0 .55em;
+}
+#main-content.f12Story .f12Videos .f12Review {
+  margin-top: 1.5rem;
+}
+#main-content.f12Story .f12Videos .journalFilm {
+  margin: 1rem 0 .25rem;
+}
+#main-content.f12Story .f12OwnerShort {
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--jrf-rule);
+}
+#main-content.f12Story .f12OwnerClip {
+  width: min(100%, 13rem);
+  margin: 1rem auto 0;
+}
+#main-content.f12Story .f12OwnerClip .journalFilm {
+  width: 100%;
+  margin-top: 0;
+}
+@container (min-width: 31rem) {
+  #main-content.f12Story .f12OwnerShort {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 28%);
+    gap: clamp(1.25rem, 3cqi, 2rem);
+    align-items: start;
+  }
+  #main-content.f12Story .f12OwnerClip {
+    margin: 0;
+    justify-self: end;
+  }
+}
+
+/* The left plate sets the comparison frame. On phones each original stands alone. */
+@media (min-width: 701px) {
+  #main-content.jr-feature #articleBody .careGrid.careEngineGrid {
+    grid-template-rows: auto auto auto;
+    row-gap: 0;
+  }
+  #main-content.jr-feature #articleBody .careEngineGrid > .carePhoto.gtPlate {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+    width: 100%;
+  }
+  #main-content.jr-feature #articleBody .careEngineGrid > .carePhoto.gtPlate:nth-child(2) img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+}
+
+/* The two portrait film features share the story's title and media sizing
+   on small screens. At desktop sizes the film and its own introduction
+   become an editorial spread below the complete masthead. */
+#main-content.jr-special .jr-film-feature .jr-film-title {
+  padding: 0;
+  border: 0;
+}
+@media (width < 54rem) {
+  #main-content.jr-special .jr-film-opening {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,.48fr);
+    align-items: center;
+    gap: clamp(24px,5vw,75px);
+    padding: clamp(21px,2.5vw,38px) 0 clamp(26px,3.25vw,48px);
+    border-bottom: 1px solid var(--jr-line);
+  }
+  #main-content.jr-special .jr-film-companion { margin-top: clamp(26px,3vw,44px); }
+  #main-content.jr-special .jr-film-feature + .jr-spread { margin-top: 0; }
+}
+@media (max-width:639px) {
+  #main-content.jr-special .jr-film-opening { display: block; }
+}
+@media (min-width:54rem) {
+  #main-content.jr-special .jr-film-feature {
+    /* Limit width by the screen height as well: a portrait film should
+       still be watchable on a landscape laptop. */
+    --jr-film-width: clamp(18.5rem,min(39vw,calc((100vh - 7rem)*.5625)),25.5rem);
+    display: grid;
+    grid-template-columns: var(--jr-film-width) minmax(0,1fr);
+    column-gap: clamp(2rem,5vw,4.75rem);
+    align-items: start;
+    padding-bottom: clamp(1.75rem,3.2vw,3rem);
+    border-bottom: 1px solid var(--jr-line);
+  }
+  #main-content.jr-special .jr-film-opening { display: contents; }
+  #main-content.jr-special .jr-film-feature .jr-film-title {
+    grid-column: 1 / -1;
+    padding-block: clamp(21px,2.5vw,38px) 1.25rem;
+    margin-bottom: clamp(1.25rem,2.3vw,2rem);
+    border-bottom: 1px solid var(--jr-line);
+  }
+  #main-content.jr-special .jr-film-feature .jr-film {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    grid-column: 1;
+  }
+  #main-content.jr-special .jr-film-feature .jr-film-companion {
+    grid-column: 2;
+    max-width: 35rem;
+  }
+  #main-content.jr-special .jr-film-feature :is(.phVideoNote,.vaVideoNote) {
+    padding-top: .6rem;
+    font-size: .8125rem;
+    line-height: 1.5;
+  }
+}
+
+/* Related reading and publication order are separate groups in the rail. */
+#main-content .ed-rail .ed-rec-link {
+  font-size: 1.28rem;
+  line-height: 1.13;
+}
+#main-content .ed-rail .ed-suggestions li + li {
+  margin: .63rem 0 0;
+  padding: .63rem 0 0;
+}
+#main-content .ed-rail .ed-rec-note {
+  margin: .35rem 0 0;
+}
+#main-content .ed-rail .ed-sequence {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: .75rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1rem 0 0;
+  padding: .9rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--ed-rule);
+}
+#main-content .ed-rail .ed-sequence a {
+  display: grid;
+  justify-items: start;
+  gap: .15rem;
+  min-width: 0;
+  color: #f3f1ee;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#main-content .ed-rail .ed-sequence-label {
+  color: var(--ed-muted);
+  font: 550 .75rem/1.35 Inter,Arial,sans-serif;
+}
+#main-content .ed-rail .ed-sequence-story {
+  font: 450 .88rem/1.45 Inter,Arial,sans-serif;
+}
+#main-content .ed-rail .ed-sequence a:is(:hover,:focus-visible) .ed-sequence-story {
+  color: #e7dcc6;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+@media (40.625rem <= width < 54rem) {
+  #main-content .ed-rail .ed-suggestions {
+    gap: 1rem 2rem;
+  }
+  #main-content .ed-rail .ed-suggestions li + li {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* Single-photo stories place the heading, byline and introduction together
+   opposite the photograph. The comparison features use a full-width lead. */
+@media (min-width:54rem) {
+  #main-content:is(.jr-feature,.jr-special,.edF8) {
+    --jr-title-size:clamp(2.35rem,3.2vw + 1rem,3.55rem);
+  }
+  #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero .heroTitle,
+  #main-content.jr-special .jr-special-cover h1,
+  #main-content.edF8 .f8LeadText h1 {
+    font-size:var(--jr-title-size);
+    font-weight:600;
+    line-height:1.05;
+    letter-spacing:-.028em;
+    text-align:start;
+    margin-inline:0;
+    padding-inline:0;
+    text-indent:0;
+  }
+  html:lang(de) #main-content.jr-feature .gtSingleHero:has(.gtKyburg) .heroTitle {
+    font-size:min(var(--jr-title-size),12.45cqi);
+  }
+  #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero:not(.gtSingleHero) .gtOpener,
+  #main-content.jr-special .jr-special-cover:not(.jr-wedding-cover,.jr-film-cover,.jr-film-title) .jr-headline-panel {
+    width:100%;
+    max-width:min(var(--jr-measure,43.5rem),
+      calc(100% - clamp(13rem,16.8vw + 3.95rem,16rem) - clamp(2rem,12vw - 4.5rem,5.5rem)));
+  }
+  #main-content.jr-special .jr-headline-panel :is(h1,.jr-special-deck) {
+    max-inline-size:100%;
+  }
+  #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero .gtSubtitle,
+  #main-content.jr-special .jr-special-cover h1 .gtSubtitle,
+  #main-content.edF8 .f8LeadText h1 .f8Sub {
+    font-size:.66em;
+    font-weight:500;
+    line-height:1.12;
+    letter-spacing:-.018em;
+    margin:.16em 0 0;
+    padding-inline:0;
+    text-indent:0;
+  }
+
+  #main-content.edRoma .ed-cover h1 {
+    width:100%;
+    max-width:none;
+    margin-inline:0;
+    padding-inline:0;
+    font:500 clamp(3.05rem,5.5vw,5.25rem)/.98 "Cormorant Garamond",Georgia,serif;
+    letter-spacing:-.047em;
+    text-align:start;
+    text-wrap:balance;
+  }
+  #main-content.edRoma .ed-cover h1 .gtSub {
+    display:block;
+    width:100%;
+    max-width:none;
+    margin:.17em 0 0;
+    padding:0;
+    font:italic 500 clamp(1.85rem,2.68vw,2.7rem)/1.08 "Cormorant Garamond",Georgia,serif;
+    letter-spacing:-.026em;
+    color:#f3f1ee;
+  }
+
+  /* A film has a separate player below its opening. The existing deck and
+     source link form the second column of its introduction. */
+  #main-content.jr-special .jr-film-title .jr-headline-panel {
+    display:grid;
+    width:100%;
+    max-width:none;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    column-gap:clamp(2rem,5vw,4.75rem);
+    align-items:start;
+  }
+  #main-content.jr-special .jr-film-title h1,
+  #main-content.jr-special .jr-film-title .jr-special-meta {
+    grid-column:1;
+  }
+  #main-content.jr-special .jr-film-title :is(h1,.jr-special-deck) {
+    grid-row:1;
+  }
+  #main-content.jr-special .jr-film-title .jr-special-deck {
+    grid-column:2;
+    max-width:38ch;
+    margin:0;
+  }
+  #main-content.jr-special .jr-film-title .jr-watch-source {
+    grid-column:2;
+    grid-row:2;
+    justify-self:start;
+    align-self:baseline;
+    margin:0;
+  }
+}
+
+/* Put the model, caption and attribution in the same line of prose.
+   The browser wraps the sentence naturally at the edge of its photograph. */
+#main-content figure figcaption {
+  white-space: normal;
+}
+#main-content figure figcaption :is(strong, small, .photoCredit, .swissCredit, .comparisonCredit, .detailCredit) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  white-space: normal;
+}
+#main-content figure figcaption a {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* A lazy image with automatic source sizing can adopt a 150px intrinsic
+   placeholder height. These untouched originals declare their own proportions. */
+#main-content.jr-feature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .jrf-photo-pair .comparisonFigure.gtPlate > img:not([style*="position:absolute"]) {
+  aspect-ratio: var(--gt-source-ratio);
+  width: 100%;
+  height: auto;
+}
+/* Keep the most relevant reading visible first. The fit script checks the
+   rendered height at each step, accounting for the locale and the masthead. */
+@media (min-width:54rem) {
+  #main-content:is([data-journal-rail=three], [data-journal-rail=two], [data-journal-rail=models], [data-journal-rail=topics]) .ed-suggestions > li:nth-child(4),
+  #main-content:is([data-journal-rail=two], [data-journal-rail=models], [data-journal-rail=topics]) .ed-suggestions > li:nth-child(3),
+  #main-content:is([data-journal-rail=models], [data-journal-rail=topics]) .ed-rail :is(.ed-sequence, .ed-rec-index),
+  #main-content[data-journal-rail=topics] .ed-rail .ed-models,
+  #main-content[data-journal-rail=off] :is(.ed-rail, .ed-rail-track) {
+    display: none;
+  }
+  #main-content[data-journal-rail=off] :is(.ed-edition-body, .f8Spread, .jr-spread) {
+    grid-template-columns: minmax(0,1fr);
+    justify-content: start;
+    column-gap: 0;
+  }
+}
+
+@media (min-width:54rem) {
+  #main-content[data-journal-rail=off] :is(.jr-reading,.ed-reading,.ed-terminal,.f8Reading,.f8Notes,.ed-source-disclosure) {max-width:50rem;}
+}
+
+/* With scripts disabled, use height budgets for the narrowest rail. The
+   scroll limit also accommodates readers who override the site fonts. */
+@media (min-width:54rem) {
+  #main-content:not([data-journal-rail]) .ed-rail {
+    position: sticky;
+    top: 5.25rem;
+    max-height: calc(100vh - 6.25rem);
+    max-height: calc(100dvh - 6.25rem);
+    overflow-y: auto;
+  }
+}
+@media (min-width:54rem) and (height < 68rem) {
+  #main-content:not([data-journal-rail]) .ed-suggestions > li:nth-child(4) { display: none; }
+}
+@media (min-width:54rem) and (height < 60rem) {
+  #main-content:not([data-journal-rail]) .ed-suggestions > li:nth-child(3) { display: none; }
+}
+@media (min-width:54rem) and (height < 50rem) {
+  #main-content:not([data-journal-rail]) .ed-rail :is(.ed-sequence, .ed-rec-index) { display: none; }
+}
+@media (min-width:54rem) and (height < 38rem) {
+  #main-content:not([data-journal-rail]) .ed-rail .ed-models { display: none; }
+}
+@media (min-width:54rem) and (height < 28rem) {
+  #main-content:not([data-journal-rail]) :is(.ed-rail, .ed-rail-track) { display: none; }
+  #main-content:not([data-journal-rail]) :is(.ed-edition-body, .f8Spread, .jr-spread) {
+    grid-template-columns: minmax(0,1fr);
+    justify-content: start;
+    column-gap: 0;
+  }
+}
+
+@media (min-width:54rem) and (height < 28rem) {
+  #main-content:not([data-journal-rail]) :is(.jr-reading,.ed-reading,.ed-terminal,.f8Reading,.f8Notes,.ed-source-disclosure) {max-width:50rem;}
+}
+
+/* The California T lead pairs a 4:3 archive photograph with a 3:2 profile. */
+#main-content.edCalifornia .ed-plate figure img,
+#main-content.edCalifornia .ed-cover-pair figure:nth-child(2) img {
+  aspect-ratio:var(--photo-ratio);
+}
+@media (min-width:601px) {
+  #main-content.edCalifornia .ed-cover-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #main-content.edCalifornia .ed-cover-pair figure img,
+  #main-content.edCalifornia .ed-cover-pair figure:nth-child(2) img {
+    aspect-ratio:3/2;object-fit:cover;object-position:center 56%;
+  }
+}
+#main-content.edCalifornia .ed-reading :is(.ed-comparison-pair,.ed-single-plate) {
+  margin-block:1.4rem 1.75rem;
+}
+#main-content.edCalifornia .ed-single-plate { grid-template-columns:minmax(0,1fr); }
+#main-content.edCalifornia .ed-chapter .tableWrap {
+  max-width:100%;overflow-x:auto;margin:1.5rem 0;border-block:1px solid var(--ed-rule);
+}
+#main-content.edCalifornia .tableWrap table {
+  width:100%;border-collapse:collapse;font:400 .87rem/1.5 var(--gt-ui);color:var(--ed-copy);
+}
+#main-content.edCalifornia .tableWrap caption {
+  text-align:start;padding:.85rem .5rem;color:var(--ed-ink);font-weight:600;
+}
+#main-content.edCalifornia .tableWrap :is(td,th) {
+  text-align:start;vertical-align:top;padding:.6rem .5rem;border-top:1px solid var(--ed-rule);
+}
+#main-content.edCalifornia .ed-sources ul {
+  font:400 .88rem/1.55 var(--gt-ui);list-style:none;padding:0;margin:0;
+}
+#main-content.edCalifornia .ed-sources li {margin:0 0 .5rem}
+#main-content.edCalifornia .ed-sources a {color:var(--ed-accent);text-underline-offset:.2em}
+
+/* Publication order: a small, decorative direction mark next to the label.
+   The localized label and article title provide the link's accessible name. */
+#main-content .ed-sequence .ed-sequence-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .42em;
+  --journal-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M1.5 6h12M9 1.5 13.5 6 9 10.5' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#main-content .ed-sequence a[rel~="prev"] .ed-sequence-label::before,
+#main-content .ed-sequence a[rel~="next"] .ed-sequence-label::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 1.05em;
+  height: .8em;
+  background-color: currentColor;
+  mask: var(--journal-arrow) center / contain no-repeat;
+  -webkit-mask: var(--journal-arrow) center / contain no-repeat;
+}
+#main-content .ed-sequence a[rel~="prev"] .ed-sequence-label::before {
+  transform: scaleX(-1);
+}
+@media (forced-colors: active) {
+  #main-content .ed-sequence .ed-sequence-label::before,
+  #main-content .ed-sequence .ed-sequence-label::after {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+}
+
+/* The text above a wide photograph, or at the start of a text-only story,
+   pairs the headline with its introduction. Single-photo covers have their
+   own adjacent image and keep that composition. */
+@media (min-width: 60rem) {
+  #main-content.jr-feature .gtFeatureHero:not(.gtSingleHero) > .gtOpener:has(> .gtDeck:not(:empty)),
+  #main-content.jr-special :is(.jr-guide-cover, .jr-signature-cover) > .jr-headline-panel:has(> .jr-special-deck:not(:empty)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.75rem);
+    align-items: start;
+    width: 100%;
+    max-width: none;
+  }
+
+  #main-content.jr-feature .gtFeatureHero:not(.gtSingleHero) > .gtOpener > .gtDeck,
+  #main-content.jr-special :is(.jr-guide-cover, .jr-signature-cover) > .jr-headline-panel > .jr-special-deck {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 38ch;
+    margin: .22em 0 0;
+  }
+
+  /* Guide and Signature pages have the byline as a sibling of the H1. */
+  #main-content.jr-special :is(.jr-guide-cover, .jr-signature-cover) > .jr-headline-panel:has(> .jr-special-deck:not(:empty)) {
+    grid-template-rows: min-content 1fr;
+  }
+  #main-content.jr-special :is(.jr-guide-cover, .jr-signature-cover) > .jr-headline-panel > :is(h1, .jr-special-meta) {
+    grid-column: 1;
+  }
+  #main-content.jr-special :is(.jr-guide-cover, .jr-signature-cover) > .jr-headline-panel > .jr-special-deck {
+    grid-row: 1 / 3;
+  }
+}
+
+@media (min-width: 60rem) {
+  /* Historic comparison headlines name two cars. Give the models enough
+     room above their photographs while keeping the short deck alongside. */
+  #main-content.jr-feature .gtFeatureHero:has(> .gtDiptych) > .gtOpener:has(> .gtDeck:not(:empty)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+/* Tables with two or three columns fit the desktop reading measure. Wider
+   data tables retain their native horizontal scrolling. */
+@media (min-width:54rem) {
+  #main-content .jr-reading .tableWrap > table:not(:has(tr > :nth-child(4))) {
+    width:100%;
+    min-width:0 !important; /* Older article themes mark the 720px minimum important. */
+  }
+}
+
+@media (min-width:60rem) {
+  #main-content.gtRouteGuide .jr-reading .routeCards:has(> .routeCard:nth-child(3):last-child) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (54rem <= width < 60rem) {
+  #main-content.gtRouteGuide .jr-reading .routeCards > .routeCard:nth-child(3):last-child {
+    grid-column:1 / -1;
+  }
+}
+
+
+@media (min-width:54rem) and (width < 64rem) {
+  html:is(:lang(de), :lang(it)) #main-content.maranelloStory .jr-reading .tableWrap thead th:first-child {
+    width:17%;
+  }
+  html:is(:lang(de), :lang(it)) #main-content.maranelloStory .jr-reading .tableWrap thead th:nth-child(2) {
+    width:51%;
+  }
+  html:is(:lang(de), :lang(it)) #main-content.maranelloStory .jr-reading .tableWrap thead th:last-child {
+    width:32%;
+  }
+}
+
+/* In the birthday feature, keep the full rear of the car and the Kyburg roofline. */
+@media (min-width: 40rem) {
+  #main-content.jr-feature :is(#articleBody, .gtFeatureHero) .gtCover.gtKyburg .gtPlate img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+}
+
+/* Light trims on the two other tall portraits in split desktop openings. */
+@media (min-width: 54rem) {
+  #main-content.jr-feature :is(#articleBody, .gtFeatureHero) .gtCover .detailWide.gtTallPlate img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  #main-content.jr-feature .gtSingleHero .gtCover > div > .heroImg[height="1200"] {
+    aspect-ratio: 10 / 11;
+    object-fit: cover;
+    object-position: 50% 78%;
+  }
+}
+
+/* Navigation and the model spread form one full-width article ending.
+   Its grid row starts after the reading text, sources and any film notes. */
+#main-content .ed-ending {
+  --end-ink: #f0ede6;
+  --end-muted: #b9b4ac;
+  --end-accent: #ded3bb;
+  --end-rule: rgba(226,218,202,.23);
+  --end-ui: Inter,Arial,sans-serif;
+  --end-serif: 'Cormorant Garamond',Georgia,serif;
+  container: journal-ending / inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: clamp(1.6rem,3.5vw,2.75rem) 0 0;
+  padding: 0;
+  color: var(--end-ink);
+}
+@media (min-width:54rem) {
+  #main-content .ed-ending {grid-column: 1 / -1; grid-row: 2;}
+  #main-content.edF8 .ed-ending {grid-row: 3;}
+  /* The open comparison table uses the full spread. Its bibliography
+     returns to precisely the same grid column as the preceding prose. */
+  #main-content.edRoma .ed-edition-body > .ed-source-disclosure {grid-column:1;grid-row:3;}
+  #main-content.edRoma .ed-edition-body > .ed-source-disclosure + .ed-ending {grid-row:4;}
+}
+#main-content .ed-ending .ed-article-nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid var(--end-rule);
+  background: linear-gradient(90deg,rgba(239,229,207,.032),rgba(239,229,207,.016));
+}
+#main-content .ed-ending .ed-article-nav > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 58px;
+  margin: 0;
+  padding: .5rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--end-ink);
+  font: 550 .9rem/1.25 var(--end-ui);
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#main-content .ed-ending .ed-article-nav a + a {
+  background-image: linear-gradient(var(--end-rule),var(--end-rule));
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 1px 52%;
+}
+#main-content .ed-ending .ed-prev::before,
+#main-content .ed-ending .ed-next::after {
+  content: "";
+  flex: none;
+  width: 0; height: 0;
+  color: #d6cbb5;
+  border-block: .28em solid transparent;
+}
+#main-content .ed-ending .ed-prev::before {border-right: .35em solid currentColor;}
+#main-content .ed-ending .ed-next::after {border-left: .35em solid currentColor;}
+#main-content .ed-ending .ed-article-nav > a:is(:hover,:focus-visible) {
+  background-color: rgba(234,218,191,.07);
+  color: #fffbf2;
+}
+#main-content .ed-ending :is(a,button):focus-visible,
+#main-content .ed-source-disclosure > summary:focus-visible {
+  outline: 2px solid #e7d6ad;
+  outline-offset: 2px;
+}
+#main-content .ed-ending .ed-garage {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 2rem 0 0;
+  border: 0;
+  background: transparent;
+}
+#main-content .ed-ending .ed-garage > h2 {
+  margin: 0 0 1.05rem;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  color: var(--end-ink);
+  font: 550 clamp(2.25rem,4.5cqi,3.35rem)/1.02 var(--end-serif);
+  letter-spacing: -.025em;
+  text-align: start;
+  text-transform: none;
+}
+#main-content .ed-ending .ed-cars {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(.75rem,2cqi,1.5rem);
+}
+#main-content .ed-ending .ed-car {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(226,218,202,.2);
+  border-radius: 6px;
+  background: linear-gradient(140deg,#19191b,#151416);
+}
+#main-content .ed-ending .ed-car-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2.05;
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% 55%;
+  border: 0;
+  border-radius: 0;
+}
+#main-content .ed-ending .ed-car-content {padding: 1.19rem 1.31rem 0;}
+#main-content .ed-ending .ed-car h3 {
+  color: var(--end-ink);
+  font: 550 clamp(1.65rem,3.2cqi,2.18rem)/1.05 var(--end-serif);
+  letter-spacing: -.025em;
+  text-align: start;
+  margin: 0;
+  padding: 0;
+}
+#main-content .ed-ending .ed-car-detail {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0 1.31rem 1rem;
+}
+#main-content .ed-ending .ed-car-copy {
+  color: #d1ceca;
+  font: 400 .945rem/1.58 var(--end-ui);
+  margin: .69rem 0 1.06rem;
+  max-width: 55ch;
+}
+#main-content .ed-ending .ed-car-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem .8rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--end-rule);
+}
+#main-content .ed-ending .ed-car-price {
+  display: block;
+  color: var(--end-ink);
+  font: 550 1rem/1.35 var(--end-ui);
+  font-variant-numeric: tabular-nums;
+}
+#main-content .ed-ending .ed-car-package {
+  display: block;
+  margin-top: 2px;
+  color: var(--end-muted);
+  font: 400 .81rem/1.45 var(--end-ui);
+}
+#main-content .ed-ending .ed-car-link {
+  display: inline-block;
+  color: var(--end-accent);
+  font: 550 .85rem/1.5 var(--end-ui);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+#main-content .ed-ending .ed-car-link:hover {color:#fff;}
+#main-content .ed-ending .ed-car-toggle,
+#main-content .ed-ending .ed-car-content > .ed-car-price {display: none;}
+@container journal-ending (max-width:37.5rem) {
+  #main-content .ed-ending .ed-article-nav > a {
+    min-height: 52px;
+    padding: .44rem .19rem;
+    gap: 5px;
+    font-size: .8rem;
+  }
+  #main-content .ed-ending .ed-garage {padding-top:1.63rem;}
+  #main-content .ed-ending .ed-garage > h2 {font-size:2.1rem;margin-bottom:.75rem;}
+  #main-content .ed-ending .ed-cars {gap: 0 .5rem;}
+  #main-content .ed-ending .ed-car-photo {aspect-ratio: 1.63;}
+  #main-content .ed-ending .ed-car-content {padding:.69rem .63rem 0;}
+  #main-content .ed-ending .ed-car-detail {padding:0 .63rem .75rem;}
+  #main-content .ed-ending .ed-car h3 {font-size:clamp(1.1rem,5.4cqi,1.55rem);line-height:1.13;}
+  #main-content .ed-ending .ed-car-copy {font-size:.88rem;}
+  #main-content .ed-ending .ed-car-bottom {display: block;}
+  #main-content .ed-ending .ed-car-link {margin-top:.45rem;}
+  /* The tile stays in the first row. Its single original description and
+     model link form a reading-width panel under both photos when selected. */
+  #main-content .ed-ending [data-car-controls] .ed-car {display: contents;}
+  #main-content .ed-ending [data-car-controls] .ed-car-tile {
+    position: relative;
+    overflow: hidden;
+    grid-row: 1;
+    border: 1px solid rgba(226,218,202,.2);
+    border-radius: 5px;
+    background: linear-gradient(140deg,#19191b,#151416);
+  }
+  #main-content .ed-ending [data-car-controls] .ed-car:nth-child(1) .ed-car-tile {grid-column:1;}
+  #main-content .ed-ending [data-car-controls] .ed-car:nth-child(2) .ed-car-tile {grid-column:2;}
+  #main-content .ed-ending [data-car-controls] .ed-car-content {padding-bottom:.75rem;}
+  #main-content .ed-ending [data-car-controls] .ed-car-content > .ed-car-price {
+    display: block;
+    margin-top: .25rem;
+    font-size: .83rem;
+  }
+  #main-content .ed-ending [data-car-controls] .ed-car-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin: .63rem 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--end-accent);
+    cursor: pointer;
+    font: 450 .8rem/1.3 var(--end-ui);
+  }
+  #main-content .ed-ending .ed-car-toggle::before {content:"";position:absolute;inset:0;}
+  #main-content .ed-ending .ed-car-toggle::after {
+    content: "";
+    width: 5px; height: 5px;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  #main-content .ed-ending .ed-car-toggle[aria-expanded="true"]::after {transform: translateY(1px) rotate(225deg);}
+  #main-content .ed-ending .ed-car-tile:focus-within {outline:2px solid var(--end-accent);outline-offset:2px;}
+  #main-content .ed-ending .ed-car-toggle:focus-visible {outline:none;}
+  #main-content .ed-ending [data-car-controls] .ed-car.is-open .ed-car-tile {border-color:#aba08e;}
+  #main-content .ed-ending [data-car-controls] .ed-car-detail {
+    display:none;
+    grid-row:2;
+    grid-column:1 / -1;
+    margin-top:.94rem;
+    padding:0 4px 0 .88rem;
+    border-left:2px solid #a79c87;
+  }
+  #main-content .ed-ending [data-car-controls] .ed-car.is-open .ed-car-detail {display:block;}
+  #main-content .ed-ending [data-car-controls] .ed-car-copy {margin:0 0 .55rem;font-size:.9rem;}
+  #main-content .ed-ending [data-car-controls] .ed-car-bottom {margin:0;padding:0;border:0;}
+}
+/* Reserve the same word measure on either side of a three-link navigation.
+   The two-link endings at the ends of the Journal have more room. */
+@container journal-ending (15rem < width <= 26rem) {
+  #main-content .ed-ending:is(:lang(de),:lang(it)) .ed-article-nav:has(> a:nth-child(3)) > :is(.ed-prev,.ed-next) {
+    padding-inline: max(2px, calc((100% - 6.7em) / 2));
+  }
+}
+@container journal-ending (15rem < width <= 20.5rem) {
+  #main-content .ed-ending:lang(en) .ed-article-nav:has(> a:nth-child(3)) > :is(.ed-prev,.ed-next) {
+    padding-inline: max(2px, calc((100% - 5.2em) / 2));
+  }
+}
+@container journal-ending (max-width:20.5rem) {
+  #main-content .ed-ending .ed-car-content {padding-inline:.5rem;}
+  #main-content .ed-ending .ed-car h3 {font-size:1.07rem;}
+  #main-content .ed-ending [data-car-controls] .ed-car-content > .ed-car-price {font-size:.79rem;}
+  #main-content .ed-ending .ed-article-nav > a {gap:3px;padding-inline:2px;}
+}
+
+/* At large text sizes a phone can offer less than 15rem of inline space. */
+@container journal-ending (max-width:15rem) {
+  #main-content .ed-ending .ed-article-nav {
+    grid-auto-flow: row;
+    grid-auto-rows: 1fr;
+  }
+  #main-content .ed-ending .ed-article-nav a + a {
+    background-position: center top;
+    background-size: 52% 1px;
+  }
+}
+
+/* Two model links share the rail's editorial typography and hairline dividers. */
+#main-content .ed-rail .ed-models {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: .9rem 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--ed-rule);
+  background: transparent;
+}
+#main-content .ed-rail .ed-models > .ed-models-title {
+  grid-column: 1 / -1;
+  margin: 0 0 .3rem;
+  padding: 0;
+  color: #e7dcc6;
+  font: 550 .76rem/1.4 Inter,Arial,sans-serif;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  border: 0;
+}
+#main-content .ed-rail .ed-models > a {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0,1fr) .45rem;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: .43rem .23rem .43rem 0;
+  color: #f3f1ee;
+  font: 550 1.2rem/1.12 'Cormorant Garamond',Georgia,serif;
+  letter-spacing: -.016em;
+  text-decoration: none;
+  background: transparent;
+}
+#main-content .ed-rail .ed-models > a + a { border-block-start: 1px solid var(--ed-rule); }
+#main-content .ed-rail .ed-models img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 2px;
+  margin: 0;
+}
+#main-content .ed-rail .ed-models > a::after {
+  content: "";
+  justify-self: end;
+  width: .3rem;
+  height: .3rem;
+  margin-inline-end: .1rem;
+  border: solid var(--ed-muted);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+#main-content .ed-rail .ed-models > a:is(:hover,:focus-visible) span {
+  color: #e7dcc6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+@media (width < 54rem) {
+  #main-content .ed-rail :is(.ed-sequence,.ed-models) {display: none;}
+}
+@media (forced-colors: active) {
+  #main-content .ed-article-nav > a { border-color: LinkText; }
+  #main-content .ed-article-nav > .ed-prev::before,
+  #main-content .ed-article-nav > .ed-next::after {
+    forced-color-adjust: none;
+    color: LinkText;
+  }
+}
+
+/* Source lists retain their native disclosure behavior without JavaScript. */
+#main-content details.ed-source-disclosure {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 1.4rem 0;
+  border: 0;
+  border-block: 1px solid rgba(226,218,202,.23);
+  border-radius: 0;
+  background: transparent;
+}
+#main-content details.ed-source-disclosure > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  min-height: 46px;
+  padding: .55rem .2rem .55rem 0;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+  color: #e2d9c7;
+  font: 550 .91rem/1.45 Inter,Arial,sans-serif;
+}
+#main-content details.ed-source-disclosure > summary::-webkit-details-marker {display:none;}
+#main-content details.ed-source-disclosure > summary :is(h2,h3,h4) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  /* Older article templates give chapter headings a forced display face. */
+  font: inherit !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#main-content details.ed-source-disclosure > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#main-content details.ed-source-disclosure[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#main-content details.ed-source-disclosure .ed-source-content {
+  margin: 0;
+  padding: .15rem 0 .75rem;
+  border: 0;
+  background: transparent;
+}
+#main-content details.ed-source-disclosure [id] {
+  scroll-margin-block-start: calc(var(--ed-sticky-top, 85px) + .5rem);
+}
+
+/* A route can have up to three map links. Let the actual space in the
+   reading column determine how many sit beside one another. */
+#main-content.jr-feature .routeMapFooter {
+  flex-wrap: wrap;
+}
+#main-content.jr-feature .routeMapFooter:has(.routeMapLink ~ .routeMapLink) {
+  flex-direction: row;
+  align-items: stretch;
+  gap: .6rem .75rem;
+}
+#main-content.jr-feature .routeMapFooter:has(.routeMapLink ~ .routeMapLink) > span {
+  flex: 0 0 100%;
+}
+#main-content.jr-feature .routeMapFooter:has(.routeMapLink ~ .routeMapLink) > .routeMapLink {
+  flex: 1 1 12rem;
+}
+#main-content.jr-feature .routeMapLink {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* A reference list is part of the reading flow. Only the adjacent block
+   supplies the space below a closing disclosure. */
+#main-content.edRoma :is(.ed-reading,.ed-edition-body) > .ed-source-disclosure {
+  margin-block-end: 0;
+}
+@media (width < 54rem) {
+  /* Embedded films inherit page-section padding from the site shell. Give
+     these in-article players the same paragraph-to-heading rhythm as F12. */
+  #main-content.jr-feature .gtFeatureBody .f8VideoSection,
+  #main-content.edF8 .f8Film {
+    padding-block: 0;
+    margin: 1.6rem 0 0;
+  }
+  #main-content.jr-feature .gtFeatureBody .f8VideoSection > h2 {
+    margin-block: 0 .45em;
+  }
+  #main-content.jr-feature .gtFeatureBody .f8VideoSection > :last-child,
+  #main-content.edF8 .f8Film > :last-child {margin-bottom:0;}
+  #main-content.edF8 .f8Notes {
+    margin-top: 1.4rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+  #main-content.edF8 .f8Notes > .ed-source-disclosure {margin-block: 0;}
+  #main-content.jr-feature .gtFeatureBody .gtChapter:has(> .ed-source-disclosure:first-child) {
+    padding-block-start: 0;
+  }
+  #main-content.jr-feature .gtChapter:has(+ .gtChapter > .ed-source-disclosure:first-child) > .photoCta:last-child {
+    margin-block-end: 0;
+  }
+  #main-content.jr-feature .ed-source-disclosure + .ow-cta > h2:first-child {
+    margin-block-start: 0;
+  }
+}
+
+/* The control belongs to the narrow Journal reading layout. */
+.ed-back-to-top {display:none;}
+@media screen and (width < 54rem) {
+  .ed-back-to-top:not([hidden]) {
+    position:fixed;
+    z-index:40;
+    inset-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+    bottom:max(16px, env(safe-area-inset-bottom, 0px));
+    width:max-content;
+    max-width:calc(100% - 2rem);
+    min-height:46px;
+    margin:0 auto;
+    padding:0 15px;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.48rem;
+    appearance:none;
+    border:1px solid #6a6255;
+    border-radius:2rem;
+    background:#19171a;
+    color:#f3ede2;
+    box-shadow:0 3px 12px #0005;
+    font:580 .8rem/1.2 Inter,Arial,sans-serif;
+    cursor:pointer;
+    touch-action:manipulation;
+  }
+  .ed-back-to-top svg {
+    flex:none;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.65;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .ed-back-to-top:focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:3px;
+  }
+  html:is(.loConsentBannerOpen,.loConsentModalOpen,:fullscreen) .ed-back-to-top,
+  body:has(:is(header [aria-expanded="true"], #mobileMenu[data-open="1"], :popover-open,
+               #lightbox.open, #lightbox[aria-hidden="false"], dialog[open], :fullscreen)) .ed-back-to-top {
+    display:none;
+  }
+}

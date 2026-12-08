@@ -1,0 +1,197 @@
+/* Grand Touring — film, photographic and text-led Journal features. */
+@media screen {
+  main.gtSpecial {
+    --gt-display: "Cormorant Garamond", Georgia, serif;
+    --gt-prose: Georgia, "Times New Roman", serif;
+    --gt-ui: Inter, Arial, sans-serif;
+    --gt-surface: rgba(243,241,238,.055);
+    --gt-line: rgba(243,241,238,.14);
+    --gt-ink: #f3f1ee;
+    --gt-muted: rgba(243,241,238,.72);
+    --gt-link: #e7dcc6;
+    --gt-inset: var(--lo-page-gutter, 1.5rem);
+    --gt-gap: clamp(25px,3.4vw,54px);
+    --gt-width:var(--max,1120px);
+    --gt-column: minmax(0,.8fr) minmax(0,1.45fr);
+    color: var(--gt-ink);
+  }
+  main.gtSpecial:is(.gtWedding,.gtSignature) {
+    max-width: var(--gt-width); width:100%; box-sizing:border-box; margin-inline:auto; padding-inline:var(--gt-inset);
+  }
+  main.gtSpecial:is(.gtWedding,.gtSignature) {padding-block:clamp(25px,3vw,47px) clamp(46px,6vw,90px)}
+  main.gtSpecial p:not([class]), main.gtSpecial .gtProse li:not([class]), main.gtSpecial .gtGuideDeck,
+  main.gtSpecial :is(.vaDeck,.watchLead,.wg-deck,.subtitle) {
+    font:400 clamp(18px,1.36vw,21px)/1.65 var(--gt-prose);color:rgba(243,241,238,.92);
+  }
+  main.gtSpecial :is(.gtProse,.vaIntro,.phVideoCopy,.phCopy,.watchCard,.vaArticleBody,.gtWeddingLead) p:not([class]),
+  main.gtSpecial .gtGuideDeck {max-width:65ch;margin:0 0 1em}
+  main.gtSpecial :is(.gtChapter,.gtOpening,.gtWeddingHero,.gtSignatureCover,.gtProse),
+  main.gtSpecial :is(.gtOpening,.gtChapter,.gtWeddingHero)>* {min-width:0}
+  main.gtSpecial :is(.gtOpening,.gtWeddingLead) h1 {
+    font:500 clamp(46px,5.6vw,85px)/.99 var(--gt-display);letter-spacing:-.043em;
+    margin:0;max-width:23ch;text-align:left;text-wrap:balance;color:var(--gt-ink);overflow-wrap:break-word;
+  }
+  main.gtSpecial .gtSubtitle {display:block;font-style:italic;font-size:.69em;letter-spacing:-.027em;line-height:1.03;margin-top:.16em}
+  main.gtSpecial h2 {font:500 clamp(36px,3.6vw,55px)/1.035 var(--gt-display);letter-spacing:-.035em;text-wrap:balance;color:var(--gt-ink)}
+  main.gtSpecial h3 {font:550 clamp(25px,2.1vw,33px)/1.14 var(--gt-display);letter-spacing:-.015em}
+  main.gtSpecial :is(.eyebrow,.vaKicker,.phKicker) {font:550 11px/1.45 var(--gt-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gt-link);margin:0 0 12px}
+  main.gtSpecial :is(.articleDates,.wg-dates,.articleMeta,.vaMeta,.phVideoNote,.vaVideoNote,.wg-caption,figcaption) {font:400 13px/1.55 var(--gt-ui);color:var(--gt-muted)}
+  main.gtSpecial figcaption {padding:8px 0 0;margin:0;max-width:100%;text-align:left}
+  main.gtSpecial p a:not(.btn),main.gtSpecial .gtProse li a,main.gtSpecial .tocList a {color:var(--gt-link);text-underline-offset:.17em}
+  main.gtSpecial :focus-visible {outline:2px solid var(--gt-link);outline-offset:3px}
+  main.gtSpecial :is(.gtOpening,.gtWeddingHero){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);column-gap:var(--gt-gap);align-content:start;align-items:start}
+  main.gtSpecial .gtOpening > * {grid-column:1}
+  main.gtSpecial .gtOpening > :is(.vaDeck,.watchLead,.wg-deck,.subtitle,.gtGuideDeck) {grid-column:2;grid-row:1 / span 4;align-self:center;max-width:53ch;margin:0}
+  main.gtSpecial .gtOpening .gtHeadline {grid-column:1}
+  main.gtSpecial .gtOpening> :is(.articleDates,.articleMeta) {margin:13px 0 0}
+  main.gtSpecial .gtOpening> .articleMeta {font-size:13px}
+  main.gtSpecial .gtChapter,
+  main.gtWedding.gtSpecial>section[id] {display:grid;grid-template-columns:var(--gt-column);gap:var(--gt-gap);align-items:start;border-top:1px solid var(--gt-line);margin:0;padding-block:clamp(30px,3.5vw,55px)}
+  main.gtSpecial :is(.gtChapter,section[id])>h2 {margin:0}
+  main.gtSpecial .gtProse {max-width:68ch}
+  main.gtSpecial .gtProse>:last-child {margin-bottom:0}
+  main.gtSpecial .gtProse h3 {margin:1.3em 0 .5em}
+  main.gtSpecial .gtProse ul,main.gtSpecial .gtProse ol {max-width:65ch}
+  main.gtSpecial .gtProse>.tableWrap {max-width:100%;overflow-x:auto}
+  main.gtSpecial :is(.vaHero,.watchHero.phVideoSection,.seoHero) {background:transparent;padding-block:clamp(24px,2.9vw,44px) clamp(32px,3.5vw,54px);text-align:left}
+  main.gtSpecial .journalTrail {margin:0 0 22px}
+  main.gtSpecial :is(.gtChapter .gtProse,.gtOpening,.gtWeddingHero) > :is(.journalTrail,.eyebrow,.vaKicker,.phKicker) {align-self:end}
+  main.gtSpecial .gtOpening .vaMeta {margin:13px 0 0;grid-column:1}
+  main.gtSunset .gtOpening .articleDates,main.gtSignature .gtOpening .articleDates {display:none}
+  main.gtProfile .watchIntro .phKicker {justify-content:flex-start;justify-self:start;text-align:left}
+  /* Native video players keep their intrinsic, vertical film format. */
+  main.gtSpecial .vaWatch,main.gtSpecial .watchVideoGrid {border-block:1px solid var(--gt-line);background:var(--gt-surface)}
+  main.gtSpecial .vaWatch {padding-block:clamp(22px,3vw,48px)}
+  main.gtSpecial :is(.vaWatchGrid,.watchVideoGrid) {display:grid;grid-template-columns:minmax(200px,.78fr) minmax(0,1.3fr);gap:var(--gt-gap);align-items:center}
+  main.gtSpecial .watchVideoGrid {margin-top:clamp(22px,3vw,44px);padding:clamp(22px,3vw,48px) var(--gt-inset)}
+  main.gtSpecial :is(.vaVideoFrame,.phVideoColumn) {width:min(100%,380px);max-width:100%;margin:0 auto}
+  main.gtSpecial :is(.phVideoShell,.vaVideoShell) {width:100%;max-width:100%;border-radius:0;border:0;box-shadow:none}
+  main.gtSpecial :is(.vaIntro,.phVideoCopy) {max-width:65ch}
+  main.gtSpecial :is(.vaIntro,.phVideoCopy,.watchSectionHead) h2 {margin:.15em 0 .45em;font-style:italic}
+  main.gtSpecial .vaQuote {border-left:0;border-top:1px solid var(--gt-line);background:transparent;border-radius:0;padding:17px 0 0;margin:1em 0;font:italic 500 clamp(25px,2vw,32px)/1.2 var(--gt-display);color:var(--gt-ink)}
+  main.gtSpecial .vaArticleGrid {grid-template-columns:minmax(0,1.5fr) minmax(190px,.52fr);gap:var(--gt-gap)}
+  main.gtSpecial .vaArticleBody .gtChapter {display:block}
+  main.gtSpecial .vaArticleBody .gtProse {max-width:65ch}
+  main.gtSpecial .vaArticleBody .gtChapter h2 {margin:0 0 .38em}
+  main.gtSpecial :is(.vaSideCard,.watchCard,.vaCtaPanel,.phCta,.vaRelatedCard) {border:0;border-top:1px solid var(--gt-line);background:none;border-radius:0;box-shadow:none}
+  main.gtSpecial :is(.vaSideCard,.watchCard) {padding:18px 0}
+  main.gtSpecial :is(.watchIntro,.watchSectionHead) {margin-inline:0;max-width:none;text-align:left}
+  main.gtSpecial .watchCards {gap:clamp(18px,3vw,48px)}
+  main.gtSpecial .watchCards h3 {margin:0 0 .4em}
+  /* Wedding feature: an authentic portrait opens the story; the second
+     stays with the photographer's checklist and its original caption. */
+  main.gtSpecial .gtWeddingHero {grid-template-columns:minmax(0,1.4fr) minmax(185px,.8fr);align-items:center;padding-block:5px clamp(28px,3.3vw,52px);border-bottom:1px solid var(--gt-line);margin-bottom:24px}
+  main.gtSpecial .gtWeddingHero figure {margin:0;min-width:0;justify-self:end;width:min(100%,350px)}
+  main.gtSpecial .gtWeddingHero figure img,main.gtSpecial .wg-photos img {display:block;width:100%;height:auto;object-fit:contain;border-radius:0;box-shadow:none}
+  main.gtSpecial .gtWeddingHero .wg-deck {margin:18px 0 0;max-width:55ch}
+  main.gtSpecial .gtWeddingHero .wg-dates {margin:13px 0 0}
+  main.gtSpecial.gtWedding>p,main.gtSpecial .seoMain>.container>p,main.gtSpecial .content>p {max-width:65ch;margin:0 0 1em}
+  main.gtSpecial .wg-toc,main.gtSpecial .toc.card {padding:18px 0;margin:22px 0 0;border-block:1px solid var(--gt-line);border-inline:0;border-radius:0;background:transparent}
+  main.gtSpecial .wg-toc ol {list-style-position:outside;padding-left:1.5em;column-gap:2.5em}
+  main.gtSpecial .wg-toc li {font:400 15px/1.55 var(--gt-ui)}
+  main.gtSpecial .wg-photos {display:block;max-width:355px;margin:20px 0}
+  main.gtSpecial .wg-photos figure {margin:0}
+  main.gtSpecial .wg-checks {margin:0 0 14px;gap:0 16px}
+  main.gtSpecial .wg-checks label {font:400 15px/1.6 var(--gt-ui);border:0;border-top:1px solid var(--gt-line);border-radius:0;background:none;padding:9px 0}
+  main.gtSpecial .wg-table {width:100%;font:400 14px/1.5 var(--gt-ui)}
+  main.gtSpecial .wg-table th,main.gtSpecial .wg-table td {padding:10px 6px;line-height:1.5}
+  main.gtSpecial .wg-cta {border-radius:0;background:var(--gt-surface)}
+  /* A wide driving photograph introduces the Signature driving story. */
+  main.gtSpecial .gtSignatureCover {padding-bottom:22px}
+  main.gtSpecial .gtSignatureCover .heroMedia {margin:0 0 28px;padding:0;max-width:none;height:auto}
+  main.gtSpecial .gtSignatureCover .heroImg {width:100%;height:auto;max-height:none;aspect-ratio:3.5;object-fit:cover;object-position:50% 78%;border:0;border-radius:0}
+  main.gtSpecial .tocList {gap:6px 22px}
+  main.gtSpecial .content {width:100%;max-width:none;padding:0;margin:28px 0 0}
+  main.gtSpecial .gtProse figure {margin:18px 0 5px;max-width:100%}
+  main.gtSpecial .gtProse figure img {border:0;border-radius:0;box-shadow:none}
+  main.gtSpecial .seoHero .breadcrumb {margin-bottom:16px}
+  main.gtSpecial .seoMain {padding:0 0 50px}
+  main.gtSpecial .seoMain>.container>p {margin-block:0 30px}
+}
+@media screen and (max-width:800px) {
+  main.gtSpecial {--gt-gap:clamp(20px,4vw,32px)}
+  main.gtSpecial .vaArticleGrid {grid-template-columns:1fr}
+  main.gtSpecial .vaSide {position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.gtSpecial .vaSideCard {overflow-wrap:anywhere}
+}
+@media screen and (max-width:700px) {
+  main.gtSpecial {--gt-inset:var(--lo-page-gutter,1rem);--gt-gap:18px}
+  main.gtSpecial .gtOpening,main.gtSpecial .gtWeddingHero, main.gtSpecial .gtChapter,main.gtSpecial.gtWedding>section[id] {display:block}
+  main.gtSpecial .gtOpening> :is(.vaDeck,.watchLead,.subtitle,.gtGuideDeck) {margin-top:14px;font-size:19px}
+  main.gtSpecial .gtOpening h1,main.gtSpecial .gtWeddingLead h1 {font-size:clamp(43px,10.6vw,58px)}
+  main.gtSpecial .gtOpening>.articleDates {margin-top:9px}
+  main.gtSpecial :is(.gtOpening,.gtWeddingLead) h1,main.gtSpecial h2 {text-wrap:pretty}
+  main.gtSpecial :is(.vaHero,.watchHero.phVideoSection,.seoHero) {padding-block:18px 22px}
+  main.gtSpecial :is(.gtChapter,.gtWeddingHero),main.gtSpecial.gtWedding>section[id] {padding-block:24px}
+  main.gtSpecial :is(.gtChapter,section[id])>h2 {margin:0 0 14px}
+  main.gtSpecial .gtWeddingHero {padding-top:0}
+  main.gtSpecial .gtWeddingHero figure {margin:18px 0 0;justify-self:start;width:min(100%,430px)}
+  main.gtSpecial .gtWeddingHero .wg-deck {margin:12px 0 0}
+  main.gtSpecial .gtSignatureCover {display:flex;flex-direction:column}
+  main.gtSpecial .gtSignatureCover .gtOpening {order:0}
+  main.gtSpecial .gtSignatureCover .heroMedia {order:1;margin:18px 0 0}
+  main.gtSpecial .gtSignatureCover .heroImg {aspect-ratio:1600/702;object-fit:contain}
+  main.gtSpecial .wg-photos {max-width:100%}
+  main.gtSpecial :is(.vaWatchGrid,.watchVideoGrid,.vaArticleGrid) {grid-template-columns:1fr}
+  main.gtSpecial .watchVideoGrid {background:transparent;padding-inline:0;margin-top:20px}
+  main.gtSpecial .vaWatchGrid,main.gtSpecial .watchVideoGrid {gap:26px}
+  main.gtSpecial .vaIntro,main.gtSpecial .phVideoCopy {width:100%}
+  main.gtSpecial .vaSide {grid-template-columns:1fr}
+  main.gtSpecial .journalTrail {margin-bottom:14px}
+}
+
+
+/* Text and photographs share a compositional unit. Photography remains
+   at its original proportions and every credit inherits its figure's width. */
+@media screen {
+  main.gtSpecial .gtProse figure img {display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+  main.gtSpecial figure figcaption {width:100%;max-width:none;margin-inline:0;text-align:left}
+  main.gtSpecial .gtProse figure.signaturePanorama {width:min(100%,535px)}
+  main.gtSpecial .gtSignatureCover .heroImg {display:block}
+}
+@media screen and (min-width:701px) {
+  main.gtSpecial .gtOpening h1,main.gtSpecial .gtWeddingLead h1 {font-size:clamp(44px,4.6vw,68px)}
+  main.gtSpecial h2 {font-size:clamp(34px,3.1vw,46px)}
+  main.gtSpecial .gtPhotoChapter h3,main.gtSpecial .gtProse h3 {font-size:clamp(24px,2vw,31px)}
+  main.gtSpecial .gtSignatureCover .heroImg {aspect-ratio:2.65;object-position:50% 75%}
+  main.gtSpecial .watchVideoGrid {padding-inline:0;background:transparent}
+  main.gtSpecial :is(.vaVideoFrame,.phVideoColumn) {margin-inline:0}
+  main.gtSpecial :is(.vaWatchGrid,.watchVideoGrid) {grid-template-columns:minmax(200px,.72fr) minmax(0,1fr);gap:clamp(25px,4.3vw,68px)}
+  main.gtSpecial .gtChapter, main.gtSpecial.gtWedding>section[id] {
+    display:block;margin-inline:auto;max-width:68ch;font-family:var(--gt-prose);font-size:19px;
+    padding-block:clamp(27px,2.6vw,38px);
+  }
+  main.gtSpecial .gtChapter>h2, main.gtSpecial.gtWedding>section[id]>h2 {margin:0 0 .46em}
+  main.gtSpecial .gtProse {max-width:none}
+  main.gtSpecial .vaArticleBody .gtChapter {margin-inline:0;max-width:100%}
+  main.gtSpecial .gtWeddingHero {column-gap:clamp(28px,4.1vw,66px)}
+  main.gtSpecial.gtWedding>p {margin-inline:auto;max-width:68ch;font-size:19px}
+  main.gtSpecial.gtWedding>section[id]:has(table),
+  main.gtSpecial.gtWedding>section[id]:has(.wg-checks) {max-width:none}
+  main.gtSpecial.gtWedding>section[id]:has(table) .gtProse>p,
+  main.gtSpecial.gtWedding>section[id]:has(.wg-checks) .gtProse>p {max-width:68ch}
+}
+@media screen and (min-width:901px) {
+  main.gtSpecial.gtSignature .gtChapter:has(figure:not(.signaturePanorama)),
+  main.gtSpecial.gtWedding > section.gtPhotoChapter {
+    display:grid;grid-template-columns: minmax(0,1fr) minmax(0,.92fr);
+    gap:0 clamp(28px,4vw,64px);align-items:start;align-content:start;max-width:none;
+  }
+  main.gtSpecial.gtSignature .gtChapter:has(figure:not(.signaturePanorama))>.gtProse,
+  main.gtSpecial.gtWedding > section.gtPhotoChapter>.gtProse {display:contents}
+  main.gtSpecial.gtSignature .gtChapter:has(figure:not(.signaturePanorama)) :is(h2,.gtProse>p),
+  main.gtSpecial.gtWedding > section.gtPhotoChapter :is(h2,.gtProse>p,.gtProse>h3,.gtProse>ol) {grid-column:1}
+  main.gtSpecial.gtSignature .gtChapter:has(figure:not(.signaturePanorama)) .gtProse>figure,
+  main.gtSpecial.gtWedding > section.gtPhotoChapter .wg-photos {grid-column:2;grid-row:1 / span 3;margin:0;max-width:100%}
+  main.gtSpecial.gtWedding > section.gtPhotoChapter .wg-photos {grid-row:1 / span 5;width:min(100%,375px);justify-self:end}
+  main.gtSpecial.gtWedding > section.gtPhotoChapter .gtProse>h3 {margin-top:0}
+  main.gtSpecial.gtGuide .seoMain>.container {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,62px);
+  }
+  main.gtSpecial.gtGuide .seoMain>.container>p {grid-column:1/-1;margin:0 auto 32px;max-width:68ch;font-size:19px}
+  main.gtSpecial.gtGuide .gtChapter {width:100%;margin:0;max-width:none}
+  main.gtSpecial.gtGuide .gtChapter:last-child:nth-child(even) {grid-column:1/-1}
+}
+@media screen and (max-width:375px) {
+  main.gtSpecial .container {padding-inline:var(--lo-page-gutter,10px)}
+}

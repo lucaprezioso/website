@@ -77,3 +77,12 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+.journalPhotoCredits summary {
+  width: fit-content;
+  padding-block: .4rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.journalPhotoCredits p { margin: .4rem 0; }
+.journalPhotoCredits [id] { scroll-margin-top: 6rem; }

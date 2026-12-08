@@ -1,0 +1,112 @@
+/* Isolated Roma reading design. The article interior uses the masthead gutters. */
+#main-content.edRoma {
+  --ed-ink:#f3f1ee; --ed-copy:#dedcd8; --ed-muted:#b5b0aa; --ed-accent:#e7dcc6;
+  --ed-rule:rgba(231,220,198,.19); --ed-measure:42rem;
+}
+#main-content.edRoma .ed-container {
+  box-sizing:border-box; width:100%; max-width:var(--max,1120px);
+  margin-inline:auto; padding-inline:var(--lo-page-gutter,1.5rem);
+}
+#main-content.edRoma .ed-cover {padding-top:clamp(.25rem,.7vw,.6rem)}
+#main-content.edRoma .edStoryMeta {
+  font:500 .76rem/1.55 var(--gt-ui);
+  letter-spacing:.015em; color:var(--ed-muted);
+  padding:0; overflow-wrap:break-word;
+}
+#main-content.edRoma .edStoryMeta {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.12em;overflow:clip}
+#main-content.edRoma .edStoryMeta .edMetaItem {position:relative}
+#main-content.edRoma .edStoryMeta .edMetaDot {position:absolute;inset-inline-start:-.73em}
+#main-content.edRoma .edStoryMeta {margin:clamp(12px,1.1vw,17px) 0 clamp(20px,1.9vw,30px)}
+#main-content.edRoma .ed-cover h1 {
+  font:500 clamp(3.05rem,5.5vw,5.25rem)/.98 var(--gt-display);
+  letter-spacing:-.047em;text-wrap:balance; color:var(--ed-ink);
+  padding:0; margin:clamp(22px,2.2vw,36px) 0 0;
+}
+#main-content.edRoma .ed-cover h1 span {display:block}
+#main-content.edRoma .ed-cover .gtSub {
+  margin-top:.17em; max-width:100%; color:var(--ed-ink);
+  font:italic 500 clamp(1.85rem,2.68vw,2.7rem)/1.08 var(--gt-display);
+  letter-spacing:-.026em;
+}
+#main-content.edRoma .ed-plate {
+  display:grid; gap:clamp(.8rem,1.45vw,1.35rem); align-items:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#main-content.edRoma .ed-cover-pair {grid-template-columns:minmax(0,1fr) minmax(0,1.011fr)}
+#main-content.edRoma .ed-roofs {grid-template-columns:minmax(0,1fr) minmax(0,1.178fr)}
+#main-content.edRoma .ed-plate figure {
+  margin:0; padding:0; width:auto; max-width:100%; min-width:0; border:none;
+  background:transparent; box-shadow:none; border-radius:0; overflow:visible;
+}
+#main-content.edRoma .ed-plate figure img {
+  display:block; width:100%; height:auto; max-height:none; border-radius:0; object-fit:contain;
+  aspect-ratio:1280/853; border:none; background:none; margin:0;
+}
+#main-content.edRoma .ed-cover-pair figure:nth-child(2) img {aspect-ratio:1280/844}
+#main-content.edRoma .ed-roofs figure:nth-child(2) img {aspect-ratio:1280/724}
+#main-content.edRoma .ed-plate figcaption {
+  margin:0; padding:.62rem 0 0; font:400 .77rem/1.45 var(--gt-ui); letter-spacing:0;
+  color:var(--ed-muted); background:none; text-align:start; border:none;
+}
+#main-content.edRoma .ed-plate figcaption strong {font-weight:600; color:var(--ed-ink)}
+#main-content.edRoma .ed-plate figcaption small {font-size:.71rem; line-height:1.4}
+#main-content.edRoma .ed-edition-body {
+  margin-block-start:clamp(2.1rem,3.2vw,3.5rem);
+  margin-block-end:clamp(3rem,4.5vw,5rem);
+  display:block;
+}
+#main-content.edRoma .ed-reading, #main-content.edRoma .ed-terminal, #main-content.edRoma .ed-rail-track {
+  min-width:0;
+}
+#main-content.edRoma .ed-reading {width:100%;margin:0}
+#main-content.edRoma .ed-contents {
+  border-block:1px solid var(--ed-rule); margin:0 0 clamp(22px,2.2vw,32px);
+  color:var(--ed-ink);font:550 .78rem/1.45 var(--gt-ui);
+}
+#main-content.edRoma .ed-contents summary {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  cursor:pointer; list-style:none; min-height:45px;
+}
+#main-content.edRoma .ed-contents summary::-webkit-details-marker {display:none}
+#main-content.edRoma .ed-contents summary::after {
+  content:""; flex:0 0 6px; height:6px; margin-inline-end:.2rem;
+  border:solid var(--ed-accent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);
+}
+#main-content.edRoma .ed-contents[open] summary::after {transform:rotate(225deg)}
+#main-content.edRoma .ed-jumps {display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1.4rem; padding-bottom:.65rem}
+#main-content.edRoma .ed-jumps a {display:inline-flex;align-items:center; min-height:38px; color:var(--ed-accent); text-decoration:underline; text-underline-offset:.25em}
+#main-content.edRoma .ed-reading p, #main-content.edRoma .ed-terminal .ed-verdict > p {
+  color:var(--ed-copy); font:400 clamp(1.125rem,1.32vw,1.22rem)/1.62 var(--gt-body);
+  margin:0 0 .91em; max-width:none;
+}
+#main-content.edRoma .ed-reading p:last-child {margin-bottom:0}
+#main-content.edRoma .ed-intro .ed-first-paragraph {
+  font:400 clamp(1.22rem,1.55vw,1.47rem)/1.54 var(--gt-body); color:var(--ed-ink);
+}
+#main-content.edRoma .ed-chapter {margin:clamp(2.25rem,3.55vw,3.65rem) 0 0; padding:0; border:0; background:transparent}
+#main-content.edRoma .ed-chapter > h2 {
+  font:500 clamp(2.3rem,3.25vw,3.35rem)/1.03 var(--gt-display);
+  color:var(--ed-ink);letter-spacing:-.037em;text-wrap:pretty;
+  max-width:none; margin:0 0 .47em;
+}
+#main-content.edRoma .ed-reading .ed-wheels, #main-content.edRoma .ed-reading .ed-roofs {margin:1.4rem 0 1.75rem}
+#main-content.edRoma .ed-reading .ed-roofs {margin-bottom:0}
+#main-content.edRoma .ed-terminal {
+  margin:clamp(2.65rem,3.8vw,4.4rem) 0 0;
+  padding-top:clamp(1.8rem,2.4vw,2.8rem);
+  border-top:1px solid var(--ed-rule);
+}
+#main-content.edRoma .ed-terminal > section:first-child {margin-top:0}
+#main-content.edRoma .ed-databody {container-type:inline-size;min-width:0}
+#main-content.edRoma .ed-data .comparisonNote {max-width:var(--ed-measure)}
+#main-content.edRoma .ed-terminal .ed-verdict {width:min(100%,var(--ed-measure))}
+#main-content.edRoma .ed-rail-track {margin-top:2.2rem;align-self:stretch}
+@media (max-width:600px) {
+  #main-content.edRoma .ed-cover h1 {font-size:clamp(2.65rem,10.7vw,3.8rem);line-height:1.005;text-wrap:pretty;margin:20px 0 0}
+  #main-content.edRoma .ed-cover .gtSub {font-size:clamp(1.67rem,6.35vw,2.3rem);line-height:1.07; margin-top:.22em}
+  #main-content.edRoma .ed-plate {grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  #main-content.edRoma .ed-edition-body {margin-top:1.7rem}
+  #main-content.edRoma .ed-plate figcaption {font-size:.8rem}
+  #main-content.edRoma .ed-chapter {margin-top:2.2rem}
+  #main-content.edRoma .ed-chapter > h2 {font-size:clamp(2.1rem,8.4vw,2.75rem);text-wrap:pretty}
+}

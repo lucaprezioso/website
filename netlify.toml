@@ -1,2 +1,2 @@
 [build]
-  command = "python3 scripts/build-model-prices.py && python3 scripts/build-reviews.py && python3 scripts/check-campaign-template.py"
+  command = "python3 scripts/build-model-prices.py && python3 scripts/build-reviews.py && python3 scripts/check-campaign-template.py && python3 scripts/check-journal-routes.py"

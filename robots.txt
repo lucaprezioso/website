@@ -1,7 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /media/portofino-roma/roma-coupe-profile-480.webp
+Disallow: /media/portofino-california-t/california-t-profile-480.webp
 
 User-agent: Googlebot-Image
+Disallow: /media/portofino-roma/roma-coupe-profile-480.webp
+Disallow: /media/portofino-california-t/california-t-profile-480.webp
 Disallow: /media/homepage-poster-vertical.jpg
 Disallow: /media/homepage-poster-vertical.webp
 Disallow: /media/homepage-poster.jpg

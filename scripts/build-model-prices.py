@@ -476,8 +476,33 @@ def sync_ranges(node, canonical):
         for child in node.values():
             sync_ranges(child, canonical)
 
+# Journal cards quote the entry offer on both phone and desktop.
+journal_entries = {model: min(rates, key=lambda p: p["price"]) for model, rates in catalogues.items()}
+journal_field = re.compile(
+    r'(<span\b[^>]*\bdata-journal-(?P<field>from|terms)="(?P<model>458|portofino)"[^>]*>)[^<]*(</span>)'
+)
+
+def journal_offers(source, lang):
+    def field_value(match):
+        entry = journal_entries[match["model"]]
+        if match["field"] == "from":
+            value = CITY_CARD_COPY[lang]["from"] + " " + regional_amount(entry["price"], lang)
+        else:
+            distance = regional_distance(entry, lang)
+            if lang == "de" and entry["km"] == "Unlimited":
+                distance = "ohne Kilometerlimit"
+            value = regional_duration(entry, lang) + " · " + distance
+        return match[1] + escape(value) + "</span>"
+    return journal_field.sub(field_value, source)
+
 for path in ROOT.rglob("*.html"):
     source = path.read_text()
+    if "data-journal-from=" in source:
+        lang = re.search(r'<html\b[^>]*\blang="([^"-]+)', source)[1]
+        updated = journal_offers(source, lang)
+        if updated != source:
+            path.write_text(updated)
+            source = updated
     if "priceRange" not in source and "AggregateOffer" not in source:
         continue
     canonical_tag = re.search(r'<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]+)"', source)

@@ -1,0 +1,273 @@
+/* Grand Touring. The header supplies the page width and gutter. The text measure
+   and the dimensions of each photograph determine the composition inside it. */
+main.gtFeature {
+  --gt-display:"Cormorant Garamond",Georgia,serif;
+  --gt-read:Georgia,"Times New Roman",serif;
+  --gt-sans:"Inter",Arial,sans-serif;
+  --gt-line:rgba(243,241,238,.18);
+  --gt-ink:#f3f1ee; --gt-copy:#e1dfdc; --gt-sub:#bdb9b2; --gt-link:#e7dcc6;
+  --gt-reading:41.5rem; --gt-space:clamp(28px,4vw,60px);
+  color:var(--gt-ink);
+}
+main.gtFeature > .hero {padding:0;margin:0;border:0;min-height:0}
+main.gtFeature .hero > .articleWrap {
+  box-sizing:border-box;width:100%;max-width:var(--max,1120px);margin-inline:auto;
+  padding:clamp(18px,2.1vw,32px) var(--lo-page-gutter,1.5rem) clamp(40px,5vw,72px);
+}
+main.gtFeature .journalTrail {margin:0 0 12px}
+main.gtFeature .gtFeatureHero {display:flex;flex-direction:column}
+main.gtFeature .gtBand {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:5px 18px;padding:0 0 12px;border-bottom:1px solid var(--gt-line);color:var(--gt-sub);
+}
+main.gtFeature .gtBand :is(.eyebrow,.articleDates) {margin:0;padding:0;font:500 11px/1.5 var(--gt-sans);letter-spacing:.095em}
+main.gtFeature .gtBand .articleDates {letter-spacing:.035em;text-align:right}
+main.gtFeature .gtOpener {
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;
+  gap:var(--gt-space);padding:clamp(25px,3vw,42px) 0;border-bottom:1px solid var(--gt-line);
+}
+main.gtFeature .gtOpener .heroTitle {
+  max-width:none;padding:0;margin:0;color:var(--gt-ink);background:none;
+  font:500 clamp(43px,4.2vw,65px)/1.015 var(--gt-display);letter-spacing:-.036em;text-wrap:balance;overflow-wrap:break-word;
+}
+main.gtFeature .gtOpener .gtSubtitle {
+  display:block;margin-top:.08em;color:inherit;-webkit-text-fill-color:currentColor;background:none;
+  font:italic 500 .72em/1.09 var(--gt-display);letter-spacing:-.028em;
+}
+main.gtFeature .gtDeck {
+  max-width:51ch;margin:0;padding:0;font:400 clamp(18px,1.46vw,21px)/1.5 var(--gt-read);color:var(--gt-copy);
+}
+main.gtFeature .gtSingleHero {
+  display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);align-items:center;
+  column-gap:clamp(26px,3.4vw,52px);border-bottom:1px solid var(--gt-line);padding-bottom:clamp(24px,2.6vw,38px);
+}
+main.gtFeature .gtSingleHero .gtBand {grid-column:1/-1;margin-bottom:clamp(22px,2.5vw,36px)}
+main.gtFeature .gtSingleHero .gtOpener {display:block;border:0;padding:0}
+main.gtFeature .gtSingleHero .gtDeck {margin-top:1em;font-size:clamp(18px,1.36vw,20px)}
+main.gtFeature .gtCover :is(figure,picture,.comparisonImage,.detailImage) {min-width:0}
+main.gtFeature .gtCover > div:not(.gtPhotoPair) {margin:0!important}
+main.gtFeature .gtCover picture {display:block}
+main.gtFeature .gtCover img {display:block;width:100%;height:auto;border:0;border-radius:0}
+main.gtFeature .gtDiptych {padding-top:20px}
+main.gtFeature .gtDiptych :is(.gtPhotoPair,.comparisonGrid,.comparisonPairGrid) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);
+}
+main.gtFeature .gtDiptych figure,main.gtFeature .gtDiptych .comparisonPair {
+  padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+main.gtFeature .gtDiptych .comparisonPair > h2 {margin:0 0 12px;font:500 14px/1.45 var(--gt-sans);color:var(--gt-copy);letter-spacing:0}
+main.gtFeature .gtDiptych .comparisonModel {font:500 11px/1.4 var(--gt-sans);letter-spacing:.075em;color:var(--gt-sub);margin:0 0 6px}
+
+main.gtFeature .gtFeatureBody {width:100%;max-width:none;margin:0;padding:0;min-width:0}
+main.gtFeature .gtFeatureBody :is(h2,h3,h4) {overflow-wrap:break-word;text-wrap:balance;color:var(--gt-ink)}
+main.gtFeature .gtFeatureBody h2 {font:500 clamp(34px,3.05vw,46px)/1.06 var(--gt-display);letter-spacing:-.031em}
+main.gtFeature .gtFeatureBody h3 {font:500 clamp(26px,2.14vw,33px)/1.12 var(--gt-display);letter-spacing:-.02em}
+main.gtFeature .gtFeatureBody :is(p,ul,ol,blockquote) {overflow-wrap:break-word}
+main.gtFeature .gtFeatureBody > p,main.gtFeature .gtLeadText > p,
+main.gtFeature .gtReading > :is(p,ul,ol,blockquote),main.gtFeature .gtFeatureBody :is(.storyIntro,.f12Engine) p {
+  color:var(--gt-copy);font:400 clamp(18px,1.32vw,19px)/1.65 var(--gt-read);
+  margin:0 0 1em;max-width:none;
+}
+main.gtFeature .gtFeatureBody > p {width:min(100%,var(--gt-reading));margin:1em auto}
+main.gtFeature .gtFeatureBody > p:first-child {margin-top:clamp(25px,2.8vw,42px)}
+main.gtFeature .gtFeatureBody .gtChapter {
+  display:block;margin:0;padding:clamp(30px,3.8vw,55px) 0;border:0;min-width:0;
+}
+main.gtFeature .gtChapter :is(.gtReading,.gtChapterText) {min-width:0}
+main.gtFeature .gtChapter > :is(h2,.gtReading,.gtChapterText) {width:min(100%,var(--gt-reading));margin:0 auto}
+main.gtFeature .gtChapter > h2 {margin-bottom:.48em}
+main.gtFeature .gtChapter > h2 + :not(.gtReading) {margin-top:1.2rem}
+main.gtFeature .gtChapter > .gtReading ~ .gtReading {margin-top:1.4rem}
+main.gtFeature .gtReading > :last-child,main.gtFeature .gtLeadText > :last-child {margin-bottom:0}
+main.gtFeature .gtChapter + .gtChapter:not(.gtPhotoChapter) {padding-top:clamp(14px,2.2vw,32px)}
+main.gtFeature .gtFeatureBody .gtPhotoChapter {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:center;
+  gap:22px var(--gt-space);border-block-start:1px solid var(--gt-line);
+}
+main.gtFeature .gtPhotoChapter > .gtChapterText {grid-column:1;width:100%;margin:0}
+main.gtFeature .gtChapterText > h2 {margin:0 0 .4em}
+main.gtFeature .gtPhotoChapter > figure.gtPlate {grid-column:2}
+main.gtFeature .gtPhotoChapter > :nth-child(n+3) {grid-column:1/-1}
+main.gtFeature .gtChapter > :is(.tableWrap,.scenicTableWrap) {width:100%;max-width:100%;overflow-x:auto}
+main.gtFeature .gtChapter table {font-family:var(--gt-sans)}
+main.gtFeature .gtChapter :where(img,video,iframe,svg) {max-width:100%}
+main.gtFeature .gtFeatureBody .journalFilm {width:min(100%,850px);margin-inline:auto}
+main.gtFeature .gtFeatureBody a:not(.btn),main.gtFeature .gtDeck a,main.gtFeature figcaption a {color:var(--gt-link);text-underline-offset:.17em}
+main.gtFeature :focus-visible {outline-color:var(--gt-link)}
+/* Portraits and small plates keep their own measure. The source cap sits on the
+   figure so typography, credit, image and keyboard link share a single edge. */
+main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate {
+  box-sizing:border-box;display:block;max-width:100%;min-width:0;align-self:start;
+  width:min(100%,var(--gt-plate-limit,100%));margin:0 auto;padding:0;border:0;border-radius:0;
+  background:none;box-shadow:none;
+}
+main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate :is(picture,.detailImage),
+main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate > a:has(img) {
+  box-sizing:border-box;display:block;height:auto;width:100%;max-width:none;max-height:none;
+  aspect-ratio:auto;margin:0;padding:0;border:0;border-radius:0;background:none;
+}
+main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate img {
+  display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;
+  aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;margin:0;padding:0;background:none;
+}
+main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate figcaption {
+  display:block;box-sizing:border-box;max-width:none;width:100%;margin:0;padding:8px 0 0;
+  text-align:start;font:400 13px/1.48 var(--gt-sans);letter-spacing:normal;
+  background:none;border:0;color:var(--gt-sub);opacity:1;
+}
+main.gtFeature .gtChapter:not(.gtPhotoChapter) > figure.gtPlate,
+main.gtFeature .gtChapter > :is(.comparisonPair,.swissPair,.detailPair,.careGrid,.countryPhoto,.scenicPhoto) {
+  margin-block:clamp(18px,2.0vw,30px);
+}
+main.gtFeature .gtChapter > .gtReading ~ figure.gtPlate,
+main.gtFeature .gtChapter > figure.gtPlate + .gtReading {margin-block-start:clamp(18px,2vw,30px)}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .gtPhotoChapter > figure.gtPlate {
+  margin-block:0;align-self:start;justify-self:end;margin-inline:auto 0;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .gtPhotoChapter > figure.gtTallPlate {
+  justify-self:center;margin-inline:auto;
+}
+main.gtFeature .gtFeatureBody .f12Engine figure.gtPlate {width:min(100%,var(--gt-source-width));justify-self:center}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .gtPlate.gtDiagram {width:min(100%,var(--gt-source-width))}
+main.gtFeature .gtPlate .comparisonCaption {margin:0;font:inherit;color:inherit}
+main.gtFeature .gtPlate .comparisonCredit {display:block;margin-top:3px;font-size:12px}
+/* Covers and comparison crops preserve the car in the centre of the portrait
+   source, or follow the picture's own responsive art direction. */
+main.gtFeature .gtSingleHero .gtCover .gtPlate {width:min(100%,var(--gt-source-width));margin:0 auto}
+main.gtFeature .gtSingleHero .gtCover > div > .heroImg {max-height:430px;width:auto;max-width:100%;margin-inline:auto}
+main.gtFeature .gtFeatureHero .gtDiptych .gtPlate {width:100%}
+main.gtFeature .gtFeatureHero .gtDiptych .gtPlate :is(.comparisonImage,picture) {
+  padding:0;border:0;border-radius:0;height:auto;aspect-ratio:auto;
+}
+main.gtFeature .gtFeatureHero .gtDiptych .gtPlate img {width:100%;height:auto;aspect-ratio:1.63;object-fit:cover;border-radius:0}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonImage:not(img) {
+  padding:0;border:0;border-radius:0;max-width:100%;height:auto;aspect-ratio:auto;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonPair figure.gtPlate {width:100%}
+/* Keep the original framing of deliberately matched comparison studies. */
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonPair--landscape .gtPlate img,
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonPair--front .gtPlate img {
+  aspect-ratio:1.58;object-fit:cover;
+}
+main.gtFeature .gtLeadSpread {
+  display:grid;grid-template-columns:minmax(0,1.85fr) minmax(10.5rem,.68fr);
+  align-items:start;column-gap:clamp(32px,6.4vw,96px);
+  margin:clamp(30px,3vw,48px) 0 clamp(12px,1.8vw,26px);
+}
+main.gtFeature .gtLeadText {max-width:var(--gt-reading)}
+main.gtFeature .gtLeadIndex {min-width:0;padding:0;border-top:1px solid var(--gt-line)}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .gtLeadIndex nav {
+  display:flex;align-items:start;flex-direction:column;gap:.4em;margin:0;
+  padding:14px 0 0;background:none;border:0;border-radius:0;box-shadow:none;
+  font:500 14px/1.5 var(--gt-sans);
+}
+main.gtFeature .gtLeadIndex nav[aria-label]:not(:has(strong))::before {
+  content:attr(aria-label);margin:0 0 4px;color:var(--gt-sub);font-size:11px;
+  font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+}
+main.gtFeature .gtLeadIndex nav a {max-width:100%;overflow-wrap:break-word}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .gtLeadIndex .comparisonNote {
+  color:var(--gt-sub);font:400 13px/1.55 var(--gt-sans);margin:0;
+  padding:12px 0 14px;border-bottom:1px solid var(--gt-line);
+}
+main.gtFeature .gtRanking .gtRankNumber {
+  color:var(--gt-sub);font-weight:400;font-style:italic;font-variant-numeric:lining-nums;font-size:.85em;
+}
+main.gtFeature .gtRanking > .gtChapter:not(.gtPhotoChapter) {
+  width:min(100%,var(--gt-reading));margin-inline:auto;padding:clamp(24px,2.4vw,38px) 0;
+  border-top:1px solid var(--gt-line);
+}
+main.gtFeature .gtRanking .gtChapter h2 {font-size:clamp(32px,2.8vw,43px)}
+@media(max-width:760px) {
+  main.gtFeature .hero > .articleWrap {padding-top:17px;padding-bottom:38px}
+  main.gtFeature .gtFeatureHero,main.gtFeature .gtSingleHero {display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  main.gtFeature .gtFeatureHero .gtBand {grid-row:1;align-items:start;margin-bottom:0}
+  main.gtFeature .gtBand :is(.eyebrow,.articleDates) {font-size:10px}
+  main.gtFeature .gtBand .articleDates {text-align:left}
+  main.gtFeature .gtFeatureHero .gtOpener {display:contents}
+  main.gtFeature .gtOpener .heroTitle {grid-row:2;padding:19px 0 17px;font-size:clamp(40px,8.95vw,57px);text-wrap:pretty}
+  main.gtFeature .gtOpener .gtSubtitle {font-size:.72em}
+  main.gtFeature .gtFeatureHero .gtCover {grid-row:3;padding:0}
+  main.gtFeature .gtFeatureHero .gtDeck {grid-row:4;max-width:none;padding:17px 0 0;margin:0;font-size:18px}
+  main.gtFeature .gtFeatureHero:not(.gtSingleHero) {padding-bottom:22px;border-bottom:1px solid var(--gt-line)}
+  main.gtFeature .gtOpener:only-child {margin-bottom:0}
+  main.gtFeature .gtSingleHero .gtCover > div > .heroImg {max-height:365px}
+  main.gtFeature .gtDiptych :is(.gtPhotoPair,.comparisonGrid,.comparisonPairGrid) {grid-template-columns:1fr;gap:17px}
+  main.gtFeature .gtFeatureBody .gtPhotoChapter {display:block}
+  main.gtFeature .gtPhotoChapter .gtChapterText {width:min(100%,var(--gt-reading));margin-inline:auto}
+  main.gtFeature :is(#articleBody,.gtFeatureBody) .gtPhotoChapter > figure.gtPlate {margin:17px auto 0}
+  main.gtFeature .gtLeadSpread {display:block;margin-top:25px}
+  main.gtFeature .gtLeadIndex {margin-top:20px}
+  main.gtFeature :is(#articleBody,.gtFeatureBody) .gtLeadIndex nav {
+    flex-direction:row;flex-wrap:wrap;gap:7px 15px;padding-block:12px;
+  }
+  main.gtFeature .gtLeadIndex nav::before,main.gtFeature .gtLeadIndex nav strong {flex-basis:100%}
+  main.gtFeature .gtFeatureBody .gtChapter {padding-block:25px}
+  main.gtFeature .gtFeatureBody h2 {font-size:clamp(32px,7.5vw,40px)}
+  main.gtFeature .gtFeatureBody h3 {font-size:27px}
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPlate img[sizes^="auto"] {aspect-ratio:var(--gt-source-ratio)}
+main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPhotoSpread {
+  display:grid;grid-template-columns:var(--gt-photo-columns);gap:clamp(14px,1.6vw,24px);align-items:start;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPhotoSpread figure.gtPlate {
+  width:100%;max-width:var(--gt-source-width);margin-inline:auto;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPhotoSpread .gtPlate .comparisonImage:not(img) {
+  aspect-ratio:auto;height:auto;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPhotoSpread .gtPlate img {width:100%;height:auto;aspect-ratio:var(--gt-frame);object-fit:cover}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonPairGrid .comparisonImage:has(img[style*="position:absolute"]) {
+  position:relative;aspect-ratio:3/2;overflow:hidden;
+}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .comparisonPair--square .comparisonImage:has(img[style*="position:absolute"]) {aspect-ratio:1}
+main.gtFeature .gtRanking .gtRankPair {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gt-space);
+  border-top:1px solid var(--gt-line);padding-block:clamp(26px,3vw,42px);
+}
+main.gtFeature .gtFeatureBody .gtRankPair > .gtChapter {padding:0;margin:0;border:0}
+main.gtFeature .gtRanking > .gtSoloRank:not(.gtPhotoChapter) {margin-inline:0;width:100%}
+main.gtFeature .gtRanking > .gtSoloRank :is(h2,.gtReading) {margin-inline:0}
+@media(max-width:760px) {
+ main.gtFeature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPhotoSpread {grid-template-columns:1fr;gap:18px}
+ main.gtFeature .gtRanking .gtRankPair {display:block;padding:0;border:0}
+ main.gtFeature .gtFeatureBody .gtRankPair > .gtChapter {padding:25px 0;border-top:1px solid var(--gt-line)}
+}
+main.gtFeature :is(#articleBody,.gtFeatureHero) .gtCover.gtKyburg .gtPlate img {aspect-ratio:1.42;object-fit:cover;object-position:50% 52%}
+main.gtFeature :is(#articleBody,.gtFeatureHero) .gtCover .detailWide.gtTallPlate img {aspect-ratio:1.35;object-fit:cover}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .detailsProfile .detailPortrait.gtPlate {width:min(100%,160px)}
+main.gtFeature :is(#articleBody,.gtFeatureBody) .photoReference.gtPlate {width:min(100%,420px)}
+@media(min-width:761px){
+  main.gtFeature :is(#articleBody,.gtFeatureBody) .loGuideGallery:has(> figure:nth-child(3):last-child) {
+    display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,4.5fr));align-items:start;
+  }
+}
+@media(min-width:761px){
+  main.gtFeature :is(#articleBody,.gtFeatureBody) .imgGrid:has(> .imgA + .imgB) {
+    display:grid;grid-template-columns:minmax(0,1.336fr) minmax(0,1.245fr);align-items:start;
+  }
+}
+/* The legacy language selector in this route guide inserts translated figures
+   at runtime. Give them the same typesetting as the static article. */
+main.gtRouteGuide #articleBody > :is(h2,h3) {width:min(100%,var(--gt-reading));margin:1.25em auto .45em}
+main.gtRouteGuide #articleBody > .figure:not(.gtPlate) {
+  display:block;width:min(100%,46rem);padding:0;margin:clamp(20px,3vw,40px) auto;
+  border:0;background:none;border-radius:0;overflow:visible;
+}
+main.gtRouteGuide #articleBody > .figure:not(.gtPlate) img {
+  display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;margin:0;
+}
+main.gtRouteGuide #articleBody > .figure:not(.gtPlate) figcaption {
+  display:block;width:100%;margin:0;padding:8px 0 0;border:0;
+  color:var(--gt-sub);font:400 13px/1.48 var(--gt-sans);
+}
+@media(min-width:761px){
+  main.gtFeature :is(#articleBody,.gtFeatureBody) .imgGrid:has(> .imgA + .imgB) > figure {
+    grid-column:auto;min-width:0;
+  }
+}
+main.gtFeature .gtOpener .heroTitle,main.gtFeature .gtOpener .gtSubtitle {hyphens:manual}
+html:lang(de) main.gtFeature .gtSingleHero:has(.gtKyburg) .heroTitle {font-size:clamp(37px,3.5vw,55px)}
+@media(max-width:760px){
+  html:lang(de) main.gtFeature .gtSingleHero:has(.gtKyburg) .heroTitle {font-size:clamp(35px,9vw,54px)}
+}

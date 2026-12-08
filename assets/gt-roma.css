@@ -1,0 +1,232 @@
+/* Grand Touring, Portofino / Roma comparison. The site masthead is independent. */
+#main-content.gtRoma {
+  --gt-gutter: var(--lo-page-gutter, 1.5rem);
+  --gt-rule: rgba(243, 241, 238, .12);
+  --gt-muted: rgba(243, 241, 238, .70);
+  --gt-text: rgba(243, 241, 238, .92);
+  --gt-display: "Cormorant Garamond", Georgia, serif;
+  --gt-body: Georgia, "Times New Roman", serif;
+  --gt-ui: Inter, Arial, sans-serif;
+  color: #f3f1ee;
+  font-family: var(--gt-body);
+}
+#main-content.gtRoma .gtInside {
+  box-sizing: border-box;
+  width: min(100%, var(--max, 1120px));
+  margin-inline: auto;
+  padding-inline: var(--gt-gutter);
+}
+#main-content.gtRoma .gtOpening {
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(0,1fr);
+  column-gap: clamp(30px, 6.6vw, 110px);
+  grid-template-areas: "trail trail" "brand date" "pair pair" "title deck";
+  align-items: start;
+}
+#main-content.gtRoma .journalTrail { grid-area: trail; margin: 16px 0 0; font-family: var(--gt-ui); }
+#main-content.gtRoma .gtBand, #main-content.gtRoma .gtDate {
+  align-self: center;
+  margin: 0;
+  padding-block: 12px;
+  font: 500 10.5px/1.45 var(--gt-ui);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--gt-muted);
+}
+#main-content.gtRoma .gtBand { grid-area: brand; display: flex; align-items: center; gap: 16px; }
+#main-content.gtRoma .gtCategory { border-left: 1px solid var(--gt-rule); padding-left: 16px; color: #e7dcc6; }
+#main-content.gtRoma .gtDate { grid-area: date; text-align: right; letter-spacing: .07em; }
+#main-content.gtRoma :is(h1,h2) {
+  margin: 0;
+  font-family: var(--gt-display);
+  color: #f3f1ee;
+  font-weight: 500;
+  line-height: .97;
+  letter-spacing: -.043em;
+}
+#main-content.gtRoma h1 { grid-area: title; font-size: clamp(56px,5.7vw,98px); text-wrap:balance; }
+#main-content.gtRoma h1 span { display: block; }
+#main-content.gtRoma .gtSub {
+  margin-top: .15em;
+  font-size: clamp(37px,3.4vw,63px);
+  font-style: italic;
+  line-height: 1.07;
+  letter-spacing: -.033em;
+}
+#main-content.gtRoma p {
+  margin: 0 0 1em;
+  color: var(--gt-text);
+  font: 400 19px/1.67 var(--gt-body);
+}
+#main-content.gtRoma p:last-child { margin-bottom: 0; }
+#main-content.gtRoma .gtDeck {
+  grid-area: deck;
+  max-width: 53ch;
+  margin: .26em 0 0;
+  font-size: clamp(19px,1.36vw,22px);
+  line-height: 1.54;
+}
+#main-content.gtRoma .gtOpening > :is(h1,.gtDeck) { padding-block: clamp(27px,3.35vw,49px) clamp(30px,3vw,46px); }
+#main-content.gtRoma .gtLead, #main-content.gtRoma .gtWheels, #main-content.gtRoma .gtRoofs {
+  display: grid;
+  align-items: start;
+  gap: clamp(16px,2vw,35px);
+}
+#main-content.gtRoma .gtLead { grid-area: pair; grid-template-columns: minmax(0,1fr) minmax(0,1.013fr); gap: clamp(12px,1.3vw,19px); }
+#main-content.gtRoma .gtWheels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#main-content.gtRoma .gtRoofs { grid-template-columns: minmax(0,1fr) minmax(0,1.178fr); gap: clamp(16px,2vw,30px); margin-top: 28px; }
+#main-content.gtRoma figure { min-width: 0; width: auto; max-width: none; margin: 0; }
+#main-content.gtRoma figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center 53%;
+  border: 0;
+  border-radius: 0;
+}
+#main-content.gtRoma .gtLead img { height: auto; }
+#main-content.gtRoma .gtLead figure:first-child img { object-position: center 56%; }
+#main-content.gtRoma .gtWheels img { height: auto; }
+#main-content.gtRoma .gtRoofs img { height: auto; }
+#main-content.gtRoma .gtRoofs figure:nth-child(2) { padding-top: 0; }
+#main-content.gtRoma .gtRoofs figure:nth-child(2) img { height: auto; }
+#main-content.gtRoma figure figcaption {
+  max-width: 100%;
+  margin: 0;
+  padding-top: .65rem;
+  color: var(--gt-muted);
+  font: 400 12px/1.55 var(--gt-ui);
+  opacity: 1;
+}
+#main-content.gtRoma .gtLead figcaption { max-width: none; margin-right: 0; padding-top: 10px; }
+#main-content.gtRoma .gtWheels figcaption { max-width: none; }
+#main-content.gtRoma figcaption strong { display: inline; font-weight: 650; color: #f3f1ee; margin-right: .2em; }
+#main-content.gtRoma figcaption small { display: block; margin-top: 3px; font-size: 11px; }
+#main-content.gtRoma :is(p,figcaption,.gtContents,.articleSources) a { color: rgba(231,220,198,.96); text-decoration: underline; text-underline-offset: .17em; }
+#main-content.gtRoma :focus-visible { outline: 2px solid #e7dcc6; outline-offset: 3px; }
+#main-content.gtRoma .gtIntro, #main-content.gtRoma .gtBodyGrid { display: grid; align-items: start; gap: 8%; }
+#main-content.gtRoma .gtIntro { grid-template-columns: minmax(175px,.82fr) minmax(0,1.45fr); border-block: 1px solid var(--gt-rule); padding-block: 24px 29px; }
+#main-content.gtRoma .gtIntro p { max-width: 63ch; font-size: 20px; }
+#main-content.gtRoma .gtContents { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 clamp(12px,1.6vw,24px); max-width: 34ch; font: 500 12px/1.55 var(--gt-ui); }
+#main-content.gtRoma .gtContents a { display: inline-flex; min-height: 36px; align-items: center; }
+#main-content.gtRoma .gtChapter { padding-block: clamp(34px,3.45vw,58px); }
+#main-content.gtRoma .gtChapter + .gtChapter { border-top: 1px solid var(--gt-rule); }
+#main-content.gtRoma .gtBodyGrid { grid-template-columns: minmax(0,.81fr) minmax(0,1.44fr); }
+#main-content.gtRoma .gtBodyGrid > div { min-width: 0; max-width: 65ch; }
+#main-content.gtRoma h2 { font-size: clamp(36px,3.7vw,61px); line-height: 1.02; text-wrap: balance; scroll-margin-top: 90px; }
+#main-content.gtRoma .gtCockpit { background: rgba(243,241,238,.055); }
+#main-content.gtRoma .gtCockpit h2 { margin-bottom: clamp(18px,1.7vw,30px); font-size: clamp(52px,5.2vw,82px); font-style: italic; }
+#main-content.gtRoma .gtStudy > p, #main-content.gtRoma .gtAfterStudy { border-top: 1px solid var(--gt-rule); margin-top: 15px; padding-top: 15px; max-width: 59ch; }
+#main-content.gtRoma .gtAfterStudy { margin: 22px 0 0 auto; padding-top: 17px; max-width: 64ch; }
+#main-content.gtRoma .gtRoofSection { background: rgba(12,12,16,.92); box-shadow: inset 0 -1px var(--gt-rule); }
+#main-content.gtRoma .gtRoofSection h2 { font-size: clamp(53px,5.6vw,92px); font-style: italic; }
+#main-content.gtRoma .gtData { padding-block: 48px 60px; }
+#main-content.gtRoma .gtData h2 { margin-bottom: 22px; font-size: clamp(40px,4vw,68px); }
+#main-content.gtRoma .gtData .gtInside { container-type: inline-size; }
+#main-content.gtRoma .gtData .tableWrap { overflow-x: auto; max-width: 100%; margin: 0; border: 0; border-radius: 0; background: transparent; }
+#main-content.gtRoma .gtData table { border-collapse: collapse; width: 100%; min-width: 675px; font: 400 13px/1.45 var(--gt-ui); font-variant-numeric: tabular-nums; }
+#main-content.gtRoma .gtData caption { color: var(--gt-muted); text-align: left; padding: 0; margin: 0 0 18px; font: 500 11px/1.3 var(--gt-ui); text-transform: uppercase; letter-spacing: .11em; }
+#main-content.gtRoma .gtData thead { border-block: 1px solid rgba(231,220,198,.18); }
+#main-content.gtRoma .gtData :is(th,td) { padding: 12px 10px 12px 0; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--gt-rule); background: transparent; }
+#main-content.gtRoma .gtData th { font-weight: 650; }
+#main-content.gtRoma :is(.comparisonNote,.comparisonScrollHint,.articleSources) { font: 400 14px/1.65 var(--gt-ui); color: var(--gt-muted); }
+#main-content.gtRoma .comparisonNote { margin: 15px 0; }
+#main-content.gtRoma .comparisonScrollHint { display: none; }
+@container (max-width: 674px) {
+  #main-content.gtRoma .comparisonScrollHint { display: block; }
+}
+#main-content.gtRoma .articleSources { margin: 26px 0 16px; padding: 5px 0; border-block: 1px solid var(--gt-rule); }
+#main-content.gtRoma .articleSources summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 600; }
+#main-content.gtRoma .articleSources > :not(summary) { overflow-wrap: anywhere; }
+#main-content.gtRoma .articleSources :is(p,li) { font: inherit; color: inherit; margin-bottom: 6px; }
+@media (max-width: 960px) {
+  #main-content.gtRoma h1 { font-size: clamp(46px,6.4vw,72px); }
+  #main-content.gtRoma .gtSub { font-size: clamp(30px,4vw,46px); }
+  #main-content.gtRoma .gtOpening { column-gap: 34px; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+  #main-content.gtRoma .gtLead img { height: auto; }
+  #main-content.gtRoma .gtWheels img { height: auto; aspect-ratio: auto; }
+  #main-content.gtRoma :is(.gtIntro,.gtBodyGrid) { grid-template-columns: minmax(0,.8fr) minmax(0,1.4fr); gap: 5%; }
+  #main-content.gtRoma p, #main-content.gtRoma .gtDeck { font-size: 18px; }
+}
+@media (max-width: 700px) {
+  #main-content.gtRoma { --gt-gutter: var(--lo-page-gutter, 1rem); }
+  #main-content.gtRoma .gtOpening { grid-template-columns: 1fr; grid-template-areas: "trail" "brand" "title" "date" "pair" "deck"; }
+  #main-content.gtRoma .journalTrail { margin-top: 6px; }
+  #main-content.gtRoma .gtBand { padding-block: 4px 8px; font-size: 9px; gap: 9px; }
+  #main-content.gtRoma .gtCategory { padding-left: 9px; }
+  #main-content.gtRoma .gtDate { margin-bottom: 15px; padding: 0; text-align: left; font: 500 10px/1.5 var(--gt-ui); letter-spacing: 0; text-transform: none; }
+  #main-content.gtRoma h1 { font-size: clamp(45px,10.8vw,65px); line-height: .95; text-wrap: initial; }
+  #main-content.gtRoma .gtOpening > h1 { padding-block: 7px 20px; }
+  #main-content.gtRoma .gtSub { max-width: 24ch; font-size: clamp(27px,6.3vw,42px); line-height: 1.02; margin-top: .19em; text-wrap: initial; }
+  #main-content.gtRoma .gtOpening > .gtDeck { padding-block: 0; margin: 24px 0; font-size: 20px; line-height: 1.52; }
+  #main-content.gtRoma :is(.gtLead,.gtRoofs,.gtWheels,.gtIntro,.gtBodyGrid) { grid-template-columns: 1fr; gap: 18px; }
+  #main-content.gtRoma .gtLead img { height: auto; aspect-ratio: auto; }
+  #main-content.gtRoma .gtLead figcaption { margin: 0; padding-top: 7px; }
+  #main-content.gtRoma figure figcaption { font-size: 13px; line-height: 1.5; }
+  #main-content.gtRoma .gtIntro { padding-block: 12px 24px; }
+  #main-content.gtRoma .gtIntro p { grid-row: 1; font-size: 18px; line-height: 1.6; }
+  #main-content.gtRoma .gtContents { gap: 0 17px; max-width: none; }
+  #main-content.gtRoma .gtContents a { min-height: 40px; }
+  #main-content.gtRoma .gtChapter { padding-block: 29px; }
+  #main-content.gtRoma .gtChapter p { font-size: 18px; line-height: 1.62; }
+  #main-content.gtRoma h2 { font-size: 39px; max-width: 25ch; scroll-margin-top: 68px; }
+  #main-content.gtRoma :is(.gtCockpit,.gtRoofSection) h2 { font-size: 46px; }
+  #main-content.gtRoma .gtRoofs img, #main-content.gtRoma .gtRoofs figure:nth-child(2) img, #main-content.gtRoma .gtWheels img { height: auto; aspect-ratio: auto; }
+  #main-content.gtRoma .gtRoofs figure:nth-child(2) { padding: 0; }
+  #main-content.gtRoma .gtStudy > p { margin-top: 9px; padding-top: 9px; }
+  #main-content.gtRoma .gtData { padding-block: 32px; }
+  #main-content.gtRoma .gtData h2 { font-size: 39px; }
+  #main-content.gtRoma .gtChapter :is(.comparisonScrollHint,.comparisonNote,.articleSources p) { font-size: 14px; }
+  #main-content.gtRoma .gtData :is(th,td) { padding-block: 10px; }
+}
+#main-content.gtRoma .gtIntro:has(> .gtContents:only-child) { display: block; }
+#main-content.gtRoma .gtContents:only-child { max-width: none; }
+
+/* Photographic plates follow the actual aspect ratios. Text-only passages have
+   one reading axis; the design and engine comparisons form two facing columns. */
+@media (min-width: 701px) {
+  #main-content.gtRoma .gtOpening {
+    column-gap: clamp(28px,3.4vw,54px);
+  }
+  #main-content.gtRoma h1 {font-size:clamp(51px,4.75vw,70px)}
+  #main-content.gtRoma .gtSub {font-size:clamp(30px,2.9vw,42px)}
+  #main-content.gtRoma .gtOpening > :is(h1,.gtDeck) {padding-block:28px 32px}
+  #main-content.gtRoma .gtDeck {font-size:clamp(18px,1.4vw,20px);margin-top:0}
+  #main-content.gtRoma .gtIntro {
+    display:flex; flex-wrap:wrap; align-items:flex-start;
+    gap:14px clamp(28px,4vw,60px); padding-block:17px 21px;
+  }
+  #main-content.gtRoma .gtIntro .gtContents {flex:1 1 285px;max-width:none}
+  #main-content.gtRoma .gtIntro p {flex:1.6 1 400px;font-size:18px;line-height:1.6;margin:4px 0 0}
+  #main-content.gtRoma .gtBodyGrid {
+    display:block; max-width:68ch; margin-inline:auto; font-family:var(--gt-body);font-size:19px;
+  }
+  #main-content.gtRoma .gtBodyGrid > h2 {font-size:clamp(36px,3.4vw,49px);margin-bottom:.42em}
+  #main-content.gtRoma .gtBodyGrid > div {max-width:none}
+  #main-content.gtRoma .gtChapter {padding-block:clamp(31px,3vw,46px)}
+  #main-content.gtRoma .gtAfterStudy {margin:24px auto 0;max-width:68ch}
+  #main-content.gtRoma .gtAfterStudy p {margin-bottom:0}
+  #main-content.gtRoma .gtData h2 {font-size:clamp(40px,3.7vw,56px)}
+}
+@media (min-width: 901px) {
+  #main-content.gtRoma .gtBodyGrid:has(> :is(#design,#engine,#spider)) {max-width:none}
+  #main-content.gtRoma .gtBodyGrid:has(> :is(#design,#engine,#spider)) > div {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(26px,3.4vw,50px);
+  }
+  #main-content.gtRoma .gtBodyGrid:has(> :is(#design,#engine,#spider)) > div > p {margin:0}
+}
+/* Browsers give lazy images with sizes="auto" a 300 × 150 placeholder.
+   Reserve each plate's measured photographic ratio, including before decode. */
+#main-content.gtRoma :is(.gtLead,.gtWheels,.gtRoofs) figure img {height:auto;aspect-ratio:1280 / 853;object-fit:contain}
+#main-content.gtRoma .gtLead figure:nth-child(2) img {aspect-ratio:1280 / 844}
+#main-content.gtRoma .gtRoofs figure:nth-child(2) img {aspect-ratio:1280 / 724}
+#main-content.gtRoma .gtChapter + .gtChapter {border-top:0;position:relative}
+#main-content.gtRoma .gtChapter + .gtChapter::before {
+  content:"";position:absolute;top:0;
+  inset-inline:max(var(--gt-gutter),calc((100% - var(--max,1120px)) / 2 + var(--gt-gutter)));
+  border-top:1px solid var(--gt-rule);pointer-events:none;
+}
+#main-content.gtRoma .gtRoofSection {box-shadow:none}
