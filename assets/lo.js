@@ -690,6 +690,17 @@ function initFooterLegalLinks(lang){
     else navRight.appendChild(req);
   }
 
+  const mobileNavCopies = new WeakMap();
+
+  function copyNavLink(source){
+    const copy = source.cloneNode(true);
+    copy.removeAttribute("id");
+    // The source owns vehicle, package and pickup routing for both menus.
+    copy.setAttribute("data-model-link", "");
+    mobileNavCopies.set(source, copy);
+    return copy;
+  }
+
   function buildMobileMenu(lang){
     const menu = document.getElementById("mobileMenu");
     const navLinks = document.querySelector(".navLinks");
@@ -700,12 +711,13 @@ function initFooterLegalLinks(lang){
     // Navigation layout changes do not change menu content. Preserve nodes and
     // their focus/listeners across resize and font-ready callbacks.
     const requestLink = document.querySelector(".navRight a.navCta, .navRight a#navRequest, a.navCta#navRequest");
+    const links = Array.from(navLinks.querySelectorAll("a")).filter(a => !a.classList.contains("navCta"));
+    const sources = requestLink ? [...links, requestLink] : links;
     const menuSignature = JSON.stringify([effectiveLang,
-      Array.from(navLinks.querySelectorAll("a")).filter(a => !a.classList.contains("navCta"))
-        .map(a => [a.textContent, a.getAttribute("href"), a.className]),
-      requestLink && [requestLink.textContent, requestLink.getAttribute("href")]
+      sources.map(a => [a.textContent, a.className, a.getAttribute("aria-current")])
     ]);
-    if(menu.dataset.loContent === menuSignature) return;
+    if(menu.dataset.loContent === menuSignature &&
+       sources.every(a => mobileNavCopies.get(a)?.parentNode === menu)) return;
     menu.dataset.loContent = menuSignature;
 
     // Preserve open state
@@ -714,14 +726,7 @@ function initFooterLegalLinks(lang){
     menu.innerHTML = "";
 
     // 1) Primary links only. Legal and editorial pages live in the About hub and footer.
-    const links = Array.from(navLinks.querySelectorAll("a"))
-      .filter(a => !a.classList.contains("navCta"));
-
-    for(const a of links){
-      const clone = a.cloneNode(true);
-      clone.removeAttribute("id");
-      menu.appendChild(clone);
-    }
+    for(const a of links) menu.appendChild(copyNavLink(a));
 
     // Divider
     const div1 = document.createElement("div");
@@ -773,10 +778,8 @@ function initFooterLegalLinks(lang){
     menu.appendChild(div2);
 
     // 4) Request CTA inside menu (in addition to always-visible one)
-    const req = document.querySelector(".navRight a.navCta, .navRight a#navRequest, a.navCta#navRequest");
-    if(req){
-      const reqClone = req.cloneNode(true);
-      reqClone.removeAttribute("id");
+    if(requestLink){
+      const reqClone = copyNavLink(requestLink);
       reqClone.classList.add("mobileMenuCta");
       menu.appendChild(reqClone);
     }
@@ -1370,13 +1373,40 @@ if(document.fonts && document.fonts.ready){
   document.fonts.addEventListener?.("loadingdone", () => {loNavFontRevision++;schedule();});
 }
 
-// Re run when nav text changes (translations)
-const navLinks = document.querySelector(".navLinks");
-if(navLinks){
-  const mo = new MutationObserver(() => schedule());
-  mo.observe(navLinks, { subtree:true, childList:true, characterData:true });
+// Page controllers update the main header links when a car or package changes.
+const navInner = document.querySelector(".navInner");
+if(navInner){
+  const mo = new MutationObserver(records => {
+    for(const record of records){
+      if(record.type !== "attributes"){
+        schedule();
+        continue;
+      }
+      const copy = mobileNavCopies.get(record.target);
+      if(!copy) continue;
+      const href = record.target.getAttribute("href");
+      if(href === null) copy.removeAttribute("href");
+      else if(copy.getAttribute("href") !== href) copy.setAttribute("href", href);
+    }
+  });
+  mo.observe(navInner, { subtree:true, childList:true, characterData:true,
+    attributes:true, attributeFilter:["href"] });
 }
   }
+
+  // WebKit does not consistently scroll a focused table or scroll-snap gallery
+  // on the first arrow press. Let nested links and controls keep their own keys.
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const region = event.target;
+    if (!(region instanceof HTMLElement) || region.tabIndex !== 0 ||
+        !region.matches(".tableWrap, .modelGallery, .ratesPreviewGrid, table.seoTable") ||
+        region.scrollWidth <= region.clientWidth) return;
+    const step = region.matches(".modelGallery, .ratesPreviewGrid") ? region.clientWidth : 48;
+    event.preventDefault();
+    region.scrollBy({ left: event.key === "ArrowRight" ? step : -step, behavior: "instant" });
+  });
 
   // Auto init
   if(document.readyState === "loading"){

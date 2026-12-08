@@ -437,6 +437,11 @@ function transformHtml(html, route, publicUrl) {
   html = setMetaContent(html, "name", "twitter:description", c.description);
   html = setMetaContent(html, "name", "robots", "noindex, follow, max-image-preview:large");
   html = removeOrganicDiscoveryLinks(html);
+  if (route.mode !== "rental") {
+    // These campaigns replace the homepage FAQ before and after hydration.
+    // The noindex campaign should not publish the organic homepage answers.
+    html = html.replace(/<script\b[^>]*\bid=["']home-faq-schema["'][^>]*>[\s\S]*?<\/script>/i, "");
+  }
 
   if (route.mode === "wedding") {
     html = setMetaContent(html, "property", "og:image", "https://luxuryobsession.ch/media/wedding-couple-with-ferrari.webp");

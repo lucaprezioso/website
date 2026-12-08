@@ -1785,6 +1785,7 @@ footer{
 #showcase .mediaOverlay :is(a,button,input,select,textarea){pointer-events:auto}
 
 /* Paint the already-preloaded poster before playback JavaScript runs. */
+#showcaseVideo{opacity:0}
 #showcase .mediaFull{background-image:url("/media/poster_vertical_480.webp?v=85-susten-vertical");background-size:cover;background-position:center;background-repeat:no-repeat}
 @media (width > 600px) and (max-width:760px){#showcase .mediaFull{background-image:url("/media/poster_vertical_720.webp?v=85-susten-vertical")}}
 @media (width > 760px) and (min-aspect-ratio:5/6){#showcase .mediaFull{background-image:url("/media/poster_1200.webp?v=84-susten")}}

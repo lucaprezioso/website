@@ -162,7 +162,7 @@ def uster_table(model):
         cells = [duration, " / ".join(p["km"] for p in limited) + " km" if limited else "Unbegrenzt",
                  " / ".join(map(francs, limited)) or "—", " / ".join(map(francs, unlimited)) or "—"]
         rows.append("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in cells) + "</tr>")
-    return (f'<table class="seoTable" data-region-panel="{model}" aria-label="Tarife {MODELS[model]}">'
+    return (f'<table class="seoTable" tabindex="0" data-region-panel="{model}" aria-label="Tarife {MODELS[model]}">'
             '<thead><tr><th>Dauer</th><th>Km</th><th>Preis mit km-Limit</th><th>Preis unbegrenzt</th></tr></thead>'
             '<tbody>' + "".join(rows) + '</tbody></table>')
 uster = ROOT / "pages/de/ferrari-mieten-uster.html"

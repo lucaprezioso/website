@@ -1,0 +1,41 @@
+.photoLocationsMap {
+  position: relative;
+}
+/* Keep the destinations available while a tile provider is slow or unresponsive. */
+.photoLocationsMap.photoMapLoading #loMap {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+.photoLocationsMap #loMap {
+  position: relative;
+  height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.photoLocationsMap [hidden] {
+  display: none;
+}
+.photoMapFallback {
+  padding: 1rem 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+.photoMapFallback p, .photoMapFallback ul {
+  margin: .35rem 0;
+}
+#loMap .leaflet-control-zoom a {
+  color: #26231e;
+  background-color: #fff;
+}
+#loMap .leaflet-control-zoom a:is(:hover, :focus-visible) {
+  color: #171511;
+  background-color: #f4f1e9;
+}
+#loMap .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid #26231e !important;
+  outline-offset: -3px !important;
+}
+#loMap .leaflet-control-attribution a {
+  color: #194463;
+}
