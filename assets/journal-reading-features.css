@@ -113,7 +113,8 @@
 }
 #main-content.jr-feature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPlate img:not([style*="position:absolute"]) {
   display:block;width:100%;max-width:100%;height:auto;max-height:none;min-height:0;
-  aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;margin:0;
+  /* Use the chosen image source dimensions before its bytes arrive. */
+  aspect-ratio:revert-layer;object-fit:contain;border:0;border-radius:0;margin:0;
 }
 #main-content.jr-feature :is(#articleBody,.gtFeatureBody,.gtFeatureHero) .gtPlate figcaption {
   box-sizing:border-box;width:100%;margin:0;padding:8px 0 0;max-width:none;text-align:start;

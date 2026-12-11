@@ -639,7 +639,20 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
     <span class="offerContinuation" id="offer-more-458">From the driver’s seat, the yellow rev counter sits straight ahead, framed by the carbon-fibre steering wheel. Red LEDs light up across the wheel as the revs rise. If you’ve spent years listening to that sound on film, the first time you pull the right-hand paddle yourself is quite a moment.</span>
   </details>
 </div>
-<div class="offerLinks"><a class="btn btnSecondary" href="/en/ferrari-rental-zurich"><span class="offerModelFull">Explore the Ferrari 458 Italia</span><span class="offerModelShort">Model details<span class="offerAccessible"> · Ferrari 458 Italia</span></span></a> <a class="offerRates" data-model-link="" href="/en/pricing#458">View rates</a></div></div></article><article class="offerCar" data-offer-model="portofino"><button class="offerSelect" type="button" aria-label="Select the Ferrari Portofino" aria-pressed="false" hidden><span aria-hidden="true">✓</span></button><picture><img src="/media/portofino/portofino-roof-down-480.webp" srcset="/media/portofino/portofino-roof-down-480.webp 480w, /media/portofino/portofino-roof-down-800.webp 800w, /media/portofino/portofino-roof-down.webp 1280w" sizes="(max-width: 700px) 94vw, (max-width: 1100px) 60vw, 800px" width="1280" height="853" loading="lazy" alt="Our Ferrari Portofino with the roof down"></picture><div class="offerCopy"><h2>Ferrari Portofino</h2><div class="offerStory"><p>With the roof up, the Portofino has the flowing lines of an Italian grand tourer. With the hardtop folded away, you settle into the beige leather Daytona seats with the long red bonnet ahead and the sound of the V8 all around you.</p>
+<div class="offerLinks"><a class="btn btnSecondary" href="/en/ferrari-rental-zurich"><span class="offerModelFull">Explore the Ferrari 458 Italia</span><span class="offerModelShort">Model details<span class="offerAccessible"> · Ferrari 458 Italia</span></span></a> <a class="offerRates" data-model-link="" href="/en/pricing#458">View rates</a></div></div></article><article class="offerCar" data-offer-model="portofino"><button class="offerSelect" type="button" aria-label="Select the Ferrari Portofino" aria-pressed="false" hidden><span aria-hidden="true">✓</span></button><picture><img src="/media/portofino/portofino-roof-down-480.webp" srcset="/media/portofino/portofino-roof-down-480.webp 480w, /media/portofino/portofino-roof-down-800.webp 800w, /media/portofino/portofino-roof-down.webp 1280w" sizes="(max-width: 700px) calc(100vw - 2rem - 2px), (max-width: 760px) calc(50vw - 1rem - clamp(.5rem, 1vw, .8rem) - 2px), (max-width: 1100px) 60vw, 800px" width="1280" height="853" loading="lazy" alt="Our Ferrari Portofino with the roof down"></picture>
+<script>
+if (matchMedia('(max-width: 760px)').matches) {
+  for (const photo of document.querySelectorAll('#top .offerCar > picture > img')) {
+    // Auto sizing applies only to lazy images. Use the existing responsive sizes when eager.
+    if (photo.sizes.startsWith('auto,')) {
+      photo.sizes = photo.sizes.slice('auto,'.length).trimStart();
+    }
+    photo.fetchPriority = 'auto';
+    photo.loading = 'eager';
+  }
+}
+</script>
+<div class="offerCopy"><h2>Ferrari Portofino</h2><div class="offerStory"><p>With the roof up, the Portofino has the flowing lines of an Italian grand tourer. With the hardtop folded away, you settle into the beige leather Daytona seats with the long red bonnet ahead and the sound of the V8 all around you.</p>
   <details class="offerDisclosure">
     <summary><span class="offerReadMore">Read more…</span><span class="offerReadLess">Read less</span><span class="offerAccessible"> · Ferrari Portofino</span></summary>
     <span class="offerContinuation" id="offer-more-portofino">As the twin-turbo V8 picks up, red LEDs light up across the carbon-fibre steering wheel, and your passenger can follow the revs and gear changes on their own display. Then you hear the exhaust echo off a stone wall as you pass. Years later, you might still remember that sound and exactly who was sitting beside you.</span>

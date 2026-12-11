@@ -26,7 +26,23 @@
       scrollWheelZoom: false, zoomControl: false,
       zoomAnimation: animate, fadeAnimation: animate, markerZoomAnimation: animate
     });
-    map.fitBounds(positions, { padding: [30, 30] });
+    // Leaflet's default pin extends 41px above its geographic point.
+    const overview = { paddingTopLeft: [30, 48], paddingBottomRight: [30, 30], animate: false };
+    map.fitBounds(positions, overview);
+
+    let fittingOverview = false;
+    function fitIfClipped() {
+      const safeArea = L.bounds(overview.paddingTopLeft, map.getSize().subtract(overview.paddingBottomRight));
+      if (positions.every(position => safeArea.contains(map.latLngToContainerPoint(position)))) return;
+      fittingOverview = true;
+      map.fitBounds(positions, overview);
+      fittingOverview = false;
+    }
+    map.on("resize", fitIfClipped);
+    map.on("movestart", () => {
+      // A visitor who has panned or zoomed now controls the view.
+      if (!fittingOverview) map.off("resize", fitIfClipped);
+    });
     L.control.zoom({
       zoomInTitle: container.dataset.zoomIn,
       zoomOutTitle: container.dataset.zoomOut
@@ -41,7 +57,7 @@
       L.marker(positions[i], { alt: name, title: name }).bindPopup(popup).addTo(map);
     });
 
-    const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     });

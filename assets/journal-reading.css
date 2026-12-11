@@ -141,19 +141,17 @@
   }
 }
 @media (width < 54rem) {
-  #main-content .jr-spread > .jr-reading > p:not([class]) {
-    font-size: clamp(1.125rem,2.7vw,1.45rem);
-  }
   #main-content.edRoma :is(.ed-data .comparisonNote,.ed-terminal .ed-verdict) {max-width:none;width:100%}
+  #main-content .jr-spread > .jr-reading > p:not([class]),
   #main-content.edRoma .ed-reading p,
   #main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
-    font-size: clamp(1.125rem,2.7vw,1.45rem);
+    font-size: 1.125rem;
   }
   #main-content.edF8 .f8Standfirst {
-    font-size: clamp(1.125rem,2.94vw,1.57rem);
+    font-size: clamp(1.125rem,2.94vw,1.22rem);
   }
   #main-content.edRoma .ed-intro .ed-first-paragraph {
-    font-size: clamp(1.22rem,2.94vw,1.57rem);
+    font-size: 1.22rem;
   }
 }
 @media (min-width:650px) and (width < 54rem) {

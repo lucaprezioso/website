@@ -108,7 +108,8 @@ main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate > a:has(
 }
 main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate img {
   display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;max-height:none;
-  aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;margin:0;padding:0;background:none;
+  /* Use the chosen image source dimensions before its bytes arrive. */
+  aspect-ratio:revert-layer;object-fit:contain;border:0;border-radius:0;margin:0;padding:0;background:none;
 }
 main.gtFeature :is(#articleBody,.gtFeatureHero,.gtFeatureBody) .gtPlate figcaption {
   display:block;box-sizing:border-box;max-width:none;width:100%;margin:0;padding:8px 0 0;

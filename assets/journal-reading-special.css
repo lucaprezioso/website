@@ -66,7 +66,7 @@ main#main-content.jr-special {
 #main-content.jr-special .jr-wedding-cover figure img,
 #main-content.jr-special .jr-reading figure img,
 #main-content.jr-special .jr-signature-cover .heroImg {
-  display:block;width:100%;height:auto;max-width:100%;max-height:none;aspect-ratio:auto;object-fit:contain;
+  display:block;width:100%;height:auto;max-width:100%;max-height:none;aspect-ratio:revert-layer;object-fit:contain;
   border:0;border-radius:0;box-shadow:none;
 }
 #main-content.jr-special .jr-signature-cover .heroMedia {
