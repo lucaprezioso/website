@@ -12,6 +12,7 @@
     function restoreLegacyLink() {
       const url = new URL(location.href);
       const tail = fleet.split(url.hash);
+      const explicit = /^gift-request(?:-([A-Z0-9_]+))?$/.exec(tail);
       const oldRequest = /^request(?:-([A-Z0-9_]+))?(?:\/pickup-[^/]+)?(?:\/experience-[^/]+)?$/.exec(tail);
       const oldPackage = url.searchParams.get('package');
       const oldModel = url.searchParams.get('car');
@@ -20,13 +21,19 @@
       if (!oldRequest && !hasPackage && !hasModel) return;
       const selectedModel = /^#(458|portofino)(?:\/|$)/.exec(url.hash)?.[1] || (hasModel ? oldModel : fleet.current());
       const id = oldRequest && packageExists(oldRequest[1]) ? oldRequest[1] : (hasPackage ? oldPackage : '');
-      const destination = oldRequest || hasPackage ? 'gift-request' + (id ? '-' + id : '') : tail;
+      const destination = explicit && (!explicit[1] || packageExists(explicit[1])) ? tail :
+        oldRequest || hasPackage ? 'gift-request' + (id ? '-' + id : '') : tail;
       if (hasPackage) url.searchParams.delete('package');
       if (hasModel) url.searchParams.delete('car');
       url.hash = selectedModel + (destination ? '/' + destination : '');
       history.replaceState(history.state, '', url);
       fleet.selectModel(selectedModel, destination);
     }
+    const syncLanguageLinks = window.__LO__.registerBookingHash(() => {
+      const id = choice.value;
+      return id === 'AMOUNT' || fleet.rates().some(rate => rate.id === id)
+        ? requestHash(id) : location.hash;
+    });
     function updateLinks() {
       const path = fleet.split(location.hash);
       const match = /^gift-request(?:-([A-Z0-9_]+))?$/.exec(path);
@@ -44,6 +51,7 @@
       window.LO_NAV_VOUCHER_URL = '#' + fleet.current() + '/gift-options';
       const menuVoucher = document.getElementById('navVoucher');
       if (menuVoucher) menuVoucher.href = window.LO_NAV_VOUCHER_URL;
+      syncLanguageLinks();
     }
     function showRequest() {
       if (!/^gift-request(?:-[A-Z0-9_]+)?$/.test(fleet.split(location.hash))) return;

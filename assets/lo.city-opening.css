@@ -28,7 +28,8 @@
   color: #c3c1bb;
 }
 .cityOpening h1 {
-  max-width: 37ch;
+  max-width: 100%;
+  text-wrap: balance;
   margin: 0;
   font-size: clamp(36px, 4.4vw, 57px);
   font-weight: 600;
@@ -55,22 +56,6 @@
   white-space: normal;
 }
 .cityOpening .cityStory p + p { margin-top: .55em; }
-.cityOpening .heroPills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px !important;
-  margin: 11px 0 0;
-}
-.cityOpening .heroPill {
-  padding: 3px 10px;
-  border: 1px solid #41403e;
-  border-radius: 18px;
-  color: #d6d3cc;
-  background: none;
-  font-size: .6875rem;
-  line-height: 1.45;
-  letter-spacing: normal;
-}
 .cityOpening .cityChoices { grid-area: choices; min-width: 0; }
 .cityOpening .cityModels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .cityOpening .cityCar {
@@ -368,11 +353,9 @@ html[data-city-entry="compact"] .cityOpening .cityScene { display: flex; flex-di
 @media (max-width: 600px) {
   .cityOpening .cityShell { padding-block: 13px 18px; }
   .cityOpening .eyebrow { font-size: .6875rem; }
-  .cityOpening h1 { font-size: clamp(28px, 9vw, 35px); }
+  .cityOpening h1 { font-size: clamp(1.8rem, .6rem + 6.4vw, 2.1875rem); }
   .cityOpening .cityScene { gap: 13px; margin-top: 10px; }
-  .cityOpening .cityStory :is(.heroSubtitle, p) { font-size: .8125rem; line-height: 1.5; }
-  .cityOpening .heroPills { gap: 4px !important; margin-top: 8px; }
-  .cityOpening .heroPill { padding: 2px 7px; font-size: .625rem; }
+  .cityOpening .cityStory :is(.heroSubtitle, p) { font-size: 1rem; line-height: 1.5; }
   .cityOpening .cityModels { grid-template-rows: auto auto auto; gap: 0 6px; margin-inline: calc(-1 * var(--city-gutter)); }
   .cityOpening .cityCar {
     grid-template-rows: subgrid;
@@ -412,7 +395,7 @@ html[data-city-entry="compact"] .cityOpening .cityScene { display: flex; flex-di
   .cityOpening .cityActions { margin-top: 9px; }
   .cityOpening .cityActions a { padding: 8px 12px; font-size: .75rem; }
   .cityOpening .cityStatus { margin-top: 5px; }
-  .cityOpening .cityNote { font-size: .75rem; }
+  .cityOpening .cityNote { font-size: .875rem; }
 }
 @media (forced-colors: active) {
   .cityOpening .cityCar[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -532,6 +515,10 @@ html[data-city-cards-pending] .cityChoices .cityCarPhoto img { display: none !im
     font: 600 clamp(18px, 4.7vw, 22px)/1.14 "Cormorant Garamond", Georgia, serif;
     letter-spacing: -.025em;
   }
+  /* Line up the prices if one translated car type wraps on a small phone. */
+  .zm-cards:not([data-open]) .zm-toggle { height: 100%; }
+  .zm-cards:not([data-open]) .zm-summary { flex: 1; }
+  .zm-cards:not([data-open]) .zm-price { margin-top: auto; }
   .zm-card .zm-price { color: var(--zm-text); font: 600 .91rem/1.35 Inter, Arial, sans-serif; }
   .zm-card .zm-more {
     display: inline-flex;
@@ -937,4 +924,108 @@ main .cityActions.pa-row[data-pa-measure] > .pa-button {
 .footerCenter .footerModelLink:hover { color: #f3e5c8; }
 @media (max-width: 353px) {
   header .navInner .brandGold { display: none !important; }
+}
+
+/* Place every lower section on the same outer frame as the car chooser
+   and rate preview. Keep long text in a reading column within that frame. */
+@media (min-width: 1200px) {
+  #main-content > .cityOpening ~ section > .container {
+    --max: var(--lo-wide);
+    --city-space: clamp(2rem, 3.6vw, 4rem);
+    --city-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    max-width: var(--lo-wide);
+    padding-inline: var(--lo-page-gutter, 1.5rem);
+  }
+  #main-content > .cityOpening ~ section :is(.locationGrid,.ratesPreviewGrid) { gap:1.2rem; }
+  #main-content #location .locationGrid {
+    grid-template-columns: minmax(0,1.24fr) repeat(2,minmax(0,1fr));
+  }
+  #main-content .locationGrid .card,
+  #main-content > .cityOpening ~ section > .container > .card {
+    padding: clamp(1.3rem,1.9vw,1.85rem);
+  }
+  #main-content > .cityOpening ~ section .carbonPanel h3,
+  #main-content > .cityOpening ~ .seoMain h3 {
+    font: 600 var(--lo-subheading)/var(--lo-section-line) var(--lo-display-face);
+    margin-top: 0;
+    margin-bottom: .7rem;
+  }
+  #main-content > .cityOpening ~ section > .container > .sectionSubtitle,
+  #main-content > .cityOpening ~ section .locationBody {
+    max-width: 74ch;
+  }
+  #main-content .locationGrid .card :is(p,ul) { line-height: 1.65; }
+  #main-content #location #localSeoNote:has(> div) {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: var(--city-space);
+  }
+
+  /* Single-topic sections and FAQs have a short introduction alongside
+     their content. Grid tracks grow freely when an answer expands. */
+  #main-content > .cityOpening ~ section > .container:has(> .sectionTitle + .locationBody + .card),
+  #main-content :is(#about, #faqs) > .container,
+  #main-content #location #localSeoNote:has(> h3),
+  #main-content .locationRelatedInner,
+  #main-content > .cityOpening ~ .seoMain > .container > section:not(:has(> .seoGrid)) {
+    display: grid;
+    grid-template-columns: var(--city-columns);
+    column-gap: var(--city-space);
+    align-content: start;
+    align-items: start;
+  }
+  #main-content > .cityOpening ~ section > .container:has(> .sectionTitle + .locationBody + .card) > .card,
+  #main-content :is(#about, #faqs) > .container > .card,
+  #main-content .locationRelatedLinks {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    min-width: 0;
+    margin-top: 0;
+    align-self: center;
+  }
+  #main-content > .cityOpening ~ section > .container:has(> .sectionTitle + .locationBody + .card) > .card + .card {
+    grid-row: 4;
+    margin-top: 1rem;
+  }
+  #main-content #location #localSeoNote > p,
+  #main-content > .cityOpening ~ .seoMain > .container > section:not(:has(> .seoGrid)) > :not(h2) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  #main-content .locationRelatedInner { padding:clamp(1.3rem,1.9vw,1.85rem); }
+  #main-content .locationRelatedLinks { justify-content: flex-end; }
+  #main-content .locationRelatedLink, #main-content .locationRelatedAll { min-height:44px; }
+  #main-content #cta .card > div:first-child { flex:1 1 24rem; }
+  #main-content #cta .ctaRow { margin:0; }
+
+  /* Swiss guides and the Uster page use alternative content templates. */
+  #main-content > .cityOpening ~ .seoMain > .container > section:not(:has(> .seoGrid)) > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+  }
+  #main-content > .cityOpening ~ .seoMain > .container > section > h2 + :is(p,details,ul,.seoLinks) {
+    margin-top: 0;
+  }
+  #main-content > .cityOpening ~ .seoMain > .container > section > p + h3 {
+    margin-top: 1.2rem;
+  }
+  #main-content > .swissOpening + .seoMain > .container:has(> .seoEditorialImage) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  #main-content > .swissOpening + .seoMain > .container:has(> .seoEditorialImage) > * { grid-column: 1 / -1; }
+  #main-content > .swissOpening + .seoMain > .container > .seoEditorialImage {
+    grid-column: auto;
+    align-self: center;
+    width: 100%;
+  }
+  #main-content > .swissOpening + .seoMain > .container:has(> .seoEditorialImage) > section:first-child,
+  #main-content > .swissOpening + .seoMain > .container > .seoEditorialImage + section:has(> h3) {
+    display: block;
+    grid-column: auto;
+  }
+  #main-content > .swissOpening + .seoMain > .container:has(> .seoEditorialImage) > section:first-child > h2,
+  #main-content > .swissOpening + .seoMain > .container > .seoEditorialImage + section:has(> h3) > h2 {
+    margin-bottom: 1rem;
+  }
 }

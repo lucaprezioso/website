@@ -59,8 +59,8 @@ html[data-model="portofino"] .wd-options [data-wedding-rate="458"] { display:non
 #request #wedding-venue { width:100%; }
 @media(max-width:700px) {
   #paid-hero.wedding-hero { padding:1.15rem 0; }
-  #paid-hero.wedding-hero h1 { font-size:clamp(2.2rem,9vw,3.7rem); }
-  .wd-intro-text { font-size:.9rem;line-height:1.45; }
+  #paid-hero.wedding-hero h1 { font-size:clamp(2rem,1.875rem + .86vw,2.25rem); }
+  .wd-intro-text { font-size:.9375rem;line-height:1.5; }
   .wd-carcopy { display:flex;flex-direction:column;gap:.16rem;padding:.67rem;flex:1; }
   .wd-carcopy strong { font-size:clamp(1.15rem,5vw,1.6rem); }
   .wd-reason { font-size:.8rem; }
@@ -71,6 +71,7 @@ html[data-model="portofino"] .wd-options [data-wedding-rate="458"] { display:non
   .wd-action p { font-size:.8rem; }
   .wd-action .wd-textlink { justify-self:center;min-height:34px; }
   .wd-options,.wd-advice-grid { grid-template-columns:1fr; }
+  .wd-options article { min-width:0; overflow-wrap:anywhere; }
   .wd-advice-grid { align-items:start; }
   .wd-advice figure img { max-height:230px;object-position:center 42%; }
 }

@@ -53,7 +53,7 @@
     const offerFee = Number(hero.dataset.fee);
     const fragment = (model, pkg, pickup) => '#' + model + '/request-' +
       encodeURIComponent(pkg) + '/pickup-' + encodeURIComponent(pickup);
-    const formFragment = () => fragment(fleet.current(), packageSelect.value, pickupSelect.value);
+    const formFragment = () => window.LOBookingState?.formHash?.() || fragment(fleet.current(), packageSelect.value, pickupSelect.value);
     const offerFragment = () => fragment(fleet.current(), offerId, offerPickup);
     const hasBooking = () => /^(request-|experience-)/.test(fleet.split(location.hash));
     const optionFor = (select, value) => Array.from(select.options).find(option => option.value === value);
@@ -161,10 +161,6 @@
       for (const link of document.querySelectorAll('#navRequest, #mobileMenu a.navCta, a[data-paid-enquiry]')) {
         link.setAttribute('href', booking);
       }
-      for (const link of document.querySelectorAll('#langMenu a[data-lang]')) {
-        const path = window.LO_LANGUAGE_URLS?.[link.dataset.lang];
-        if (path) link.setAttribute('href', window.__LO__.withAttributionParams(path + (location.hash || '')));
-      }
       for (const link of document.querySelectorAll('a[data-car-choice]')) {
         link.setAttribute('href', location.pathname + location.search + '#' + link.dataset.carChoice + (tail ? '/' + tail : ''));
       }
@@ -201,6 +197,7 @@
       // The shared booking-fragment reader sets package and pickup in succession.
       queueMicrotask(() => {
         const destination = formFragment();
+        window.LOBookingState?.recordSelection?.();
         if (location.href === start && destination !== location.hash) {
           const hadBooking = /^request-/.test(fleet.split(location.hash));
           const method = hadBooking ? 'replaceState' : 'pushState';
@@ -210,6 +207,9 @@
         updateLinks();
       });
     });
+
+    // The shared form clears its occasion when the generated line is removed.
+    document.getElementById('notes')?.addEventListener('input', updateLinks);
 
     hero.addEventListener('click', event => {
       const button = event.target.closest('button[data-paid-model]');

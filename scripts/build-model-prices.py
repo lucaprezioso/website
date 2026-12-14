@@ -564,8 +564,8 @@ for lang, model_file, pricing_file, *_ in pages:
     def selector(match):
         def option(m):
             model = m[1]
-            prefix = {"de":"ab", "en":"from", "it":"da"}[lang]
-            return f'<option value="{model}">{MODELS[model]} · {prefix} CHF {bounds[model][0]}</option>'
+            # The adjacent introduction and table already show prices.
+            return f'<option value="{model}">{MODELS[model]}</option>'
         return re.sub(r'<option value="(458|portofino)">[^<]*</option>', option, match[0])
     source = re.sub(r'<select id="rateModel"[^>]*>.*?</select>', selector, source, flags=re.S)
     path.write_text(source)

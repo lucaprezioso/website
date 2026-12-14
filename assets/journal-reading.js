@@ -21,7 +21,7 @@
       const viewHeight = Math.min(document.documentElement.clientHeight,
         window.visualViewport?.height ?? document.documentElement.clientHeight);
       const available = viewHeight - top - 16;
-      rail.style.setProperty('--ed-sticky-top', top + 'px');
+      article.style.setProperty('--ed-sticky-top', top + 'px');
 
       // Measure the actual localized links and summaries after wrapping.
       // Start at full size each time so a growing viewport restores links.
@@ -38,6 +38,7 @@
       if (!fits) article.dataset.journalRail = 'off';
     } else {
       delete article.dataset.journalRail;
+      article.style.removeProperty('--ed-sticky-top');
       rail.removeAttribute('data-can-stick');
     }
 
@@ -232,4 +233,116 @@
   }
   mobile.addEventListener('change', setLayout);
   setLayout();
+})();
+
+/* A third column for wide reading layouts. Prefer the editor's link titles.
+   Give stories without an index shareable anchors even on narrow screens. */
+(() => {
+  const page = document.getElementById('main-content');
+  const sheet = page?.querySelector('.jr-spread, .ed-edition-body, .f8Spread');
+  const reading = sheet?.querySelector('.jr-reading, .ed-reading, .f8Reading');
+  if (!reading || sheet.querySelector('.jr-outline')) return;
+
+  const inline = Array.from(reading.querySelectorAll('details:not(.ed-source-disclosure), nav, .toc'))
+    .find(block => block.querySelectorAll('a[href^="#"]').length > 1);
+  const sections = [];
+  if (inline) {
+    for (const link of inline.querySelectorAll('a[href^="#"]')) {
+      let id;
+      try { id = decodeURIComponent(link.hash.slice(1)); }
+      catch { return; }
+      const target = document.getElementById(id);
+      if (!target || inline.contains(target)) return;
+      // Numbered Signature links keep the sequence badge outside the label.
+      const text = link.querySelector(':scope > strong:has(+ span)') || link;
+      sections.push({target, label:text.textContent.trim()});
+    }
+  } else {
+    for (const target of reading.querySelectorAll('h2')) {
+      if (target.closest('nav, aside, details, dialog, [hidden], .phCta, .vaCtaPanel, .ow-cta, .f12Cta')) continue;
+      const label = target.textContent.trim().replace(/\s+/g,' ');
+      if (!label) continue;
+      if (!target.id) {
+        const stem = 'jr-' + label.toLowerCase().normalize('NFD')
+          .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+        let id = stem, suffix = 1;
+        while (document.getElementById(id)) id = stem + '-' + (++suffix);
+        target.id = id;
+      }
+      sections.push({target, label});
+    }
+  }
+  if (sections.length < 2) return;
+
+  const lang = document.documentElement.lang.split('-')[0];
+  const title = {de:'In diesem Artikel', it:'In questo articolo'}[lang] || 'In this article';
+  // Bound sticky positioning to the same reading rows as the recommendations.
+  const track = document.createElement('div');
+  track.className = 'jr-outline-track';
+  const nav = document.createElement('nav');
+  nav.className = 'jr-outline';
+  track.append(nav);
+  nav.setAttribute('aria-label', title);
+  const heading = document.createElement('div');
+  heading.textContent = title;
+  const list = document.createElement('ol');
+  nav.append(heading, list);
+  for (const item of sections) {
+    item.target.classList.add('jr-anchor');
+    const li = document.createElement('li');
+    item.link = document.createElement('a');
+    item.link.href = '#' + encodeURIComponent(item.target.id);
+    item.link.textContent = item.label;
+    li.append(item.link);
+    list.append(li);
+  }
+
+  const wide = matchMedia('screen and (min-width:85rem)');
+  let frame = 0;
+  let current;
+  function update() {
+    frame = 0;
+    // The list starts to leave before the last section. Use the anchor
+    // offset below the header as the reading line throughout the article.
+    const start = (parseFloat(getComputedStyle(sections[0].target).scrollMarginTop) || 0) + 45;
+    let active;
+    for (const item of sections) {
+      if (item.target.getBoundingClientRect().top <= start) active = item;
+    }
+    if (active === current) return;
+    current?.link.removeAttribute('aria-current');
+    current = active;
+    if (!current) return;
+    current.link.setAttribute('aria-current','location');
+    // Keep the current entry in long outlines in view, unless the reader
+    // is exploring a different link. Never scroll the page on their behalf.
+    if (nav.scrollHeight <= nav.clientHeight || nav.matches(':hover, :focus-within')) return;
+    const item = current.link.getBoundingClientRect(), bounds = nav.getBoundingClientRect();
+    if (item.bottom > bounds.bottom) nav.scrollTop += item.bottom - bounds.bottom;
+    else if (item.top < bounds.top) nav.scrollTop -= bounds.top - item.top;
+  }
+  function queue() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function layout() {
+    if (wide.matches) {
+      const hadFocus = inline?.contains(document.activeElement);
+      sheet.prepend(track);
+      inline?.classList.add('jr-index-in-rail');
+      if (hadFocus) sections[0].link.focus({preventScroll:true});
+      window.addEventListener('scroll', queue, {passive:true});
+      window.addEventListener('resize', queue);
+      queue();
+    } else {
+      if (nav.contains(document.activeElement)) page.focus({preventScroll:true});
+      track.remove();
+      inline?.classList.remove('jr-index-in-rail');
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+  wide.addEventListener('change', layout);
+  layout();
 })();

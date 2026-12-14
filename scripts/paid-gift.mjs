@@ -65,7 +65,7 @@ export function renderPaidGift(html, route, publicUrl, offers) {
   });
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')
     .replace(/<meta\b[^>]*>/gi, tag => {
-      if (/name="robots"/i.test(tag)) return '<meta name="robots" content="noindex, follow, max-image-preview:large">';
+      if (/name="robots"/i.test(tag)) return '<meta name="robots" content="noindex, nofollow, max-image-preview:large">';
       if (/property="og:url"/i.test(tag)) return `<meta property="og:url" content="${publicUrl}">`;
       return tag;
     })
@@ -86,6 +86,6 @@ export function renderPaidGift(html, route, publicUrl, offers) {
     .replace(/<section class="(?:vg-section vg-story|vg-section vg-voucher|vg-hosts)">[\s\S]*?<\/section>/g, '')
     .replace(/<section class="vg-section">(?:(?!<\/section>)[\s\S])*?<div class="vg-related">[\s\S]*?<\/section>/, '')
     .replace(/(<a\b[^>]*\bid="navRequest"[^>]*>)/, tag => tag.replace(/href="[^"]*"/, 'href="#458/gift-request"'))
-    .replace('</head>', '<link rel="stylesheet" href="/assets/paid-gift.css">' + config + '<script defer src="/assets/paid-gift.js"></script></head>');
+    .replace('</head>', '<link rel="stylesheet" href="/assets/paid-gift.css">' + config + '<script defer src="/assets/paid-gift.js?v=ef058eb6980c"></script></head>');
   return html.replace(/(<section [^>]*\bid="gift-options"[^>]*>[\s\S]*?<\/section>)/, block => block + driverStory);
 }

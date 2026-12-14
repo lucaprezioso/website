@@ -1,0 +1,258 @@
+/* Wedding pages use the same outer measure and selectable car controls as home.
+   Long-form planning advice keeps a shorter line length within that frame. */
+@media (min-width: 1200px) {
+  .seoHero > .container, .seoMain > .container { max-width: var(--lo-wide); }
+}
+.seoHero {
+  position: relative;
+  padding: clamp(6rem, 8vw, 9rem) 0 clamp(3rem, 5vw, 5rem);
+  color: #fff;
+  background:
+    linear-gradient(180deg,transparent 55%,rgba(5,5,9,.92)),
+    linear-gradient(94deg,rgba(5,5,9,.94),rgba(8,9,13,.76) 42%,rgba(5,5,9,var(--hero-shade,.35))),
+    url('/media/unwatermarked/gallery/hotel-terrace-landscape-1600.webp') 78% center/cover no-repeat;
+}
+.breadcrumb {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  color: rgba(255,255,255,.75);
+  font-size: var(--lo-caption);
+}
+.breadcrumb a:hover { color: white; text-decoration: underline; }
+.seoHero .eyebrow {
+  color: var(--champagne);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: .76rem;
+  margin: 0 0 .75rem;
+}
+.seoHero h1 { max-width: 33ch; letter-spacing: -.035em; margin: 0 0 1.1rem; }
+.seoHero p { max-width: 69ch; color: rgba(255,255,255,.86); }
+.seoActions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.55rem; }
+.seoHero .btn, .seoMain .btn { max-width: 100%; white-space: normal; text-align: center; }
+.seoMain { padding: clamp(2.25rem, 4vw, 4rem) 0; }
+.seoMain .container > section {
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+.seoMain .container > section + section {
+  margin-top: clamp(2rem, 3vw, 3.25rem);
+  padding-top: clamp(2rem, 3vw, 3.25rem);
+  border-top: 1px solid var(--hairline);
+}
+.seoMain h2 { margin: 0 0 1.35rem; letter-spacing: -.02em; }
+.seoMain h2::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 1px;
+  margin: .8rem 0 0;
+  background: linear-gradient(90deg,rgba(231,220,198,.88),transparent);
+}
+.seoMain p, .seoMain li {
+  line-height: var(--lo-body-line);
+  color: rgba(255,255,255,.76);
+}
+.seoMain p { margin: 0; max-width: 78ch; }
+.seoMain p + p { margin-top: 1rem; }
+.seoMain strong { color: var(--text); }
+.seoMain p a, .seoMain li a {
+  color: var(--champagne);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.seoMain h3 { font-size: var(--lo-subheading); line-height: var(--lo-section-line); margin: 0 0 .8rem; }
+.seoMain .weddingModels .seoCard {
+  min-width: 0;
+  --card-pad: clamp(1.25rem, 2vw, 2rem);
+  padding: var(--card-pad);
+  border: 1px solid rgba(231,220,198,.17);
+  border-radius: var(--radius);
+  background: #141416;
+}
+.weddingModels { gap: clamp(1.25rem, 2vw, 2.5rem); }
+.weddingModels .offerCar { padding-top: 0; }
+.weddingModels .offerCar img {
+  display: block;
+  width: calc(100% + 2 * var(--card-pad));
+  margin-inline: calc(-1 * var(--card-pad));
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--card-pad);
+}
+.weddingModels .offerCar:first-child img { object-position: center 65%; }
+.weddingModels .modelLinks {
+  margin-top: auto;
+  padding: 1rem 0;
+  display: flex;
+  gap: .5rem 1.2rem;
+  flex-wrap: wrap;
+}
+.weddingModels .modelLinks a { margin: 0; }
+.weddingModels a.btnPrimary { text-decoration: none; margin: 0; }
+#wedding-models > h3 { margin-top: 2rem; }
+.imageGrid { display: grid; gap: 1.25rem; }
+#wedding-timing ol { padding-left: 1.45rem; }
+#wedding-timing li { padding-left: .4rem; max-width: 78ch; }
+#wedding-timing li + li { margin-top: .9rem; }
+#wedding-timing li::marker { color: var(--champagne); font-weight: 600; }
+.imageGrid figure { min-width: 0; margin: 0; }
+.imageGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.imageGrid figure:first-child img { object-position: center 65%; }
+.imageGrid figcaption { margin-top: .6rem; color: rgba(255,255,255,.74); font-size: .9rem; line-height: 1.5; }
+.faqList { display: grid; gap: .7rem; min-width: 0; }
+.faqList details { border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 1rem 1.1rem; background: rgba(255,255,255,.035); }
+.faqList summary { cursor: pointer; color: #fff; font-weight: 600; }
+.faqList details p { margin-top: 1rem; }
+.relatedLinks { display: flex; flex-wrap: wrap; gap: .65rem; }
+.relatedLinks a { padding: .65rem .85rem; border-radius: 999px; border: 1px solid rgba(231,220,198,.16); color: var(--champagne); }
+.relatedLinks a:hover { border-color: rgba(231,220,198,.5); color: white; }
+.seoMain .ctaPanel { text-align: center; }
+.seoMain .ctaPanel h2::after { margin-inline: auto; }
+.seoMain .ctaPanel p { margin: 0 auto 1.25rem; }
+.seoMain .ctaPanel .btn { margin: .3rem; }
+
+@media (min-width: 701px) {
+  .imageGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .seoHero { --hero-shade: .7; background-position: center; }
+}
+@media (min-width: 900px) {
+  .seoMain .container > section:not(.ctaPanel,:has(.imageGrid),#wedding-packages) {
+    display: grid;
+    align-content: start;
+    align-items: start;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .seoMain section:not(#wedding-packages,#wedding-models) > h2 { grid-row: 1; grid-column: 1; margin: 0; }
+  .seoMain section > :is(p,ol,.faqList,.relatedLinks) { grid-column: 2; }
+  #wedding-models > :is(h2,.weddingModels) { grid-column: 1 / -1; }
+  #wedding-models > h2, .seoMain section:has(.imageGrid) h2 { margin-bottom: 1.4rem; }
+  #wedding-models > h3 { margin: 0; }
+  #wedding-models .weddingModels { margin-bottom: 2rem; }
+  #wedding-timing > p { grid-column: 1; }
+  #wedding-timing > h2 { margin-bottom: 1.1rem; }
+  #wedding-timing > ol { grid-row: 1 / 5; grid-column: 2; margin: 0; }
+}
+
+/* Wedding prices. Each duration compares the two cars. Only the additional
+   mileage plans below the table are identical for both models. */
+.weddingRates {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+.weddingRates :is(th,td) {
+  padding: 1.1rem clamp(.85rem,1.8vw,1.75rem);
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+  text-align: left;
+}
+.weddingRates thead th {
+  font-size: var(--lo-note);
+  font-weight: 600;
+  color: var(--champagne);
+}
+.weddingRates thead th:first-child { width: 21%; }
+.weddingRates thead th:nth-child(2) { width: 39%; }
+.weddingRates tbody th { font: 600 var(--lo-subheading)/1.15 var(--lo-display-face); }
+.weddingRates tbody th span, .weddingRates strong span {
+  display: block;
+  margin-top: .2rem;
+  color: #c4c2c1;
+  font: 400 var(--lo-note)/1.45 var(--lo-text-face);
+}
+.weddingRates .weddingPlan {
+  color: rgba(255,255,255,.8);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.weddingRates .weddingPlan a { display: inline; margin: 0; line-height: inherit; color: var(--champagne); text-decoration: underline; text-underline-offset: .2em; }
+.weddingRates p > span { display: none; }
+.weddingRates strong { display: block; font-size: 1.125rem; line-height: 1.4; font-weight: 600; }
+.weddingRates strong, .weddingMileage b { font-variant-numeric: tabular-nums; }
+.weddingRates .suggestedDuration {
+  background: rgba(231,220,198,.055);
+  box-shadow: inset 2px 0 var(--champagne);
+}
+.weddingRates .suggestedDuration :is(th,strong) { color: var(--champagne); }
+.weddingMileage { border-bottom: 1px solid var(--hairline); }
+.weddingMileage summary {
+  padding: 1rem clamp(.85rem,1.8vw,1.75rem);
+  color: var(--champagne);
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.weddingMileage dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(16rem,100%),1fr));
+  gap: 1.5rem clamp(1.5rem,3vw,3rem);
+  padding: .4rem clamp(.85rem,1.8vw,1.75rem) 1.5rem;
+  margin: 0;
+}
+.weddingMileage dt { margin-bottom: .5rem; font-weight: 600; }
+.weddingMileage dd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .1rem .7rem;
+  margin: .3rem 0 0;
+  color: #c4c2c1;
+  font-size: var(--lo-note);
+}
+.weddingMileage b { color: var(--text); font-weight: 600; }
+.weddingTerms {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 3rem;
+}
+.weddingTerms p { font-size: var(--lo-note); color: #c4c2c1; }
+.weddingTerms p span { white-space: nowrap; }
+.weddingTerms .btn { flex: 0 0 auto; }
+#wedding-packages :is(a,summary):focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+@media (max-width: 60rem) {
+  .weddingTerms { flex-direction: column; align-items: flex-start; }
+}
+/* Keep real row and column headings for assistive technology on phones.
+   Display both labelled quotes directly below the plan, without scrolling. */
+@media (max-width: 50rem) {
+  .weddingRates, .weddingRates tbody { display: block; }
+  .weddingRates thead {
+    position: absolute;
+    width: 1px; height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .weddingRates tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .6rem .75rem;
+    padding: 1.2rem clamp(.7rem,3vw,1.4rem);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .weddingRates tbody :is(th,td) { padding: 0; border: 0; }
+  .weddingRates tbody th, .weddingRates .weddingPlan { grid-column: 1 / -1; }
+  .weddingRates tbody th span { display: inline-block; margin: .2rem 0 0 .5rem; }
+  .weddingRates p > span {
+    display: block;
+    color: var(--champagne);
+    margin: .2rem 0;
+    font-size: var(--lo-caption);
+  }
+  .weddingRates strong { font-size: 1.05rem; }
+  .weddingRates strong span { font-size: var(--lo-caption); }
+}

@@ -15,14 +15,88 @@
   #top .offerCar img { width: 100%; aspect-ratio: 1.95; height: auto; object-fit: cover; }
   #top .offerCopy { padding: clamp(1.5rem, 2vw, 2rem); }
   #top .offerCopy p { max-width: 62ch; }
-  #top .container:has(#offerTerms) {
+  .reviewPaging { display: inline-flex; gap: .45rem; }
+  .reviewPaging button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+  .reviewPaging button:disabled { opacity: .35; cursor: default; }
+  .loReviewsHeader:has(.reviewPaging) .loReviewsScore { margin-left: auto; }
+  #customer-reviews:has(.reviewPaging) .loReviewsGrid { scrollbar-width: none; }
+}
+
+/* The organic offer identifies Home. Paid pages replace it and retain
+   their campaign layouts, including the additional seasonal note. */
+#top.offerIntro .offerProse { display: contents; }
+/* On wide screens the model comparison balances the introduction.
+   In single-column layouts the adjoining copy and photos already do that. */
+#top.offerIntro .offerModels { display: none; }
+.requestContactCard .requestProfile { display: none; }
+@media (min-width: 1000px) {
+  #top.offerIntro > .container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1.5rem, 2vw, 2.5rem);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(2.25rem, 5vw, 5.5rem);
+    align-items: start;
   }
-  #top .container > :is(.eyebrow, h1, .heroPills, .offerCars) { grid-column: 1 / -1; }
-  #top .offerLead { max-width: 62ch; margin-block: .65rem 0; }
-  .homeHandover {
+  #top.offerIntro :is(#offerEyebrow,#offerTitle,#offerModels) { grid-column: 1; }
+  #top.offerIntro #offerTitle { margin: 0; }
+  #top.offerIntro .offerProse {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: center;
+    max-width: 74ch;
+  }
+  #top.offerIntro .offerLead { max-width: none; margin: 0; }
+  #top.offerIntro #offerTerms { margin-top: 1rem; }
+  #top.offerIntro .offerModels {
+    display: grid;
+    grid-template-columns: max-content minmax(0,1fr);
+    margin: 1.4rem 0 0;
+    font: 400 var(--lo-note)/1.5 var(--lo-text-face);
+    color: #d0cdca;
+  }
+  #top.offerIntro .offerModels :is(dt,dd) {
+    margin: 0;
+    padding-block: .7rem;
+    border-top: 1px solid var(--hairline);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  /* Keep the longer engine description in two balanced lines when necessary. */
+  #top.offerIntro .offerModels dd:last-of-type { text-wrap: balance; }
+  #top.offerIntro .offerModels dt {
+    padding-inline-end: clamp(1rem,1.8vw,1.75rem);
+    font-weight: 580;
+    color: var(--champagne, #e4d8bf);
+  }
+  #top.offerIntro .offerCars {
+    grid-column: 1 / -1;
+    margin-top: clamp(1.8rem, 2.5vw, 2.6rem);
+    padding-top: clamp(1.6rem, 2vw, 2rem);
+    border-top: 1px solid var(--hairline);
+  }
+  #top.offerIntro .offerCopy h2 { margin-bottom: .8rem; }
+  #top.offerIntro .offerLinks { padding-top: .35rem; }
+
+  #top.offerIntro ~ #pricing > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  #top.offerIntro ~ #pricing :is(#packagesTitle,#packagesSub,#packagesSub + p) { grid-column: 1; }
+  #top.offerIntro ~ #pricing .fleetField {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: end;
+    margin-block: 0;
+  }
+  #top.offerIntro ~ #pricing #rateModel { min-width: 14rem; }
+  #top.offerIntro ~ #pricing > .container > :is(#packagesGrid,#packagesGrid ~ *) { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1200px) {
+  .homeHandover:not(:has(#personal-ferrari)) {
     display: grid;
     grid-template-columns: 5fr 6fr;
     gap: clamp(3rem, 6vw, 7rem);
@@ -31,11 +105,326 @@
     box-sizing: border-box;
     margin-inline: auto;
   }
-  .homeHandover > section { min-width: 0; padding-block: 0; }
-  .homeHandover .container { padding-inline: 0; }
-  .reviewPaging { display: inline-flex; gap: .45rem; }
-  .reviewPaging button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; color: inherit; background: transparent; font: inherit; cursor: pointer; }
-  .reviewPaging button:disabled { opacity: .35; cursor: default; }
-  .loReviewsHeader:has(.reviewPaging) .loReviewsScore { margin-left: auto; }
-  #customer-reviews:has(.reviewPaging) .loReviewsGrid { scrollbar-width: none; }
+  .homeHandover:not(:has(#personal-ferrari)) > section { min-width: 0; padding-block: 0; }
+  .homeHandover:not(:has(#personal-ferrari)) .container { padding-inline: 0; }
+}
+
+/* Personal handover. Each image belongs to its existing data-only-model
+   block, so the same selector drives the photograph, copy and link. */
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) {
+  --hand-pad: clamp(1.3rem,2.65vw,2.8rem);
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--max);
+  padding: 2rem 1.5rem;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+#top.offerIntro ~ .homeHandover > section { padding: 0; min-width: 0; display: grid; }
+#main-content #personal-ferrari > .container,
+#main-content .homeHandover:has(#personal-ferrari) #airport-handover > .container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--hand-pad);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(120deg,rgba(235,222,198,.046),rgba(235,222,198,.012)),#101013;
+}
+#main-content #personal-ferrari .handoverPhoto {
+  width: calc(100% + 2 * var(--hand-pad));
+  max-width: none;
+  margin: calc(-1 * var(--hand-pad)) calc(-1 * var(--hand-pad)) 0;
+  margin-bottom: var(--hand-pad);
+  display: block;
+  aspect-ratio: 2.1;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) .sectionTitle {
+  margin: 0 0 1rem;
+}
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) .sectionTitle::after { display: none; }
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) .sectionSubtitle {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+}
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) .sectionSubtitle:last-of-type { margin-bottom: 1.6rem; }
+#top.offerIntro ~ :is(.homeHandover,#personal-ferrari) .btn {
+  margin-top: auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+@media (min-width: 761px) {
+  #main-content > #personal-ferrari > .container {
+    display: grid;
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+    grid-template-rows: 1fr auto 1fr;
+    padding: 0;
+    column-gap: var(--hand-pad);
+    min-height: clamp(21rem,26vw,26rem);
+  }
+  #main-content > #personal-ferrari .handoverPhoto {
+    grid-area: 1 / 1 / 4 / 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    aspect-ratio: auto;
+    contain: size;
+  }
+  #main-content > #personal-ferrari .sectionTitle {
+    align-self: end;
+    margin-top: var(--hand-pad);
+  }
+  #main-content > #personal-ferrari .container > :not(.handoverPhoto) {
+    grid-column: 2;
+    margin-right: var(--hand-pad);
+  }
+  #main-content > #personal-ferrari .btn {
+    align-self: start;
+    justify-self: start;
+    margin-block: 0 var(--hand-pad);
+  }
+}
+/* English has a separate airport guide with its own link. */
+@media (min-width: 980px) {
+  #top.offerIntro ~ .homeHandover:has(#personal-ferrari) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(1.5rem,2vw,2.5rem);
+  }
+  #main-content .homeHandover #personal-ferrari .handoverPhoto {
+    aspect-ratio: 2.9;
+    flex: 1 0 auto;
+    max-height: 17rem;
+  }
+  #main-content .homeHandover:has(#personal-ferrari) #airport-handover .container {
+    background: linear-gradient(135deg,rgba(232,207,167,.048),transparent 67%),#111114;
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  #top.offerIntro ~ :is(.homeHandover,#personal-ferrari) {
+    padding: 1.35rem 1rem;
+    --hand-pad: clamp(1rem,5vw,1.45rem);
+  }
+}
+
+/* Keep the existing controls, backup email path and masked form intact. */
+@media (min-width: 1080px) {
+  #top.offerIntro ~ #request > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem,4.2vw,4.5rem);
+    align-items: start;
+  }
+  #top.offerIntro ~ #request .requestLayout { display: contents; }
+  #top.offerIntro ~ #request :is(#requestTitle,#requestSub,.requestContactCard) {
+    grid-column: 1;
+    min-width: 0;
+  }
+  #top.offerIntro ~ #request #requestTitle { margin: .55rem 0 1.15rem; }
+  #top.offerIntro ~ #request #requestSub { margin: 0; max-width: 48ch; }
+  #top.offerIntro ~ #request .requestContactCard {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    margin: 1.55rem 0 0;
+    padding: 0;
+  }
+  #top.offerIntro ~ #request .requestContactCard .requestProfile {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.15;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 13px;
+    margin-bottom: 1.85rem;
+  }
+  #top.offerIntro ~ #request .requestProfile[data-only-model="portofino"] { object-position: 50% 59%; }
+  #top.offerIntro ~ #request .requestContactCard::before,
+  #top.offerIntro ~ #request .requestContactCard::after { display: none; }
+  #top.offerIntro ~ #request .requestCardHeader {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #top.offerIntro ~ #request #directTitle { font-size: var(--lo-subheading); }
+  #top.offerIntro ~ #request #directBody { font-size: var(--lo-note); line-height: 1.55; }
+  #top.offerIntro ~ #request .requestContactCard ul { list-style: none; padding-left: 0 !important; }
+  #top.offerIntro ~ #request .requestContactCard li { margin-block: .35rem; }
+  #top.offerIntro ~ #request .requestContactCard li::before {
+    content: "";
+    display: inline-block;
+    width: .84rem;
+    border-top: 1px solid #cab489;
+    margin: 0 .65rem .28rem 0;
+  }
+  #top.offerIntro ~ #request .requestContactCard .ctaRow { gap: .6rem; margin-top: 1.5rem; }
+  #top.offerIntro ~ #request .requestContactCard .ctaBtn {
+    min-height: 44px;
+    padding: .7rem 1rem;
+    border-radius: 999px;
+    font-size: .9rem;
+  }
+  #top.offerIntro ~ #request .formCard {
+    grid-area: 1 / 2 / -1 / 3;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1.3rem,1.85vw,2rem);
+    border: 1px solid rgba(231,220,198,.21);
+    background: #101014;
+  }
+  #top.offerIntro ~ #request .bookingForm {
+    grid-template-columns: minmax(0,1fr);
+    gap: 1rem;
+  }
+  #top.offerIntro ~ #request .bookingForm :is(.grid12,.fieldGroup,.loBookingRateRow,.loBookingDateRow) { min-width: 0; }
+  #top.offerIntro ~ #request .fieldGroup { gap: .42rem; }
+  #top.offerIntro ~ #request .formCard h3 { font-size: var(--lo-subheading); margin: 0; }
+  #top.offerIntro ~ #request .fieldGroup :is(.carChoice, .formPickupLabel) > label, #top.offerIntro ~ #request .fieldGroup > label { color: #dfd9cf; font-size: .875rem; }
+  #top.offerIntro ~ #request .bookingForm :is(input,select,textarea):not([type="hidden"]) {
+    min-width: 0;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    border-color: rgba(231,220,198,.22);
+    background-color: #0b0b10;
+  }
+  #top.offerIntro ~ #request .bookingForm :is(input,select,textarea):focus-visible { outline: 2px solid #e7d3ac; outline-offset: 2px; }
+  #top.offerIntro ~ #request #notes { min-height: 5rem; }
+  #top.offerIntro ~ #request #btnSubmit { min-height: 48px; }
+}
+
+#top.offerIntro ~ #request #btnSubmit { justify-content: center; }
+
+@media (min-width: 900px) {
+  /* Leave enough space for a full tariff name and the longest airport
+     label. If either needs more room, give each its own line. */
+  #top.offerIntro ~ #request .bookingForm .loBookingRateRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  #top.offerIntro ~ #request .loBookingRateRow > .fieldGroup:first-child { flex: 1 1 25.25rem; }
+  #top.offerIntro ~ #request .loBookingRateRow > .fieldGroup:last-child { flex: 1 1 21rem; }
+  #top.offerIntro ~ #request:lang(it) .loBookingRateRow > .fieldGroup:first-child { flex-basis: 27rem; }
+  #top.offerIntro ~ #request:lang(it) .loBookingRateRow > .fieldGroup:last-child { flex-basis: 24.5rem; }
+}
+
+
+/* Group the label and model selector as a unit. The note only sits
+   alongside them when the form itself has enough reading width. */
+#request #quoteForm .fieldGroup.requestCar {
+  display: flex;
+  flex-flow: row wrap;
+  /* Match the contact grid below, with room for the longer German label. */
+  --choice-min: 14rem;
+  gap: .65rem .75rem;
+  align-items: center;
+  min-width: 0;
+}
+#request #quoteForm .requestCar:lang(de) { --choice-min: 15.5rem; }
+#quoteForm .carChoice {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  flex: 1 1 var(--choice-min);
+  min-width: 0;
+}
+#quoteForm #carId { box-sizing: border-box; min-width: 0; width: 100%; }
+#quoteForm #carNote {
+  /* On laptops, let the note use the space beside the smallest usable
+     selector. Below 20rem it wraps. On wide forms keep the 1:2 grid. */
+  flex: 2 1 clamp(20rem, 100% - var(--choice-min) - .75rem, 2 * var(--choice-min) + .75rem);
+  min-width: 0;
+  margin: 0;
+  font-size: var(--lo-note);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* Keep the input aligned with Rate. Reserve the neighbouring gap for
+   the transparent part of the button, without covering either select. */
+@supports selector(:popover-open) {
+  #quoteForm .formPickupLabel {
+    display: flex;
+    position: relative;
+    align-self: flex-start;
+  }
+  #quoteForm .formPickupLabel > .pickupInfo {
+    position: absolute;
+    inset-inline-start: 100%;
+    bottom: -.25rem;
+    margin: 0;
+  }
+  #quoteForm .formPickupLabel > .pickupInfo > span {
+    position: absolute;
+    left: 4px;
+    bottom: calc(.45rem + 2px);
+  }
+  @media (pointer: coarse), (max-width: 35rem) {
+    #quoteForm .formPickupLabel > .pickupInfo { width: 44px; min-height: 44px; }
+    #request #quoteForm .loBookingRateRow { row-gap: 1.25rem; margin-top: .5rem; }
+  }
+}
+
+/* Keep the small clear mark inside the date field with a full touch target. */
+#quoteForm .rentalDateField {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+}
+#quoteForm #preferredDate {
+  padding-inline-end: 44px;
+  cursor: pointer;
+}
+/* Fit a full date beside the clear button when enlarged text leaves little room. */
+@container (width < calc(7rem + 44px)) {
+  #quoteForm #preferredDate {
+    padding-inline-start: 8px;
+    font-size: min(.95rem, (100cqi - 56px) / 6.5);
+  }
+}
+#quoteForm .loBookingDateRow :is(#preferredDate, #pickupTime) { min-height: 44px; }
+#calClear {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block: 0;
+  margin-block: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: .4rem;
+  color: var(--champagne, #e7dcc6);
+  font: 400 1.625rem/1 var(--lo-text-face, sans-serif);
+  cursor: pointer;
+}
+#calClear:hover { color: #fff; }
+#calClear:focus-visible { outline-offset: -4px !important; }
+
+/* Keep text legible on WebKit's native system background. */
+#quoteForm select { color-scheme: dark; }
+/* A native selection can cut off its fee on narrow fields. */
+#quoteForm .loBookingRateRow select { white-space: nowrap; text-overflow: ellipsis; }
+#quoteForm .loChoiceDetail:empty { display: none; }
+#quoteForm .loChoiceDetail {
+  display: block;
+  color: var(--champagne, #e7dcc6);
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }

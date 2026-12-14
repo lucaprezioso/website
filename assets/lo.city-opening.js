@@ -144,7 +144,8 @@
       button.append(check);
 
       const slot = button.querySelector('.zm-pic');
-      const picture = original.querySelector('[data-city-car="' + model + '"] .cityCarPhoto');
+      const fallback = original.querySelector('[data-city-car="' + model + '"]');
+      const picture = fallback.querySelector('.cityCarPhoto');
       const widePhoto = picture.querySelector('source[media="(max-width: 600px)"]');
       // Use the approved wide photograph for cards, retaining the fallback
       // image, alt text and the original source set for the no-script layout.
@@ -527,10 +528,6 @@
       if (url.pathname === path) return;
       location.assign(window.__LO__?.withAttributionParams(url.href) || url.href);
     }
-  }, true);
-
-  document.addEventListener('change', event => {
-    if (event.target.matches('[data-region-selector]')) selectCar(event.target.value);
   }, true);
 
   function onHistory() {

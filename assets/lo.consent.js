@@ -10,7 +10,11 @@
   var MAX_AGE_SECONDS = Math.floor(MAX_AGE_MS / 1000);
 
   var googleTagLoaded = false;
-  var currentChoice = readChoice();
+  // A visitor can reject while this deferred script is still downloading.
+  // Never start a previously granted session ahead of that decision.
+  var pending = window.__LO_CONSENT_PENDING__;
+  var currentChoice = pending === "reject" || pending === "page" ? null : readChoice(true);
+  var consentChannel;
   var lastGoogleChoice = currentChoice;
   // Page URLs, referrers and clicked links can appear in a Clarity recording.
   // Changing Clarity eligibility must never rewrite Google's landing URL.
@@ -30,7 +34,7 @@
 
   // Keep query strings out of the next document's referrer. Clean paid pages
   // also use origin-only referrals because organic pages do not link back to
-  // their campaign destinations. The current URL and Google linker stay intact.
+  // their campaign destinations. Validated Google click fields and linker values stay intact.
   var paidPage = /^(?:\/(?:en|it))?\/ads\//.test(location.pathname);
   if (production && (location.search || paidPage)) {
     var referrerPolicy = document.createElement('meta');
@@ -38,6 +42,10 @@
     referrerPolicy.content = 'strict-origin';
     document.head.appendChild(referrerPolicy);
   }
+
+  // Clean the public landing address before either vendor can read it.
+  // Keep the strict referrer policy above even when no parameters remain.
+  if (production && trackingEnabled && location.search) cleanCampaignEntry();
 
   var safeDocument = trackingEnabled && production && canGuardNavigation && safeClarityAddress(new URL(location.href));
   var safeEntry = safeDocument && safeClarityReferrer(document.referrer);
@@ -147,6 +155,14 @@
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY || e.key === null) refreshConsent();
   });
+  // A cookie or session write alone does not produce a cross-tab storage
+  // event. Share only the preference record, including when storage is full.
+  try {
+    consentChannel = new BroadcastChannel(STORAGE_KEY);
+    consentChannel.onmessage = function (e) { refreshConsent(parseChoice(e.data)); };
+  } catch (_) {
+    window.addEventListener("focus", function () { if (readChoice()) refreshConsent(); });
+  }
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) refreshConsent();
   });
@@ -156,6 +172,10 @@
   };
 
   window.__LO_CONSENT__ = {
+    // The language switcher and enquiry receipt share the landing allowlist.
+    canForwardAttribution: function (key, value) {
+      return campaignValue(key, value) || (key === '_gl' && googleLinker(value));
+    },
     googleAllowed: function () { return Boolean(safeGoogleEntry && !googleRetired && googleAddress(new URL(location.href))); },
     clarityAllowed: function () { return Boolean(clarityReleased && clarityPermitted()); },
     getChoice: function () {
@@ -255,43 +275,73 @@
     } catch (error) {}
   }
 
-  function readChoice(mirror) {
+  function samePermissions(a, b) {
+    return a === b || Boolean(a && b && a.analytics === b.analytics &&
+      a.ads === b.ads && clarityMode(a) === clarityMode(b));
+  }
+
+  function newerChoice(a, b) {
+    if (!a || !b) return a || b;
+    var difference = Date.parse(a.timestamp) - Date.parse(b.timestamp);
+    if (difference !== 0) return difference > 0 ? a : b;
+    if (samePermissions(a, b)) return a;
+    // Equally recent conflicting records may only retain shared permissions.
+    return copyChoice({
+      version: CONSENT_VERSION, timestamp: a.timestamp,
+      analytics: a.analytics && b.analytics, ads: a.ads && b.ads,
+      clarity: a.clarity && b.clarity, pageClarity: a.pageClarity && b.pageClarity
+    });
+  }
+
+  function readChoice(reconcile) {
     var rawValues = [];
-    try {
-      rawValues.push(window.localStorage.getItem(STORAGE_KEY));
-    } catch (error) {}
-    try {
-      rawValues.push(readConsentCookie());
-    } catch (error) {}
-    try {
-      rawValues.push(window.sessionStorage.getItem(STORAGE_KEY));
-    } catch (error) {}
+    try { rawValues.push(window.localStorage.getItem(STORAGE_KEY)); } catch (_) {}
+    try { rawValues.push(readConsentCookie()); } catch (_) {}
+    try { rawValues.push(window.sessionStorage.getItem(STORAGE_KEY)); } catch (_) {}
 
-    for (var i = 0; i < rawValues.length; i += 1) {
-      var choice = parseChoice(rawValues[i]);
-      if (choice) {
-        if (mirror !== false) saveChoice(choice);
-        return choice;
+    var records = rawValues.map(parseChoice);
+    var choice = records.reduce(newerChoice, null);
+    // A restored tab may still have its own earlier session grant. Repair
+    // conflicting copies now, before another store becomes unavailable.
+    if (reconcile && choice && records.some(function (record) {
+      return record && !samePermissions(record, choice);
+    })) saveChoice(choice);
+    if (!choice && rawValues.some(Boolean)) clearStoredChoice();
+    return choice;
+  }
+
+  function writeStorage(name, raw) {
+    try {
+      var store = window[name];
+      try {
+        store.setItem(STORAGE_KEY, raw);
+      } catch (_) {
+        // A rejection takes a few more bytes than a grant. Recover that
+        // space by omitting the constant restored by copyChoice on read.
+        var compact = JSON.parse(raw);
+        delete compact.necessary;
+        raw = JSON.stringify(compact);
+        store.setItem(STORAGE_KEY, raw);
       }
-    }
-
-    if (rawValues.some(function (raw) { return Boolean(raw); })) clearStoredChoice();
-    return null;
+      if (store.getItem(STORAGE_KEY) === raw) return;
+    } catch (_) {}
+    // If even the compact record failed, invalidate the stale copy.
+    try { window[name].removeItem(STORAGE_KEY); } catch (_) {}
   }
 
   function saveChoice(choice) {
     var raw = JSON.stringify(choice);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, raw);
-    } catch (error) {}
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, raw);
-    } catch (error) {}
+    writeStorage("localStorage", raw);
+    writeStorage("sessionStorage", raw);
+    var cookieSaved = false;
     try {
       writeConsentCookie(raw);
-    } catch (error) {
-      // The choice still applies to the current page when storage is unavailable.
+      cookieSaved = readConsentCookie() === raw;
+    } catch (_) {}
+    if (!cookieSaved) {
+      try { document.cookie = COOKIE_NAME + "=; Max-Age=0; Path=/; SameSite=Lax"; } catch (_) {}
     }
+    try { if (consentChannel) consentChannel.postMessage(raw); } catch (_) {}
   }
 
   function consentValues(choice) {
@@ -318,20 +368,17 @@
   }
 
   function updateConsent(choice) {
-    if (clarityReleased) {
-      // Clarity listens to live Google consent updates. Apply real changes as
-      // defaults on a fresh document, before starting the separately permitted
-      // recorder. A repeat save or cross-tab refresh needs no Google update.
-      if (releasedMode === clarityMode(choice) && lastGoogleChoice &&
-          lastGoogleChoice.analytics === choice.analytics && lastGoogleChoice.ads === choice.ads) return true;
-      syncClarity(choice, true);
-      return false;
-    }
+    if (clarityReleased && samePermissions(lastGoogleChoice, choice)) return true;
+    // Clarity listens to live Google updates. Retire it first, then apply
+    // the new Google permissions here even if navigation is cancelled.
+    var restart = clarityReleased;
+    if (restart) retireClarity();
     lastGoogleChoice = choice;
     window.gtag("consent", "update", consentValues(choice));
-    return true;
+    clearDeclinedGoogleCookies(choice);
+    if (restart && samePermissions(choice, readChoice())) window.location.reload();
+    return !restart;
   }
-
 
   function samePath(a, b) {
     return Boolean(a && b && a.replace(/\/$/, '') === b.replace(/\/$/, ''));
@@ -422,6 +469,55 @@
     if (key === '_gl') return googleLinker(value);
     return samePath(url.pathname, '/enquiry-received') &&
       /^(?:submitted|local|conversion_fallback)$/.test(key) && value === '1';
+  }
+
+  function cleanCampaignEntry() {
+    var url = new URL(location.href);
+    if (url.search.length > 2048 || !samePath(url.pathname, publicPath) ||
+        url.username || url.password || !safeFragment(url.hash)) return;
+
+    // No Meta or Microsoft Ads pixel uses these identifiers. A click ID alone
+    // is not evidence of paid traffic. Keep genuine campaign tags and Google's
+    // validated linker intact, without passing Meta or Microsoft IDs to replay.
+    var ignored = new Set(['fbclid', 'msclkid']);
+    var utm = /^utm_(?:source|medium|campaign|id|content|term|source_platform|creative_format|marketing_tactic)$/;
+    var drop = new Set();
+    var repeated = false;
+    var seen = new Map();
+    for (var pair of url.searchParams) {
+      var key = pair[0], value = pair[1];
+      if (ignored.has(key)) {
+        if (!/^[a-zA-Z0-9._~-]{1,512}$/.test(value)) return;
+        drop.add(key);
+      } else if (utm.test(key)) {
+        // Drop unrecognised ordinary labels instead of forwarding free text.
+        // Private-looking values and unrelated fields still fail closed.
+        if (!campaignValue(key, value)) {
+          if (!/^[\p{L}\d _./|–—-]{0,128}$/u.test(value) || /\d{7}/.test(value)) return;
+          drop.add(key);
+        }
+        if (seen.has(key)) {
+          if (seen.get(key) !== value) drop.add(key);
+          else repeated = true;
+        }
+      } else if (seen.has(key) || !(campaignValue(key, value) || googleOnlyField(key, value, url))) {
+        return;
+      }
+      seen.set(key, value);
+    }
+    if (!drop.size && !repeated) return;
+    // Preserve the exact encoding of all retained fields and the booking hash.
+    seen.clear();
+    var keep = url.search.slice(1).split('&').filter(function (part) {
+      var name = new URLSearchParams(part).keys().next().value;
+      if (!name || drop.has(name) || seen.has(name)) return false;
+      seen.set(name, true);
+      return true;
+    });
+    url.search = keep.join('&');
+    if (!googleAddress(url)) return;
+    try { history.replaceState(history.state, '', url.href); }
+    catch (_) { /* Eligibility below still checks the actual address. */ }
   }
 
   function safeQuery(url, google) {
@@ -561,20 +657,22 @@
     }
   }
 
-  function syncClarity(choice, restart) {
-    var mode = clarityMode(choice);
-    if (clarityReleased && (restart || mode !== releasedMode || !clarityPermitted())) {
-      // Never upgrade an existing page-only identity, or carry a previous
-      // linked session into the limited mode. Resume in a fresh document.
-      clarityRetired = true;
-      try {
-        if (releasedMode === 'full') {
-          window.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
-        }
-        stopClarity();
-      } finally {
-        try { clearClarityCookies(); } finally { window.location.reload(); }
+  function retireClarity() {
+    // Only a fresh document can start a different recording mode.
+    clarityRetired = true;
+    try {
+      if (releasedMode === 'full') {
+        window.clarity('consentv2', { analytics_Storage: 'denied', ad_Storage: 'denied' });
       }
+    } catch (_) {}
+    try { stopClarity(); } catch (_) {}
+    clearClarityCookies();
+  }
+
+  function syncClarity(choice) {
+    var mode = clarityMode(choice);
+    if (clarityReleased && (mode !== releasedMode || !clarityPermitted())) {
+      retireClarity();
       return;
     }
     if (production && mode !== 'full') clearClarityCookies();
@@ -641,16 +739,24 @@
 
   function clearClarityCookies() {
     try { window.sessionStorage.removeItem("_cltk"); } catch (_) {}
-    if (!/(?:^|;\s*)_(?:clck|clsk)=/.test(document.cookie)) return;
-    ["_clck", "_clsk"].forEach(function (name) {
-      ["", "; Domain=" + window.location.hostname].forEach(function (domain) {
-        document.cookie = name + "=; Max-Age=0; Path=/; SameSite=Lax" + domain;
+    try {
+      if (!/(?:^|;\s*)_(?:clck|clsk)=/.test(document.cookie)) return;
+      ["_clck", "_clsk"].forEach(function (name) {
+        ["", "; Domain=" + window.location.hostname].forEach(function (domain) {
+          document.cookie = name + "=; Max-Age=0; Path=/; SameSite=Lax" + domain;
+        });
       });
-    });
+    } catch (_) { /* Cookie restrictions must not interrupt consent changes. */ }
   }
 
-  function refreshConsent() {
-    var stored = readChoice(false);
+  function refreshConsent(notification) {
+    var stored = newerChoice(readChoice(), notification || null);
+    if (stored && currentChoice) stored = newerChoice(stored, currentChoice);
+    if (stored) writeStorage("sessionStorage", JSON.stringify(stored));
+    if (samePermissions(stored, currentChoice)) {
+      currentChoice = stored;
+      return;
+    }
     currentChoice = stored;
     if (interfaceReady) {
       if (stored) closeBanner();
@@ -739,6 +845,9 @@
   }
 
   function applyChoice(analytics, ads, mode) {
+    var previous = newerChoice(currentChoice, readChoice());
+    var now = Date.now();
+    var timestamp = previous ? Math.max(now, Date.parse(previous.timestamp) + 1) : now;
     var choice = {
       version: CONSENT_VERSION,
       necessary: true,
@@ -746,7 +855,7 @@
       pageClarity: mode === "page" && !analytics && !ads,
       analytics: Boolean(analytics),
       ads: Boolean(ads),
-      timestamp: new Date().toISOString()
+      timestamp: new Date(Math.min(timestamp, now + 5 * 60 * 1000)).toISOString()
     };
 
     currentChoice = choice;
@@ -755,8 +864,6 @@
     saveChoice(choice);
     var continuing = updateConsent(choice);
     if (delayedGoogle) loadGoogleTag();
-
-    clearDeclinedGoogleCookies(choice);
 
     try {
       window.dispatchEvent(new CustomEvent("lo:consentchange", { detail: copyChoice(choice) }));

@@ -1,0 +1,162 @@
+/* Shared by the two rental pages, the two model guides and the photo shoot.
+   Keep the global type scale, page gutters and mobile gallery controls. */
+#main-content[data-model-layout] :is(.modelGallery,.shootImages) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* The 458 front view sits 72% down its portrait original. Centre the car,
+   keeping the whole bumper and contact shadow inside the landscape frame. */
+[data-model-layout] :is(.modelGallery,.shootImages) img[src*="458-model-front-"] {object-position:50% 93%}
+[data-model-layout] .modelGallery img[src*="458-model-rear-"] {object-position:50% 86%}
+[data-model-layout] :is(.modelGallery,.shootImages) img[src*="458-model-profile-"] {object-position:50% 72%}
+[data-model-layout] .modelGallery img[src*="458-model-wheel-"] {object-position:50% 45%}
+[data-model-layout] .shootImages img[src*="steering-wheel"] {object-position:50% 44%}
+#main-content[data-model-layout] .modelGallery img[src*="portofino-"] {aspect-ratio:3 / 2}
+#main-content[data-model-layout] :is(.modelGallery,.shootImages) figcaption {font-size:var(--lo-note);line-height:1.5}
+#main-content[data-model-layout] .btn {max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+[data-model-layout] :is(.modelGallery,.loGuideTable,section[id]) {scroll-margin-top:6rem}
+[data-model-layout] .modelGallery:focus-visible {outline:2px solid #d6b56d;outline-offset:4px}
+
+/* Each model guide has a two-column specification table. Give its cells
+   room to wrap rather than making the reader pan on a phone. */
+[data-model-layout="guide"] .loGuideTable table {min-width:0}
+[data-model-layout="guide"] .loGuideTable :is(th,td) {overflow-wrap:anywhere;hyphens:auto}
+[data-model-layout="guide"] .loGuideTable tr > :first-child {width:38%}
+[data-model-layout="guide"] .seoHero h1 {max-width:none}
+@media(max-width:1199px){
+  #main-content[data-model-layout="guide"] .seoMain {padding-block:1.5rem 3rem}
+  [data-model-layout="guide"] .seoMain .container > section:not(.loGuideCta) {padding:1.65rem 0;margin:0}
+  [data-model-layout="guide"] .seoMain .container > section:first-child {padding-top:0}
+  [data-model-layout="guide"] .seoMain .container > section:not(:has(h2)) {padding-top:0}
+  [data-model-layout="guide"] .seoMain .container > section > h2 {margin-top:0}
+  [data-model-layout="guide"] .seoMain .container > section > :last-child {margin-bottom:0}
+  [data-model-layout="guide"] .seoMain .container > section + section:has(h2) {border-top:1px solid rgba(232,221,196,.19)}
+}
+@media(max-width:680px){
+  [data-model-layout="guide"] .seoHero {padding-block:6.25rem 2.5rem}
+  [data-model-layout="guide"] .loGuideTable :is(th,td) {padding:.75rem .45rem}
+  [data-model-layout="guide"] .loModelPhoto > img[src*="portofino-"] {aspect-ratio:3/2}
+}
+
+/* The photograph is separate from the text for clear contrast. */
+#main-content[data-model-layout="shoot"] .seoHero {
+  padding:clamp(6.4rem,10vw,8.5rem) 0 clamp(2rem,4.2vw,3.5rem);
+  background:#100f11;
+}
+[data-model-layout="shoot"] .seoHero::after {content:none}
+[data-model-layout="shoot"] .seoHero .container > * {min-width:0}
+[data-model-layout="shoot"] .seoHero .breadcrumb {
+  align-self:end; margin-bottom:.85rem; justify-self:start;
+  border:none; border-radius:0; background:transparent; padding:0; color:#c8c4bf;
+}
+[data-model-layout="shoot"] .seoHero h1 {margin:0;letter-spacing:-.01em}
+[data-model-layout="shoot"] .seoHero .container > p {margin:1rem 0;max-width:61ch}
+[data-model-layout="shoot"] .seoHero .seoActions {align-self:start;margin-top:.75rem}
+[data-model-layout="shoot"] .shootProfile {
+  display:block; width:100%; height:auto; aspect-ratio:1.85;
+  object-fit:cover; object-position:50% 51%; border-radius:1rem; margin-top:2rem;
+}
+[data-model-layout="shoot"] .seoMain {padding-top:1rem}
+[data-model-layout="shoot"] .shootPlan p {max-width:68ch}
+[data-model-layout="shoot"] .ctaPanel > p {max-width:70ch;margin-inline:auto}
+[data-model-layout="shoot"] .ctaPanel .btn {margin:.5rem .25rem 0}
+@media(max-width:600px){
+  [data-model-layout="shoot"] .seoHero .seoActions .btn,
+  [data-model-layout="shoot"] .ctaPanel .btn {width:100%;margin-inline:0;justify-content:center}
+  [data-model-layout="shoot"] .shootProfile {aspect-ratio:1.5}
+}
+@media(min-width:960px){
+  [data-model-layout="shoot"] .seoHero > .container {
+    display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+    column-gap:clamp(2rem,4.6vw,4.8rem);align-items:center;
+  }
+  [data-model-layout="shoot"] .seoHero .container > * {grid-column:1}
+  [data-model-layout="shoot"] .seoHero .container > .shootProfile {grid-column:2;grid-row:1 / 5;margin:0}
+}
+
+/* Full-width diagrams and cards. Reading copy remains in a bounded column. */
+@media(min-width:1200px){
+  #main-content[data-model-layout] {
+    --band-gap:clamp(3rem,5vw,5.25rem);
+    --band-rule:1px solid rgba(232,221,196,.19);
+    --band-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  }
+  #main-content[data-model-layout] > * > .container {
+    --max:var(--lo-wide); max-width:var(--lo-wide);
+  }
+  #main-content[data-model-layout] .seoMain {padding-top:1.5rem}
+  #main-content[data-model-layout] .seoMain > .container > .seoLead {max-width:79ch;margin:1rem 0 2rem}
+  #main-content[data-model-layout] .seoMain > .container > section {
+    display:grid; grid-template-columns:var(--band-columns);
+    align-items:start; gap:1rem var(--band-gap);
+    background:none; padding:3.15rem 0; border:0; border-top:var(--band-rule);
+    border-radius:0; margin:0; box-shadow:none;
+  }
+  [data-model-layout] .seoMain > .container > section > * {grid-column:2;min-width:0;margin:0}
+  [data-model-layout] .seoMain > .container > section > h2 {grid-row:1;grid-column:1;max-width:none}
+  [data-model-layout] .seoMain > .container > section > h2::after {
+    content:""; display:block; width:62px; height:1px; margin:1rem 0 0;
+    background:linear-gradient(90deg,#e9d6b0,transparent);
+  }
+  [data-model-layout] .seoMain > .container > section > :is(p:not(.pricingNote,.loModelCaption),ul),
+  [data-model-layout] .modelText > p {
+    font-size:var(--lo-lead); line-height:1.65; max-width:74ch;
+  }
+  [data-model-layout] .seoMain > .container > section > .btn {justify-self:start}
+  [data-model-layout] .seoMain > .container > section > :is(.seoGrid,.modelGallery,.shootImages,.shootPlan,.loModelCarbon,.loGuideTable) {
+    grid-column:1 / -1; width:100%; max-width:none; gap:1.5rem; margin:1rem 0 0;
+  }
+  [data-model-layout] .seoMain .seoCard {padding:1.6rem;margin:0}
+  [data-model-layout] .seoMain .seoCard p {line-height:var(--lo-body-line)}
+  [data-model-layout] .seoMain .container > section:has(> h2 + :is(.seoGrid,.shootPlan,.loModelCarbon,.loGuideTable)) > h2 {
+    grid-column:1 / -1;
+  }
+  [data-model-layout] .seoMain .container > section:has(> h2 + .seoGrid) > p {grid-column:1 / -1;max-width:85ch}
+  [data-model-layout] .seoMain .container > section:has(> h2 + .seoGrid) > .btn {grid-column:1 / -1}
+  [data-model-layout] .seoMain .container > section:has(> .modelVideo) > .modelVideo {margin-top:.5rem}
+  [data-model-layout] .seoMain .container > section:has(> .shootImages) > p {grid-row:1;text-align:right;justify-self:end;align-self:center}
+  #main-content[data-model-layout] .seoMain .container > section.ctaPanel {display:block;text-align:center}
+  [data-model-layout] .seoMain .container > section.ctaPanel > h2::after {margin-inline:auto}
+  [data-model-layout] .seoMain .container > section.ctaPanel > p {margin:1.25rem auto}
+  [data-model-layout] .seoMain .container > section.ctaPanel > .btn {margin:.35rem}
+
+  /* Model stories alternate text and figure, keeping each caption attached. */
+  #main-content[data-model-layout="guide"] .seoHero {background:#100f11;padding:8.5rem 0 3.5rem}
+  [data-model-layout="guide"] .seoHero h1 {letter-spacing:-.01em}
+  [data-model-layout="guide"] .seoHero .breadcrumb {margin-bottom:1.75rem}
+  [data-model-layout="guide"] .seoHero p:last-child {margin-bottom:0;max-width:73ch}
+  #main-content[data-model-layout] .seoMain .container > section:has(> .loModelPhoto) {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"photo title" "photo copy";
+  }
+  #main-content[data-model-layout] .seoMain .container > section:has(> .loModelPhoto) + section:has(> .loModelPhoto) {
+    grid-template-areas:"title photo" "copy photo";
+  }
+  [data-model-layout] .seoMain section:has(> .loModelPhoto) > h2 {grid-area:title;align-self:end}
+  [data-model-layout] .seoMain .container > section > .loModelPhoto {grid-area:photo;align-self:center}
+  [data-model-layout] .seoMain .container > section > .modelText {grid-area:copy}
+  [data-model-layout] .modelText > p {margin:0}
+  [data-model-layout] .modelText > p + p {margin-top:1rem}
+  [data-model-layout] .loModelPhoto figcaption {margin-bottom:0}
+  [data-model-layout] .loModelPhoto > img[src*="portofino-"] {aspect-ratio:3 / 2}
+  [data-model-layout] .seoMain .container > section > .loModelCaption {grid-column:1 / -1;margin:0 0 .8rem}
+  [data-model-layout] .seoMain .container > section:has(> .loModelCarbon) > p:not(.loModelCaption) {grid-column:1 / -1;justify-self:center;width:100%}
+  [data-model-layout] .seoMain > .container > section > .loGuideTable {max-width:76rem}
+  [data-model-layout] .seoMain > .container > section > .modelGallery + p {grid-column:1 / -1}
+  #main-content[data-model-layout] .seoMain > .container > section:not(:has(h2)) {padding-top:0;border-top:0;margin-top:-2.15rem}
+  [data-model-layout] .loGuideSources {max-width:80ch}
+
+  /* The Italian rentals use the location template with their own live rates. */
+  [data-model-layout="rental-it"] .container:has(> h2):not(:has(> .ratesPreviewHead)) {
+    display:grid;grid-template-columns:var(--band-columns);align-items:start;gap:1.5rem var(--band-gap);
+  }
+  [data-model-layout="rental-it"] .container > .sectionTitle {grid-column:1;min-width:0;margin:0}
+  [data-model-layout="rental-it"] .container > h2 ~ :is(p,.card,.modelVideo) {grid-column:2;min-width:0;margin:0}
+  [data-model-layout="rental-it"] .container > :is(.locationGrid,.modelGallery) {grid-column:1 / -1;gap:1.5rem; margin:0}
+  [data-model-layout="rental-it"] .container > .locationBody {max-width:74ch}
+  [data-model-layout="rental-it"] .container > .modelGallery ~ h2 {margin-top:2rem}
+  [data-model-layout="rental-it"] .container > .modelGallery ~ h2 + p {margin-top:2rem}
+}

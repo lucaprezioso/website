@@ -11,7 +11,6 @@
       history.replaceState(null, '', url);
     }
     document.documentElement.dataset.regionModel = car;
-    document.querySelectorAll('[data-region-selector]').forEach(select => {select.value = car;});
     const packages = window.LOVehicleRates?.[car] || [];
     const ids = {P3:'P3_U',P6:'P6_L',GT:'P12_L',FD:'P24_L500'};
     document.querySelectorAll('[data-rate-card]').forEach(card => {
@@ -49,7 +48,4 @@
   document.addEventListener('DOMContentLoaded', onNavigation);
   window.addEventListener('hashchange', onNavigation);
   window.addEventListener('pageshow', sync);
-  document.addEventListener('change', e => {
-    if (e.target.matches('[data-region-selector]')) location.hash = e.target.value;
-  });
 })();

@@ -1,0 +1,183 @@
+/* Birthday invitations use the shared page measure and type scale. */
+.birthdayPage {
+  --bd-space: clamp(2rem, 4vw, 4rem);
+  --bd-gap: clamp(1.75rem, 3.5vw, 3.6rem);
+  --bd-tone: #d9c6a5;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) {
+  .birthdayPage .container { max-width: var(--lo-wide); }
+}
+.birthdayPage section { padding: 0; }
+.birthdayPage .seoHero {
+  padding: clamp(1.35rem, 2.3vw, 2.5rem) 0 var(--bd-space);
+  background: radial-gradient(ellipse at 13% 52%, rgba(146,107,57,.085),transparent 62%);
+}
+.birthdayPage .breadcrumb { font-size: var(--lo-caption); color: #bcb7b3; margin: 0 0 1.35rem; }
+.birthdayPage .breadcrumb a:hover { color: white; text-decoration: underline; }
+.birthdayPage :is(h1,h2,h3) { text-wrap: balance; margin: 0 0 1rem; letter-spacing: -.024em; }
+.birthdayPage :is(p,dd) { color: #ccc8c5; line-height: var(--lo-body-line); margin: 0; max-width: 65ch; }
+.birthdayPage .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin: 0 0 .7rem;
+  color: var(--bd-tone);
+  font-size: .75rem;
+  letter-spacing: .16em;
+  line-height: 1.5;
+}
+.birthdayPage .eyebrow::before { content: ""; flex: none; height: 1px; width: 2rem; background: currentColor; }
+.birthdayPage img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); }
+.birthdayInvite, #birthday-choices, #birthday-duration { display: grid; gap: var(--bd-gap); }
+.birthdayInvite { align-items: center; }
+.birthdayInvite > div { container-type: inline-size; }
+.birthdayInvite h1 { max-width: none; }
+.birthdayInvite .birthdayLead { font-size: var(--lo-lead); max-width: 52ch; text-wrap: pretty; }
+/* Keep the full car in frame when the taller Kyburg originals are used. */
+.birthdayInvite img, .birthdayPending .birthdayInvite::after { aspect-ratio: 1.62; object-position: center 38%; }
+html[data-model="portofino"] .birthdayInvite img { object-position: center 52%; }
+/* Hold the image slot during direct Portofino entry on a slow connection. */
+.birthdayPending .birthdayInvite::after { content: ""; display: block; width: 100%; }
+.birthdayPending .birthdayPage :is(.birthdayInvite, #birthday-choices > div:first-child, .birthdayJournal) img { display: none; }
+.birthdayPending .birthdayPage :is(.birthdayLead, .birthdayAlternative) { visibility: hidden; }
+.birthdayPage .birthdayAlternative {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .35rem;
+  color: var(--champagne);
+  font-size: .9rem;
+  text-underline-offset: .28em;
+  line-height: 1.5;
+}
+.birthdayAlternative::after { content: "→"; margin-left: .55rem; }
+.birthdayPage .birthdayAlternative:hover { color: #fff; text-decoration: underline; }
+.birthdayPage .seoActions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.birthdayPage .btn { min-height: 44px; justify-content: center; text-align: center; white-space: normal; max-width: 100%; }
+.birthdayPage .seoMain .container > section {
+  border-top: 1px solid var(--hairline);
+  padding-block: var(--bd-space);
+  scroll-margin-top: 5rem;
+}
+#birthday-choices > div { display: flex; flex-direction: column; align-items: flex-start; }
+#birthday-choices img { aspect-ratio: 2.1; margin-bottom: 1.65rem; }
+#birthday-choices > div:last-child img { object-position: 50% 49%; }
+#birthday-choices h2 { font-size: var(--lo-subtitle); }
+#birthday-choices p:not(.eyebrow) { margin-bottom: 1rem; }
+#birthday-choices a { margin-top: auto; }
+.birthdayPage .birthdayLink {
+  display: inline-block;
+  min-height: 44px;
+  font-weight: 550;
+  color: var(--champagne);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(231,220,198,.5);
+  text-underline-offset: .3em;
+  padding-block: .5rem;
+}
+.birthdayPage .birthdayLink::after { content: "  →"; }
+.birthdayPage .birthdayLink:hover { text-decoration-color: currentColor; color: white; }
+.birthdayPage :is(a,summary):focus-visible { outline: 2px solid var(--bd-tone); outline-offset: 4px; }
+#birthday-duration { align-items: center; }
+#birthday-duration dl { margin: 1.7rem 0 .7rem; }
+#birthday-duration dt { margin-bottom: .4rem; color: var(--champagne); font-weight: 600; }
+#birthday-duration dd ~ dt { padding-top: 1.2rem; margin-top: 1.2rem; border-top: 1px solid var(--hairline); }
+.birthdayJournal { background: #161414; border: 1px solid var(--hairline); border-radius: var(--radius); }
+.birthdayJournal img { aspect-ratio: 1.95; object-position: center 62%; border-radius: var(--radius) var(--radius) 0 0; }
+html[data-model="portofino"] .birthdayJournal img { object-position: center 53%; }
+/* In the wide shot the bumper is missing. Frame the intact portrait
+   a little to the right to centre the car and leave the castle visible. */
+.birthdayKyburg {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.birthdayKyburg img {
+  transform: scale(1.26);
+  transform-origin: right center;
+}
+.birthdayJournal > div { padding: clamp(1.1rem,2vw,2rem); }
+.birthdayJournal .birthdayLink { margin-top: .65rem; }
+.birthdayJournal h3 { font-size: var(--lo-card-title); }
+/* Keep questions and secondary links aligned with the other occasion pages. */
+.birthdayPage .faqList { width: 100%; max-width: 76ch; }
+.birthdayPage .faqList details { border-bottom: 1px solid var(--hairline); }
+.birthdayPage .faqList summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  font-weight: 520;
+  cursor: pointer;
+  min-height: 44px;
+  list-style: none;
+  padding: 1.15rem 0;
+}
+.birthdayPage summary::-webkit-details-marker { display: none; }
+.birthdayPage summary::after {
+  content: "";
+  width: .48rem;
+  height: .48rem;
+  flex: none;
+  border: solid var(--bd-tone);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  margin-inline-end: .4rem;
+}
+.birthdayPage details[open] summary::after { transform: rotate(225deg); }
+.birthdayPage details p { padding-bottom: 1.2rem; }
+.birthdayPage .relatedLinks { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+.birthdayPage .relatedLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .93rem;
+  color: var(--champagne);
+}
+.birthdayPage .relatedLinks a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.birthdayPage .seoMain p a { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: .25em; color: var(--champagne); }
+.birthdayPage .seoMain .container > .ctaPanel {
+  text-align: center;
+  padding: clamp(1.25rem, 3vw, 3.3rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: linear-gradient(105deg, rgba(231,220,198,.071), rgba(231,220,198,.014));
+}
+.birthdayPage .ctaPanel p { margin-inline: auto; }
+.birthdayPage .ctaPanel .seoActions { justify-content: center; }
+@media (min-width: 740px) {
+  #birthday-choices, #birthday-duration { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .birthdayPage .faqList { margin-top: -.7rem; }
+  .birthdayPage .seoMain .container > section:not([id],.ctaPanel) {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: var(--bd-gap);
+    align-items: baseline;
+  }
+  .birthdayPage .seoMain .container > section > :is(p,.faqList,.relatedLinks) { grid-column: 2; }
+}
+@media (min-width: 820px) {
+  .birthdayInvite { grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); }
+}
+@media (min-width: 820px) and (max-width: 1120px) {
+  .birthdayInvite img, .birthdayPending .birthdayInvite::after { aspect-ratio: 1.46; }
+}
+@container (max-width: 28rem) {
+  .birthdayInvite .btn { padding-inline: .7rem; font-size: .9rem; }
+}
+@container (max-width: 25rem) {
+  .birthdayInvite .btn { width: 100%; font-size: 1rem; }
+}
+@media (max-width: 819px) {
+  .birthdayInvite img, .birthdayPending .birthdayInvite::after { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 739px) {
+  #birthday-choices img, .birthdayJournal img { aspect-ratio: 16 / 9; }
+  #birthday-choices img { margin-bottom: 1.15rem; }
+  .birthdayPage .eyebrow { font-size: .7rem; letter-spacing: .12em; }
+}
+@media (max-width: 480px) {
+  .birthdayPage .ctaPanel .btn { width: 100%; }
+}

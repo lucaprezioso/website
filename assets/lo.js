@@ -284,9 +284,12 @@ function loRewriteInternalLinks(effectiveLang){
       if(destination.origin !== current.origin) return target;
 
       current.searchParams.forEach((value, key) => {
-        const normalized = key.toLowerCase();
-        if(!(normalized === "car" && regionalFleetPaths.has(destination.pathname)) && !LO_ATTRIBUTION_PARAMS.has(normalized) && !normalized.startsWith("utm_")) return;
-        if(!destination.searchParams.has(key)) destination.searchParams.append(key, value);
+        const regionalCar = key === "car" && regionalFleetPaths.has(destination.pathname);
+        if(!regionalCar && !LO_ATTRIBUTION_PARAMS.has(key) && !key.startsWith("utm_")) return;
+        if(destination.searchParams.has(key) || current.searchParams.getAll(key).length !== 1) return;
+        if(regionalCar ? !/^(458|portofino)$/.test(value) :
+          !window.__LO_CONSENT__?.canForwardAttribution?.(key, value)) return;
+        destination.searchParams.append(key, value);
       });
 
       return destination.pathname + destination.search + destination.hash;
@@ -319,17 +322,34 @@ function loRewriteInternalLinks(effectiveLang){
     } catch(_e) { return ""; }
   }
 
+  // Use the same destination for ordinary clicks, copied links and new tabs.
+  // Only forms with a catalogue selection register a fragment provider.
+  let bookingHash;
+  function registerBookingHash(readHash){
+    bookingHash = readHash;
+    return () => {
+      const hash = readHash();
+      for (const link of document.querySelectorAll("header a[data-lang]")) {
+        const path = loAlternateHrefForLang(link.dataset.lang);
+        if (!path) continue;
+        const target = withAttributionParams(path + hash);
+        if (link.getAttribute("href") !== target) link.setAttribute("href", target);
+      }
+    };
+  }
+
   function setLang(next){
     if(!LANGS.includes(next)) return;
     try{ localStorage.setItem("lo_lang", next); } catch(_e) {}
 
+    const hash = bookingHash?.() ?? window.location.hash;
     // Prefer explicit hreflang alternates when they are present on the page.
     // This is the safest way to switch between /, /en/ and /it/ from the German-first homepage,
     // and it also prevents accidental slug guesses on specialist landing pages.
     if(!__LO_IS_FILE__){
       const altHref = loAlternateHrefForLang(next);
       if(altHref){
-        window.location.href = withAttributionParams(altHref + (window.location.hash || ""));
+        window.location.href = withAttributionParams(altHref + hash);
         return;
       }
     }
@@ -370,7 +390,7 @@ function loRewriteInternalLinks(effectiveLang){
     dest = dest.replace(/\/+/g, "/");
     if(!dest.startsWith("/")) dest = "/" + dest;
 
-    window.location.href = withAttributionParams(dest + (window.location.hash || ""));
+    window.location.href = withAttributionParams(dest + hash);
   }
 
   function buildUrl(path, lang, hash){
@@ -754,6 +774,7 @@ function initFooterLegalLinks(lang){
     for(const c of choices){
       const btn = document.createElement("a");
       btn.href = loAlternateHrefForLang(c.code) || (c.code === "de" ? "/" : "/" + c.code + "/");
+      if (bookingHash) btn.href = withAttributionParams(btn.href + bookingHash());
       btn.hreflang = c.code;
       btn.className = "mobileLangBtn";
       btn.setAttribute("data-lang", c.code);
@@ -813,6 +834,12 @@ function initFooterLegalLinks(lang){
       e.stopPropagation();
       const isOpen = menu.getAttribute("data-open") === "1";
       setHamburgerOpen(btn, menu, !isOpen);
+    });
+
+    // Let Tab move to its intended destination without leaving it covered.
+    document.addEventListener("focusin", (event) => {
+      if (menu.getAttribute("data-open") === "1" && !btn.contains(event.target) &&
+          !menu.contains(event.target)) close();
     });
 
     // Close when clicking outside
@@ -1063,11 +1090,22 @@ function applyPriorityNav(){
 }
 
 // Shared planning links carry the selected vehicle in the fragment, before any section ID.
-const fleetPaths = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy']);
+const fleetPaths = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy',
+    '/en/experiences', '/en/ferrari-wedding-car-rental-zurich', '/en/ferrari-corporate-event-rental-zurich',
+    '/en/ferrari-birthday-rental-zurich', '/it/experiences', '/erlebnisse',
+    '/it/noleggio-ferrari-matrimonio-zurigo', '/it/noleggio-ferrari-evento-aziendale-zurigo', '/it/noleggio-ferrari-compleanno-zurigo',
+    '/ferrari-mieten-hochzeit-zuerich', '/ferrari-mieten-geburtstag-zuerich', '/ferrari-mieten-firmenanlass-zuerich',
+    '/de/alpenpaesse-sportwagen-touren', '/en/supercar-alpine-routes', '/it/itinerari-alpini-supercar', '/en/ferrari-photoshoot-rental-zurich', '/ferrari-mieten-fotoshooting-zuerich', '/it/noleggio-ferrari-fotoshooting-zurigo']);
 const regionalFleetPaths = new Set(["/standorte", "/en/locations", "/it/locations", "/ferrari-mieten-uster", "/ferrari-mieten-zuerich-flughafen", "/ferrari-mieten-winterthur", "/en/ferrari-rental-naenikon", "/en/ferrari-rental-zurich-airport", "/en/ferrari-rental-winterthur", "/it/noleggio-ferrari-uster", "/it/noleggio-ferrari-aeroporto-zurigo", "/it/noleggio-ferrari-winterthur", "/ferrari-mieten-zug", "/ferrari-mieten-aargau", "/ferrari-mieten-luzern", "/ferrari-mieten-st-gallen", "/ferrari-mieten-bern", "/ferrari-mieten-biel", "/ferrari-mieten-basel", "/ferrari-mieten-solothurn", "/ferrari-mieten-chur", "/ferrari-mieten-davos", "/ferrari-mieten-andermatt", "/en/ferrari-rental-zug", "/en/ferrari-rental-aargau", "/en/ferrari-rental-lucerne", "/en/ferrari-rental-st-gallen", "/en/ferrari-rental-bern", "/en/ferrari-rental-biel", "/en/ferrari-rental-basel", "/en/ferrari-rental-solothurn", "/en/ferrari-rental-chur", "/en/ferrari-rental-davos", "/en/ferrari-rental-andermatt", "/it/noleggio-ferrari-zugo", "/it/noleggio-ferrari-argovia", "/it/noleggio-ferrari-lucerna", "/it/noleggio-ferrari-san-gallo", "/it/noleggio-ferrari-berna", "/it/noleggio-ferrari-bienne", "/it/noleggio-ferrari-basilea", "/it/noleggio-ferrari-soletta", "/it/noleggio-ferrari-coira", "/it/noleggio-ferrari-davos", "/it/noleggio-ferrari-andermatt", "/ferrari-mieten-schweiz", "/en/ferrari-rental-switzerland", "/it/noleggio-ferrari-svizzera"]);
 function planningModel(){
   if(document.documentElement.dataset.regionModel) return document.documentElement.dataset.regionModel;
   if (window.LOFleet) return window.LOFleet.current();
+  // A model-specific page switches cars by following the other vehicle's URL.
+  // A legacy query must never repaint its menu or change the car on its CTAs.
+  if (new URLSearchParams(location.search).get('car') === 'portofino') {
+    const ownChoice = document.querySelector('header [data-car-choice="458"]');
+    if (ownChoice?.pathname === location.pathname) return '458';
+  }
   return /portofino/.test(location.pathname) || new URLSearchParams(location.search).get("car") === "portofino" ? "portofino" : "458";
 }
 function initPlanningLinks(){
@@ -1122,7 +1160,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function loadClarityJourney() {
     if (!window.__LO_CONSENT__?.clarityAllowed?.()) return;
     document.removeEventListener("lo:clarityready", loadClarityJourney);
-    import("/assets/lo.clarity-journey.js")
+    import("/assets/lo.clarity-journey.js?v=776be0a12977")
       .then(module => module.initClarityJourney(planningModel))
       .catch(() => {});
   }
@@ -1157,6 +1195,19 @@ function initAnalyticsEvents(){
     const path = url.pathname;
     if(path === pagePath || fleetPaths.has(path) || regionalFleetPaths.has(path)) return "https://luxuryobsession.ch" + path;
     return null;
+  }
+
+  // Voucher contacts are buttons. Listen after the date validator and never
+  // read the personalised message or the generated WhatsApp / email URL.
+  for (const [id, name] of [["gift-whatsapp", "whatsapp_click"], ["gift-email", "email_click"]]) {
+    document.getElementById(id)?.addEventListener("click", event => {
+      if (!event.isTrusted || event.defaultPrevented) return;
+      sendLoEvent(name, {
+        link_id: id,
+        vehicle_model: planningModel() === "portofino" ? "Ferrari Portofino" : "Ferrari 458 Italia",
+        enquiry_type: "voucher"
+      });
+    });
   }
 
   document.addEventListener("click", function(event){
@@ -1235,6 +1286,7 @@ function initAnalyticsEvents(){
     const isPricing =
       id === "navRates" ||
       id === "ctaPricing" ||
+      (action === "pricing" && destination.origin === location.origin && destination.pathname === location.pathname) ||
       /\/(?:preise|pricing)\/?$/.test(destination.pathname) ||
       href.includes("pricing.html");
 
@@ -1258,6 +1310,7 @@ function initAnalyticsEvents(){
   document.addEventListener("submit", function(event){
     const form = event.target;
     if(!form || !["quoteForm","gift-form"].includes(form.id)) return;
+    if(form.querySelector('button[type="submit"]:disabled')) return;
 
     if(typeof form.checkValidity === "function" && !form.checkValidity()) return;
 
@@ -1267,14 +1320,16 @@ function initAnalyticsEvents(){
     const pkg = document.getElementById(gift ? "gift-package" : "packageId");
 
     if(!name || !email || !pkg) return;
-    if(!name.value.trim() || !email.value.trim() || !pkg.value.trim()) return;
+    // The voucher's first option ("Help me choose") has an empty HTML value.
+    const packageId = gift && pkg.selectedIndex === 0 && pkg.value === "" ? "RECOMMEND" : pkg.value;
+    if(!name.value.trim() || !email.value.trim() || !packageId.trim()) return;
 
     sendLoEvent("request_form_submit", {
       form_id: form.id,
       vehicle_model: planningModel() === "portofino" ? "Ferrari Portofino" : "Ferrari 458 Italia",
       enquiry_type: gift ? "voucher" : "rental",
-      ...((window.LOVehicleRates?.[planningModel()]?.some(rate => rate.id === pkg.value) ||
-        (gift ? pkg.value === "AMOUNT" : pkg.value === "RECOMMEND")) ? {package_id: pkg.value} : {})
+      ...((window.LOVehicleRates?.[planningModel()]?.some(rate => rate.id === packageId) ||
+        packageId === "RECOMMEND" || (gift && packageId === "AMOUNT")) ? {package_id: packageId} : {})
     });
   }, true);
 }
@@ -1422,6 +1477,7 @@ if(navInner){
     buildUrl,
     canonicalInternalHref: loCanonicalInternalHref,
     withAttributionParams,
+    registerBookingHash,
     initLangMenu,
     initFooterYear,
     initFooterLegalLinks,

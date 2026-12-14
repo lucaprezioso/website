@@ -407,6 +407,34 @@ function setBrandHome(html, home) {
   );
 }
 
+// The campaign and the source homepage describe different pages and offers.
+// Retain the actual business, scope the service to this campaign and leave
+// voucher metadata to renderPaidGift, which already drops organic markup.
+function campaignSchema(html, route, publicUrl, paid) {
+  return html.replace(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+    (script, content) => {
+      let data;
+      try { data = JSON.parse(content); } catch { return ""; }
+      if (data["@type"] === "FAQPage") return route.mode === "rental" ? script : "";
+      if (data["@type"] !== "AutoRental") return "";
+      // Base rates can differ from the displayed regional handover totals.
+      delete data.makesOffer;
+      delete data.priceRange;
+      const page = {
+        "@type": "WebPage",
+        "@id": publicUrl + "#page", url: publicUrl, inLanguage: route.lang,
+        name: paid.heading, description: paid.lead,
+        mainEntity: {
+          "@type": "Service", name: paid.heading, url: publicUrl,
+          provider: {"@id": data["@id"]},
+        },
+      };
+      delete data["@context"];
+      const json = JSON.stringify({"@context": "https://schema.org", "@graph": [data, page]}).replace(/</g, "\\u003c");
+      return `<script type="application/ld+json">${json}</script>`;
+    });
+}
+
 function transformHtml(html, route, publicUrl) {
   const lang = route.lang;
   const copyByMode = {
@@ -435,13 +463,9 @@ function transformHtml(html, route, publicUrl) {
   html = setMetaContent(html, "property", "og:url", publicUrl);
   html = setMetaContent(html, "name", "twitter:title", c.title);
   html = setMetaContent(html, "name", "twitter:description", c.description);
-  html = setMetaContent(html, "name", "robots", "noindex, follow, max-image-preview:large");
+  html = setMetaContent(html, "name", "robots", "noindex, nofollow, max-image-preview:large");
   html = removeOrganicDiscoveryLinks(html);
-  if (route.mode !== "rental") {
-    // These campaigns replace the homepage FAQ before and after hydration.
-    // The noindex campaign should not publish the organic homepage answers.
-    html = html.replace(/<script\b[^>]*\bid=["']home-faq-schema["'][^>]*>[\s\S]*?<\/script>/i, "");
-  }
+  html = campaignSchema(html, route, publicUrl, paid);
 
   if (route.mode === "wedding") {
     html = setMetaContent(html, "property", "og:image", "https://luxuryobsession.ch/media/wedding-couple-with-ferrari.webp");
@@ -522,7 +546,7 @@ function transformHtml(html, route, publicUrl) {
   if (paid.filmHint && route.mode !== "wedding") {
     html = html.replace(/<meta\b(?=[^>]*\bname=["']viewport["'])[^>]*>/i, viewport => viewport + paid.filmHint);
   }
-  html = html.replace("</head>", () => '<link rel="stylesheet" href="/assets/paid-offers.css">' + focus + '<script defer src="/assets/paid-journey.js"><\/script></head>');
+  html = html.replace("</head>", () => '<link rel="stylesheet" href="/assets/paid-offers.css">' + focus + '<script defer src="/assets/paid-journey.js?v=997673ffe460"><\/script></head>');
   html = setBrandHome(html, route.home);
   html = injectAdsConfig(html, route, c);
   html = patchRequestSummary(html, route);

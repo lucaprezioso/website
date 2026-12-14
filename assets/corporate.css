@@ -1,0 +1,128 @@
+/* Corporate events. Keep the wide frame shared with the header and let the
+   venue photograph take the extra space without lengthening the copy. */
+#main-content {
+  --event-line: rgba(227,215,194,.21);
+  --event-cream: #e6d7b9;
+  --event-space: clamp(2rem, 4vw, 4.25rem);
+  --event-gutter: clamp(1.2rem, 2.1vw, 2rem);
+  overflow-wrap: anywhere;
+}
+@media (min-width:1200px) {
+  #main-content .container { max-width:var(--lo-wide); }
+}
+#main-content :is(p,h1,h2,h3,dd,dt,dl) { margin:0; }
+#main-content :is(h1,h2,h3) { text-wrap:balance; letter-spacing:-.02em; }
+#main-content :is(p,dd) { color:#c6c4c3; line-height:1.6; text-wrap:pretty; }
+#main-content .eyebrow {
+  color:var(--event-cream); font:550 .735rem/1.55 var(--lo-text-face);
+  letter-spacing:.18em; text-transform:uppercase; margin-bottom:.8rem;
+}
+.seoHero, .seoMain { padding:0; }
+.seoHero .container {
+  display:grid; align-items:center;
+  gap:clamp(1.6rem, 3.3vw, 3.6rem);
+  padding-block:clamp(1.3rem, 3vw, 3rem) var(--event-space);
+}
+.eventPhoto { display:block; width:100%; height:auto; object-fit:cover; border-radius:14px; }
+.seoHero .eventPhoto { aspect-ratio:1.58; object-position:50% 46%; }
+.eventIntro { min-width:0; container-type:inline-size; }
+.breadcrumb { font-size:var(--lo-caption); color:#bbb8b6; margin-bottom:clamp(1rem,1.75vw,1.65rem); }
+.breadcrumb a:hover,.eventExplore a:hover {text-decoration:underline; text-underline-offset:.25em;}
+#main-content .seoLead { max-width:65ch; margin-top:1.2rem; }
+.seoActions { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
+.eventIntro .seoActions { margin-top:1.7rem; }
+#main-content .btn { white-space:normal; text-align:center; padding-inline:1.25rem; min-height:44px; max-width:100%; }
+@media(min-width:880px) {
+  .seoHero .container { grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr); }
+  .seoHero .eventPhoto { align-self:stretch; height:100%; min-height:0; aspect-ratio:auto; contain:size; }
+  .eventIntro { padding-block:clamp(.6rem,1.65vw,1.8rem); }
+  .seoHero .container { min-height:clamp(28rem,38vw,39rem); }
+}
+.seoMain .container > section { padding-block:var(--event-space); border-top:1px solid var(--event-line); }
+.eventFormats { display:grid; gap:var(--event-gutter); margin-top:1.75rem; }
+.eventFormats article { min-width:0; }
+.eventFormats .eventPhoto { aspect-ratio:1.64; object-position:50% 51%; border-radius:12px; }
+.eventFormats article:nth-child(2) .eventPhoto { object-position:50% 44%; }
+#main-content .eventFormats h3 {
+  display:flex; align-items:baseline; gap:.9rem; margin:1.3rem 0 .7rem;
+  font:600 var(--lo-card-title)/1.14 var(--lo-display-face);
+}
+.eventFormats h3 span {
+  font:500 var(--lo-caption)/1.3 var(--lo-text-face); color:var(--event-cream);
+  font-variant-numeric:tabular-nums; letter-spacing:.1em;
+}
+#event-planning,.eventQuestions,.eventPrice,.eventExplore {
+  display:grid; gap:var(--event-gutter); align-items:start;
+}
+#event-planning dt { font-size:var(--lo-lead); font-weight:600; margin-bottom:.45rem; }
+#event-planning dd + dt { margin-top:1.4rem; padding-top:1.4rem; border-top:1px solid var(--event-line); }
+#event-planning dl,.faqList,.eventPrice p { width:100%; max-width:76ch; }
+#main-content .eventPrice p:last-child { margin-top:-.35rem; }
+#main-content .eventPrice a { color:var(--event-cream); text-decoration:underline; text-underline-offset:.25em; }
+.faqList details { border-bottom:1px solid var(--event-line); }
+.faqList summary {
+  display:flex; align-items:center; justify-content:space-between; font-weight:520;
+  gap:1.4rem; cursor:pointer; min-height:44px; list-style:none; padding:1.15rem 0;
+}
+.faqList summary::-webkit-details-marker {display:none}
+.faqList summary::after {
+  content:''; width:.48rem; height:.48rem; flex-shrink:0; border:solid var(--event-cream);
+  border-width:0 1px 1px 0; transform:rotate(45deg); margin-inline-end:.4rem;
+}
+.faqList details[open] summary::after { transform:rotate(225deg); }
+#main-content .faqList details p { padding-bottom:1.2rem; }
+#main-content .ctaPanel {
+  display:flex; justify-content:space-between; align-items:center; gap:1.8rem;
+  padding:clamp(1.25rem,3vw,3.3rem); border-radius:16px; border:1px solid var(--event-line);
+  background:linear-gradient(105deg,rgba(231,220,198,.071),rgba(231,220,198,.014));
+}
+#main-content .ctaPanel p { margin-top:.8rem; max-width:65ch; }
+#main-content .eventExplore { border-top:none; }
+.relatedLinks { display:flex; flex-wrap:wrap; gap:0 1.35rem; }
+.relatedLinks a {
+  display:inline-flex; align-items:center; color:var(--event-cream);
+  min-height:44px; font-size:.93rem;
+}
+#main-content :is(a,summary):focus-visible {outline:2px solid var(--event-cream);outline-offset:3px;}
+@media(min-width:820px) {
+  .eventFormats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #event-planning,.eventQuestions,.eventPrice,.eventExplore {
+    grid-template-columns:minmax(0,1fr) minmax(0,1.78fr);
+  }
+  .eventPrice p { grid-column:2; }
+  .faqList { margin-top:-.7rem; }
+}
+@media(min-width:631px) and (max-width:819px) {
+  .eventFormats article { display:grid; grid-template-columns:36% 1fr; gap:1.5rem; align-items:center; }
+  .eventFormats .eventPhoto { aspect-ratio:1.24; }
+  #main-content .eventFormats h3 { margin-top:0; }
+}
+@media(max-width:1040px) {
+  #main-content .ctaPanel { flex-direction:column; align-items:flex-start; }
+}
+@media(max-width:630px) {
+  .eventFormats {gap:2rem;}
+  #main-content .eventFormats h3 { margin-top:1rem; }
+}
+/* Group the two secondary actions below the primary when the column is narrow. */
+@container (max-width: 36rem) {
+  #main-content .eventIntro .btn { padding-inline:.85rem; font-size:.9rem; }
+}
+@container (max-width: 31rem) {
+  .eventIntro .btnPrimary { width:100%; justify-content:center; }
+  .eventIntro .btnSecondary { flex:1 1 auto; justify-content:center; }
+}
+
+
+/* Keep the full width of the open Portofino in view when the lead and
+   actions take more vertical space than the photograph. */
+@media (min-width:880px) {
+  .seoHero .eventPhoto[data-only-model="portofino"] {
+    align-self:center;
+    height:auto;
+    aspect-ratio:1.44;
+  }
+}
+.eventFormats article:nth-child(2) .eventPhoto[data-only-model="portofino"] {
+  object-position:center 55%;
+}

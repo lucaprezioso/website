@@ -3,9 +3,25 @@
   const names = {'458': 'Ferrari 458 Italia', portofino: 'Ferrari Portofino'};
   const lang = document.documentElement.lang.slice(0, 2);
   const page = document.documentElement.dataset.fleetPage;
-  const shared = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy']);
+  const shared = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy',
+    '/en/experiences', '/en/ferrari-wedding-car-rental-zurich', '/en/ferrari-corporate-event-rental-zurich',
+    '/en/ferrari-birthday-rental-zurich', '/it/experiences', '/erlebnisse',
+    '/it/noleggio-ferrari-matrimonio-zurigo', '/it/noleggio-ferrari-evento-aziendale-zurigo', '/it/noleggio-ferrari-compleanno-zurigo',
+    '/ferrari-mieten-hochzeit-zuerich', '/ferrari-mieten-geburtstag-zuerich', '/ferrari-mieten-firmenanlass-zuerich',
+    '/de/alpenpaesse-sportwagen-touren', '/en/supercar-alpine-routes', '/it/itinerari-alpini-supercar', '/en/ferrari-photoshoot-rental-zurich', '/ferrari-mieten-fotoshooting-zuerich', '/it/noleggio-ferrari-fotoshooting-zurigo']);
   const prefix = /^(458|portofino)(?:\/|$)/;
   const split = hash => hash.replace(/^#/, '').replace(prefix, '');
+  // Convert a legacy model query once on organic shared pages. Thereafter the fragment wins, including
+  // on language changes, in-page anchors and back / forward navigation.
+  if (page !== 'model' && !window.LO_IS_ADS_LANDING && shared.has(location.pathname)) {
+    const u = new URL(location.href);
+    const oldCar = u.searchParams.get('car');
+    if (Object.hasOwn(names, oldCar)) {
+      if (!prefix.test(u.hash.slice(1))) u.hash = oldCar + (u.hash ? '/' + u.hash.slice(1) : '');
+      u.searchParams.delete('car');
+      history.replaceState(history.state, '', u);
+    }
+  }
   function current() {
     return page === 'model' || /^#portofino(?:\/|$)/.test(location.hash) ? 'portofino' : '458';
   }

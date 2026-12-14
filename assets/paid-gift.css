@@ -40,8 +40,8 @@
 .pg-driver-story .vg-photo { width:100%; aspect-ratio:1.4; }
 @media(max-width:760px) {
   .pg-hero { padding:27px var(--lo-page-gutter, 1.5rem) 24px; grid-template-columns:1fr; grid-template-areas:"intro" "offers" "photo"; gap:17px; }
-  .pg-intro h1 { font-size:clamp(2.45rem,9.2vw,3.6rem); }
-  .pg-intro .pg-lead { font-size:.92rem; margin-top:.55rem; line-height:1.45; }
+  .pg-intro h1 { font-size:clamp(2rem,1.53rem + 3.1vw,3rem); line-height:1.05; }
+  .pg-intro .pg-lead { font-size:.9375rem; margin-top:.55rem; line-height:1.5; }
   .pg-choice strong { font-size:clamp(1.08rem,4.65vw,1.42rem); }
   .pg-style { font-size:.79rem; }
   .pg-choice small { font-size:.74rem; }

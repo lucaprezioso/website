@@ -1,0 +1,22 @@
+/* The wide derivative stops at the boot. Use the full 4:5 frame and
+   align each responsive window with the car, leaving room for the tyres. */
+#main-content .expMosaic > a img[src*="kyburg-birthday-arrival"],
+#main-content .expCardBirthday .expCardMedia img[src*="kyburg-birthday-arrival"],
+#main-content .expStories .expStory img[src*="kyburg-birthday-arrival"],
+#main-content .vaRelatedCard img[src*="kyburg-birthday-arrival"] {
+  object-fit: cover; object-position: 65% 61%;
+}
+#main-content .expCardGift .expCardMedia img[src*="kyburg-birthday-side"],
+#main-content .vg-story > figure img[src*="kyburg-birthday-side"] {
+  aspect-ratio: 16/9; object-fit: cover; object-position: 52% 39%;
+}
+#main-content.jr-feature #articleBody .photoPair .gtPlate img[src*="kyburg-birthday-"],
+#main-content.jr-feature #articleBody .gtPhotoChapter .gtPlate img[src*="kyburg-birthday-side"] {
+  width:100%; height:auto; aspect-ratio: 3/2; object-fit:cover; object-position:50% 38%;
+}
+#main-content.jr-feature #articleBody .photoPair .gtPlate img[src*="kyburg-birthday-arrival"] {
+  object-position:50% 63%;
+}
+#blogGrid .blogCard img.blogThumb[src*="kyburg-birthday-arrival"] {
+  object-fit:cover; object-position:76% 61%;
+}

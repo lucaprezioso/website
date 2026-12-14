@@ -53,10 +53,10 @@ html[data-paid-focus][data-model="458"] .paid-for-458, html[data-paid-focus][dat
 }
 @media (max-width:700px) {
   #paid-hero { padding:1.1rem 0 1.3rem; }
-  #paid-hero h1 { font-size:clamp(2.12rem,8.8vw,3.5rem); }
+  #paid-hero h1 { font-size:clamp(2rem,1.58rem + 2.45vw,2.65rem); }
   .paid-intro { margin-bottom:.95rem; }
   .paid-eyebrow { font-size:.66rem; margin-bottom:.4rem; }
-  .paid-lead { font-size:.86rem; line-height:1.45; }
+  .paid-lead { font-size:.9375rem; line-height:1.5; }
   .paid-offer-grid { grid-template-columns:1fr; gap:.65rem; }
   .paid-model-card { display:grid; grid-template-columns:37% 1fr; min-height:110px; border-radius:11px; }
   .paid-image-wrap { height:100%; }

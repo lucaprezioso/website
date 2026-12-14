@@ -32,3 +32,103 @@ html:not([data-region-model="portofino"]) .heroGrid > .regionHotelCard {
 @media (min-width: 1200px) {
   html:not([data-region-model="portofino"]) .heroGrid > .regionHotelCard { aspect-ratio: 1213 / 622; }
 }
+
+/* The directory shows pickup options for both cars. The vehicle menu in
+   the masthead still carries the selected model to destination links. */
+.pickupDirectory .grid12 > * { min-width: 0; }
+/* Keep the fee in its own top-right cell even if the heading wraps. */
+.pickupDirectory .locTitleRow {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: start;
+  gap: .45rem;
+}
+.pickupDirectory .locTitleRow h2 { text-wrap: balance; overflow-wrap: anywhere; }
+.pickupDirectory .locPill { display: block; justify-self: end; white-space: nowrap; text-align: center; }
+@media (max-width: 26rem) {
+  .pickupDirectory .locPill { padding-inline: .55rem; }
+}
+@media (max-width: 23rem) {
+  .pickupDirectory #b0Fee {
+    border-radius: .85rem;
+    display: grid;
+    line-height: 1.35;
+  }
+}
+#main-content .pickupDirectory :is(.locTitleRow h2, #otherTitle),
+#main-content .locationsSeoBlock h3 {
+  font: 600 var(--lo-subheading)/var(--lo-section-line) var(--lo-display-face);
+}
+.pickupDirectory .pickupNotes { margin-top: 1.35rem; }
+.pickupDirectory .pickupNotes a,
+.locationsSeoBlock a { color: var(--champagne); text-decoration: underline; text-underline-offset: .2em; }
+.pickupDirectory :is(.pickupNotes, .pickupIntro) .pricingNote { margin: .75rem 0 0; }
+.locationsSeoBlock .container { max-width: 960px; }
+.locationsSeoBlock .pickupCoverage h3:first-child { margin-top: 1.5rem; }
+@media (min-width: 1200px) {
+  .pickupDirectory .pickupIntro,
+  .pickupDirectory .pickupNotes,
+  #main-content .locationsSeoBlock .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: clamp(2rem,4vw,4rem);
+  }
+  .pickupDirectory .pickupIntro { align-items: center; padding-block: 1rem; }
+  .pickupDirectory .pickupIntro :is(h1,.heroSubtitle) { margin: 0; max-width: none; }
+  .pickupDirectory .pickupNotes #footNote { margin: 0; }
+  .pickupDirectory .grid12 {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 1.2rem;
+  }
+  .pickupDirectory .grid12 > .span-6 { grid-column: auto; }
+  .pickupDirectory .grid12 > .card { padding: clamp(1.3rem,1.9vw,1.85rem); }
+  .pickupDirectory .locList {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 1.5rem;
+  }
+  .pickupDirectory .grid12 > .span-12 {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    column-gap: 1.75rem;
+  }
+  .pickupDirectory .span-12 .btnRow { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 0; }
+  #main-content .locationsSeoBlock .container { max-width: var(--lo-wide); }
+  .locationsSeoBlock .pickupCoverage { border-left: 1px solid rgba(231,220,198,.2); padding-left: clamp(2rem,3vw,3.5rem); }
+  .locationsSeoBlock .pickupCoverage h3:first-child { margin-top: 0; }
+}
+
+/* Leave the final note on the extended area list room for the full handover point. */
+.pickupDirectory .locList:not(.pickupArea) > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+/* Keep native markers on all three lists. Only the Zurich group can fit
+   on a single row, with space for each following list marker. */
+.pickupDirectory .pickupArea {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.45rem;
+}
+.pickupDirectory .pickupArea li { margin: 0; min-width: 0; }
+@supports selector(:popover-open) {
+  .pickupDirectory .pickupRegional li { margin-block: 0; }
+  .pickupDirectory .pickupLine {
+    display: inline-grid;
+    grid-template-columns: minmax(0, auto) auto;
+    align-items: center;
+    vertical-align: baseline;
+  }
+  .pickupDirectory .pickupLine .locLink { grid-column: 1; margin: 0; }
+  /* Without scripts the Zurich links for both models share the same fee. */
+  html:not([data-region-model]) .pickupDirectory .pickupArea li { padding-block: .35rem; }
+  html:not([data-region-model]) .pickupDirectory .pickupArea .pickupInfo { grid-row: 1 / span 2; }
+  .pickupDirectory .pickupInfo { grid-column: 2; }
+  .pickupDirectory .pickupRegional .pickupDetail:popover-open {
+    width: max-content;
+    max-width: min(19rem, 100vw - 22px);
+  }
+  @media (max-width: 35rem) {
+    .pickupDirectory .pickupArea { flex-direction: column; }
+  }
+}

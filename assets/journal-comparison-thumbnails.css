@@ -1,5 +1,6 @@
-/* Use the same two columns in the initial catalogue and in filtered results. */
+/* Share a single card layout between the initial catalogue and filtered results. */
 #blogGrid > .blogCard {
+  scroll-margin-top: 6rem;
   grid-template-columns: minmax(0, min(35%, 170px)) minmax(0, 1fr);
   grid-template-rows: minmax(214px, auto);
   align-items: stretch;
@@ -86,3 +87,39 @@
 }
 .journalPhotoCredits p { margin: .4rem 0; }
 .journalPhotoCredits [id] { scroll-margin-top: 6rem; }
+
+/* Three portrait cards per row, each with a full-width photograph. A
+   horizontal card here would leave too little space for the translated title. */
+@media (min-width: 85rem) {
+  #blogGrid img[src*="ferrari-road-underpass"] { object-position: 50% 82%; }
+  #blogGrid img[src*="kyburg-birthday-arrival"] { object-position: 50% 100%; }
+  #blogGrid { gap: clamp(1.25rem,1.65vw,1.75rem); }
+  #blogGrid > .blogCard {
+    grid-column: span 4;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  #blogGrid .blogThumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.9;
+    border-radius: 0;
+  }
+  #blogGrid .blogCardInner { padding: 1.25rem 1.4rem 1.35rem; }
+  #blogGrid .blogTitle {
+    font-size: 1.5rem;
+    line-height: 1.14;
+    margin: .85rem 0 .62rem;
+    text-wrap: pretty;
+    hyphens: manual;
+  }
+  #blogGrid .blogExcerpt { line-height: 1.56; }
+  #blogGrid .blogRead { margin-top: 1.1rem; }
+  #blogGrid .blogMeta { gap: .36rem .48rem; }
+  #blogGrid .blogMeta time { white-space: nowrap; }
+  #blogGrid .blogCard:focus-visible { outline: 2px solid #e6d5ae; outline-offset: 4px; }
+  #blogGrid > :only-child:not(.blogCard) { grid-column: 1 / -1; }
+}

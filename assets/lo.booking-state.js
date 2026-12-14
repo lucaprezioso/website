@@ -33,7 +33,11 @@
     if (!form || !packageSelect || !notes || initialized.has(form)) return;
     initialized.add(form);
     const language = ['de', 'en', 'it'].includes(lang) ? lang : 'en';
+    const pickupSelect = document.getElementById('pickupLocation');
     let previousOccasionLine = '';
+    let currentOccasion = '';
+    let restoring = false;
+    let chosen = false;
     let lastApplied = '';
     let scrollFrame = 0;
 
@@ -52,7 +56,6 @@
         lastApplied = '';
         return;
       }
-      const pickupSelect = document.getElementById('pickupLocation');
       const pickup = selectedPackage && Array.from(pickupSelect?.options || []).some(option => option.value === fragment.pickup)
         ? fragment.pickup : '';
       const state = {package: selectedPackage, experience, pickup};
@@ -65,9 +68,11 @@
         url.hash = window.LOFleet?.current() === 'portofino' ? '#portofino/' + format(state).slice(1) : format(state);
         try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
       }
+      chosen = true;
       if (key === lastApplied) return;
       if (scrollFrame) cancelAnimationFrame(scrollFrame);
       lastApplied = key;
+      restoring = true;
 
       if (selectedPackage) {
         packageSelect.value = selectedPackage;
@@ -79,6 +84,7 @@
         pickupSelect.dispatchEvent(new Event('change', {bubbles: true}));
       }
       if (experience) {
+        currentOccasion = experience;
         const occasion = occasionFor(experience);
         if (occasion.type === 'wedding') form.dataset.enquiryOccasion = 'wedding';
         else delete form.dataset.enquiryOccasion;
@@ -94,6 +100,8 @@
         notes.dispatchEvent(new Event('change', {bubbles: true}));
       }
 
+      restoring = false;
+
       // One post-layout scroll after localized options and existing listeners exist.
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
@@ -104,6 +112,64 @@
         window.scrollTo({top, behavior: reduced ? 'instant' : 'smooth'});
         (selectedPackage ? packageSelect : notes).focus({preventScroll: true});
       });
+    }
+
+    if (pickupSelect) {
+      const paid = window.LO_IS_ADS_LANDING;
+      const formHash = () => {
+        const pkg = packageSelect.value;
+        const pickup = pickupSelect.value;
+        if (!/^[A-Z0-9_]+$/.test(pkg) || !/^[A-Z_]+$/.test(pickup)) return '';
+        if (pkg !== 'RECOMMEND' && !window.LOFleet.rates().some(rate => rate.id === pkg)) return '';
+        // Never serialise the notes. Only a validated incoming slug can travel.
+        const tail = format({package:pkg, pickup, experience:currentOccasion}).slice(1);
+        return '#' + window.LOFleet.current() + '/' + tail;
+      };
+      // In-page navigation (e.g. #pricing) can hide a live selection in the form.
+      // Leave untouched landing pages at their current section.
+      const languageHash = () => (chosen && formHash()) || location.hash;
+      const syncLanguageLinks = window.__LO__.registerBookingHash(languageHash);
+      window.LOBookingState.formHash = formHash;
+
+      function updateLinks() {
+        syncLanguageLinks();
+        if (paid) return;
+        // replaceState does not fire hashchange. Avoid restoring an old package
+        // when the car menu is used immediately after editing the form.
+        const tail = window.LOFleet.split(languageHash());
+        for (const link of document.querySelectorAll('header a[data-car-choice]')) {
+          link.hash = link.dataset.carChoice + (tail ? '/' + tail : '');
+        }
+      }
+      function remember() {
+        if (restoring) return;
+        const hash = formHash();
+        if (!hash) return;
+        chosen = true;
+        if (hash !== location.hash) {
+          try { history.replaceState(history.state, '', hash); } catch (_) {}
+        }
+        lastApplied = '';
+        updateLinks();
+      }
+      notes.addEventListener('input', () => {
+        if (restoring || !previousOccasionLine || notes.value === previousOccasionLine ||
+            notes.value.startsWith(previousOccasionLine + '\n')) return;
+        currentOccasion = previousOccasionLine = '';
+        delete form.dataset.enquiryOccasion;
+        remember();
+      });
+      // Paid pages own their history entries and programme default offers.
+      if (paid) {
+        window.LOBookingState.recordSelection = () => { chosen = true; updateLinks(); };
+      } else {
+        form.addEventListener('change', event => {
+          if (event.target === packageSelect || event.target === pickupSelect) remember();
+        });
+      }
+      document.addEventListener('lo:modelchange', updateLinks);
+      window.addEventListener('pageshow', updateLinks);
+      window.addEventListener('hashchange', () => queueMicrotask(updateLinks));
     }
 
     window.addEventListener('hashchange', apply);

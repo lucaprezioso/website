@@ -1,4 +1,4 @@
-"""Check article route illustrations and mobile-friendly driving links without network access."""
+"""Check Journal headers, article route illustrations and driving links offline."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -24,11 +24,16 @@ class RoutePanels(HTMLParser):
         self.stack = []
         self.panels = []
         self.orphan_embeds = []
+        self.header_car_selector = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        classes = a.get('class', '').split()
+        if 'carSelect' in classes or 'carToggle' in classes:
+            if any(name == 'header' for name, _ in self.stack):
+                self.header_car_selector = True
         panel = self.stack[-1][1] if self.stack else None
-        if 'routeMap' in a.get('class', '').split():
+        if 'routeMap' in classes:
             panel = {'images': [], 'links': []}
             self.panels.append(panel)
         if panel is not None:
@@ -74,15 +79,21 @@ def check_directions(link):
 
 def main():
     failures = []
-    n_articles = n_maps = 0
+    n_articles = n_indexes = n_maps = 0
     for path in ROOT.rglob('*.html'):
         source = path.read_text(encoding='utf-8')
-        if '/assets/journal-reading.css' not in source:
+        is_article = '/assets/journal-reading.css' in source
+        if not is_article and '/assets/journal-listing.js' not in source:
             continue
-        n_articles += 1
         parser = RoutePanels()
         parser.feed(source)
         name = path.relative_to(ROOT)
+        if parser.header_car_selector:
+            failures.append(f'{name}: Journal header contains a car selector')
+        if not is_article:
+            n_indexes += 1
+            continue
+        n_articles += 1
         for _ in parser.orphan_embeds:
             failures.append(f'{name}: directions embed needs a local route illustration in a routeMap panel')
         for index, panel in enumerate(parser.panels, 1):
@@ -93,7 +104,7 @@ def main():
                 failures.append(f'{name}, map {index}: check the driving link, endpoints and mobile waypoint limit')
     if failures:
         raise SystemExit('\n'.join(failures))
-    print(f'Checked {n_maps} route panels across {n_articles} Journal articles.')
+    print(f'Checked {n_maps} route panels across {n_articles} Journal articles and {n_indexes} Journal indexes.')
 
 
 if __name__ == '__main__':

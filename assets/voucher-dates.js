@@ -3,7 +3,27 @@
   'use strict';
   const form = document.getElementById('gift-form');
   if (!form) return;
-  const dates = [form.elements.deadline, form.elements.preferred_date];
+  const driving = form.elements.preferred_date;
+  const dates = [form.elements.deadline, driving];
+  const choice = form.elements.package_id;
+  const lang = document.documentElement.lang.slice(0, 2);
+  const weekday = {
+    de: 'Weekday Privilege beginnt am Montag, Dienstag oder Mittwoch.',
+    en: 'Weekday Privilege starts on Monday, Tuesday or Wednesday.',
+    it: 'Il pacchetto Weekday Privilege inizia il lunedì, il martedì o il mercoledì.'
+  }[lang];
+  const chooseDay = {
+    de: 'Wähle für Weekday Privilege einen Montag, Dienstag oder Mittwoch oder lass das Datum offen.',
+    en: 'For Weekday Privilege, choose a Monday, Tuesday or Wednesday, or leave the driving date blank.',
+    it: 'Per Weekday Privilege scegli un lunedì, martedì o mercoledì oppure lascia la data in bianco.'
+  }[lang];
+  const hint = document.createElement('p');
+  hint.id = 'gift-date-hint';
+  hint.className = 'full pricingNote';
+  hint.setAttribute('role', 'status');
+  driving.closest('label').after(hint);
+  driving.setAttribute('aria-describedby', hint.id);
+
   const clock = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -14,8 +34,27 @@
     dates.forEach(input => { input.min = today; });
   }
 
-  function checkDates(event) {
+  // Apply the rental calendar's start-day rule only to the optional drive.
+  // An HTML date is a civil day, so never shift it to the visitor's time zone.
+  function checkDrivingDay() {
+    const restricted = choice.value === 'WD';
+    const day = driving.valueAsDate?.getUTCDay();
+    const invalid = restricted && day != null && (day < 1 || day > 3);
+    driving.setCustomValidity(invalid ? chooseDay : '');
+    if (invalid) driving.setAttribute('aria-invalid', 'true');
+    else driving.removeAttribute('aria-invalid');
+    hint.hidden = !restricted;
+    const message = invalid ? chooseDay : restricted ? weekday : '';
+    if (hint.textContent !== message) hint.textContent = message;
+  }
+
+  function refresh() {
     updateMinimum();
+    checkDrivingDay();
+  }
+
+  function checkDates(event) {
+    refresh();
     for (const input of dates) {
       if (!input.reportValidity()) {
         event.preventDefault();
@@ -25,12 +64,23 @@
     }
   }
 
-  updateMinimum();
-  window.addEventListener('pageshow', updateMinimum);
-  form.addEventListener('focusin', updateMinimum);
+  refresh();
+  for (const field of [choice, driving]) {
+    field.addEventListener('input', checkDrivingDay);
+    field.addEventListener('change', checkDrivingDay);
+  }
+  // Package cards and restored campaign fragments can assign .value directly.
+  const afterSelection = () => queueMicrotask(checkDrivingDay);
+  document.addEventListener('lo:modelchange', afterSelection);
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-gift-package],[data-pg-request]')) afterSelection();
+  });
+  form.addEventListener('reset', afterSelection);
+  window.addEventListener('pageshow', () => queueMicrotask(refresh));
+  form.addEventListener('focusin', refresh);
   // Recheck even when the page has stayed open over midnight.
   form.addEventListener('submit', checkDates, true);
   for (const id of ['gift-whatsapp', 'gift-email']) {
-    document.getElementById(id).addEventListener('click', checkDates, true);
+    document.getElementById(id)?.addEventListener('click', checkDates, true);
   }
 })();

@@ -1,0 +1,444 @@
+/*
+ * Luxury Obsession type scale | DE · EN · IT
+ * Use semantic headings inside <main>. For a new page use #main-content
+ * and .lo-prose for prose, .lo-lead for its introduction, .lo-note for
+ * supporting information. .lo-reading is for long-form article text.
+ * The build adds this stylesheet to pages that do not yet link to it.
+ * Change the values here. Keep the browser's root size and zoom controls.
+ */
+:root {
+  /* Standard headings scale from 32rem to 80rem. The home film title
+     starts growing earlier (about 24.6rem) and also caps at 80rem. */
+  --lo-title: clamp(2.25rem, 1.75rem + 1.5625vw, 3rem);
+  --lo-film-title: clamp(2.25rem, 1.75rem + 2.03125vw, 3.375rem);
+  --lo-section: clamp(1.75rem, 1.5rem + .78125vw, 2.125rem);
+  --lo-subheading: 1.5rem;
+  --lo-subtitle: clamp(1.5rem, 1.25rem + .78125vw, 1.875rem);
+  --lo-card-title: 1.625rem;
+  --lo-lead: 1.0625rem;
+  --lo-body: 1rem;
+  --lo-reading: var(--lo-lead);
+  --lo-reading-face: var(--lo-text-face);
+  --lo-note: .875rem;
+  --lo-caption: .8125rem;
+  --lo-title-line: 1.06;
+  --lo-section-line: 1.12;
+  --lo-body-line: 1.6;
+  --lo-reading-line: var(--lo-body-line);
+  --lo-display-face: "Cormorant Garamond", Georgia, serif;
+  --lo-text-face: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* Use the compact lead and reading size on phones, with the same Inter face. */
+@media (width < 40rem) {
+  :root {
+    --lo-subheading: 1.4375rem;
+    --lo-card-title: 1.375rem;
+    --lo-lead: var(--lo-body);
+  }
+}
+@media (width < 23rem) {
+  :root { --lo-title: 2rem; --lo-film-title: 2rem; }
+}
+
+/* Low-specificity defaults for new templates, independent of legacy bundles.
+   A component can still style a compact heading, caption or disclosure. */
+:where(main) { font: 400 var(--lo-body)/var(--lo-body-line) var(--lo-text-face); }
+:where(main) :where(h1,h2,h3) {
+  font-family: var(--lo-display-face);
+  font-weight: 600;
+  line-height: var(--lo-section-line);
+  overflow-wrap: anywhere;
+}
+:where(main h1) { font-size: var(--lo-title); line-height: var(--lo-title-line); }
+:where(main h2) { font-size: var(--lo-section); }
+:where(main h3) { font-size: var(--lo-subheading); }
+:where(main figcaption) { font-size: var(--lo-caption); line-height: 1.5; }
+.lo-prose { max-inline-size: 70ch; font-size: var(--lo-body); line-height: var(--lo-body-line); }
+.lo-reading { max-inline-size: 68ch; font-family: var(--lo-reading-face); font-size: var(--lo-reading); line-height: var(--lo-reading-line); }
+.lo-lead { font-size: var(--lo-lead); line-height: var(--lo-body-line); }
+.lo-note { font-size: var(--lo-note); line-height: 1.5; }
+
+/* Template adapters. Brand, navigation, controls, prices and short labels
+   have separate jobs and do not inherit the display scale. */
+main#main-content h1,
+#main-content #paid-hero h1 {
+  font-size: var(--lo-title);
+  line-height: var(--lo-title-line);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#main-content h2:is(.sectionTitle,.aboutSectionTitle,.locationRelatedTitle,.seoAccordionTitle),
+#main-content :is(.expSection,.expVideoCopy,.expStoryHead,.expCta,
+   .phSection,.phCta,.phVideoCopy,.galleryCtaCard,.vg-section,.vg-gift-copy,.vg-story-copy,
+   .wd-band,.seoDeepening,.seoDeepeningMore,.ctaPanel,.loGuideFaq,.loGuideCta) h2,
+#main-content :is(.container > section, .pageProse, .lo-prose, .lo-reading) > h2,
+#main-content .container > h2:not([class]),
+#main-content .ed-ending .ed-garage > h2 {
+  font-size: var(--lo-section);
+  line-height: var(--lo-section-line);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#main-content :is(.phProcessCard,.phPrinciple,.expStory,.expCard,.wd-options,.lo-prose,.lo-reading) h3,
+#main-content :is(.aboutLinkCard,.aboutLegalCopy,.vg-hosts) h2 {
+  font-size: var(--lo-subheading);
+  line-height: var(--lo-section-line);
+  overflow-wrap: anywhere;
+}
+#main-content :is(.heroSubtitle,.galleryPageIntro,.seoLead,.vg-lead,.phHeroSubtitle,.expHeroLead,.aboutLead),
+#main-content .seoHero .container > p:not([class]) {
+  font-size: var(--lo-lead);
+  line-height: var(--lo-body-line);
+}
+#main-content :is(.sectionSubtitle,.locationBody,.locationRelatedBody,.offerLead,.offerStory,
+  .aboutSectionIntro,.expSectionIntro,.paid-lead,.pg-lead,.wd-intro-text),
+#main-content .cityOpening .cityStory :is(.heroSubtitle,p),
+#main-content :is(.vg-hosts,.expStep,.expCardBody,.expStoryBody,.expCtaPanel) p:not([class]),
+#main-content :is(.lo-prose,.pageProse,.aboutLinkCard,.wd-options,.wd-delivery,.wd-advice) p:not([class]) {
+  font-size: var(--lo-body);
+  line-height: var(--lo-body-line);
+}
+#main-content .cityOpening .cityNote,
+#main-content .seoHero p.pricingNote { font-size: var(--lo-note); line-height: 1.5; }
+
+/* The home film switches between two titles. The legacy bundle and
+   inline mobile stylesheet both mark their font sizes as important. */
+#main-content #showcase :is(#filmHeadline, #showcaseTitle) {
+  font-size: var(--lo-film-title) !important;
+  line-height: var(--lo-title-line);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Keep the film's minimum height and let its caption expand the frame
+   when enlarged text needs extra lines. Narrow and short windows already
+   keep the overlay in normal flow in the home stylesheet. */
+#main-content #showcase .mediaFull { height: auto !important; }
+@media (width > 820px) and (height > 560px) {
+  #main-content #showcase .mediaFull > .mediaOverlay {
+    position: relative;
+    min-height: inherit;
+  }
+}
+@media (min-width: 40rem) {
+  #main-content #showcase #filmLead { font-size: var(--lo-lead) !important; }
+  #main-content .ed-ending .ed-car h3,
+  #main-content :is(.offerCopy h2,.cityCarName,.paid-car-name,.wd-carcopy strong,.pg-choice strong) {
+    font-size: var(--lo-card-title);
+    line-height: var(--lo-section-line);
+    overflow-wrap: anywhere;
+  }
+  #main-content :is(.paid-car-name,.wd-carcopy strong) { min-width: 0; }
+  #main-content .wd-carcopy { grid-template-columns: minmax(0,1fr) auto; }
+}
+
+/* Use the same self-hosted faces, ranges and URLs as the existing site bundles.
+   This also gives a new standalone page both brand fonts with one stylesheet. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond-latin-ext-cfa9a397d8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorant-garamond-latin-d80df8ff5a.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/inter-latin-ext-34b9c504ca.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/inter-latin-3100e775e8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The Home and voucher frame keeps shared navigation in a consistent
+   position. Only layouts that can use extra width opt into this measure. */
+@media (min-width: 1200px) {
+  :root { --lo-wide: clamp(1120px, 88vw, 1448px); }
+  body > :is(header,footer) > .container,
+  #main-content:is(.aboutPage,.philosophyPage:not(.jr-special)) > section > .container,
+  #main-content > :is(.blogHero,.galleryPageHero,.gallerySection,.galleryCtaSection,
+    .expHero,.expSection,.expCta,.modelRentalHero,.ratesPreview) > .container,
+  #main-content > .blogHero + .container,
+  #main-content .cityOpening > .cityShell,
+  #main-content > .pageHero:has(.grid12) > .container {
+    --max: var(--lo-wide);
+    max-width: var(--lo-wide);
+  }
+  #main-content .aboutSection .aboutLinkGrid { gap: 1.25rem; }
+  #main-content .aboutLinkCard { padding: clamp(1.3rem,1.65vw,1.7rem); }
+  #main-content .aboutLinkCard p { max-width: 62ch; }
+  #main-content .phHeroInner :is(.phHeroSubtitle,.phHeroQuote) { max-width: 62ch; }
+  #main-content .phIntroGrid { grid-template-columns: minmax(0,1.22fr) minmax(0,1fr); }
+  #main-content .galleryHeroMedia { aspect-ratio: 1.6; }
+  #main-content .galleryPageIntro { max-width: 59ch; }
+  #main-content .galleryHeroGrid { gap: clamp(2rem,4vw,4.5rem); }
+  #main-content .galleryPageGrid { gap: 1rem; }
+  #main-content .blogHero .heroSubtitle { max-width: 66ch; }
+}
+@media (min-width: 85rem) {
+  #main-content .galleryPageGrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+
+/* Let the introduction set the desktop image height. The crop is bounded
+   at both ends to protect the mirrors and wheels across translations. */
+#main-content .aboutHeroMedia img { object-position: 51% 69%; }
+@media (min-width: 821px) {
+  #main-content .aboutHeroGrid { container-type: inline-size; }
+  #main-content .aboutHeroMedia {
+    position: relative;
+    align-self: center;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 20cqw;
+    max-height: 43cqw;
+  }
+  #main-content .aboutHeroMedia img { position: absolute; inset: 0; }
+}
+@media (max-width: 820px) {
+  #main-content .aboutHeroMedia { max-width: none; aspect-ratio: 3 / 2; }
+}
+
+/* Rates. Keep the price matrix together and give its supporting copy a
+   shorter measure. Compact screens retain the grouped rates and order. */
+#ratesCard > #pkgTitle { margin-bottom: 1.25rem; text-wrap: balance; }
+#ratesCard > .fleetField { flex-wrap: wrap; }
+#ratesCard .fleetField select { min-width: 0; }
+#ratesCard .tableWrap table, #pickupCard .tableWrap table {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+#ratesCard .tableWrap::after, #pickupCard .tableWrap::after { content: none; }
+#pickupCard .tableWrap :is(th,td):where(:first-child) {
+  position: static;
+  box-shadow: none;
+  background: none;
+}
+[data-fleet-page="rates"] #termsTitle + table { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  /* Long duration labels need an actual column even on a 320 px phone.
+     Let enlarged text scroll locally instead of clipping any prices. */
+  #ratesCard .mobileRatesOnly { overflow-x: auto; }
+  #ratesCard .mobileRatesTable { min-inline-size: 17rem; }
+  #ratesCard .mobileRatesTable :is(th,td):nth-child(1) { width: 36%; }
+  #ratesCard .mobileRatesTable :is(th,td):nth-child(2) {
+    width: 24%;
+    white-space: normal;
+    padding-inline: 0;
+  }
+  #ratesCard .mobileRatesTable :is(th,td):nth-child(3) { width: 40%; }
+  [data-fleet-page="rates"] .heroQuickBar { overflow-wrap: anywhere; }
+
+  /* Override the bundled nth-child widths so each pickup fits on screen. */
+  #pickupCard .tableWrap table { min-width: 0; }
+  #pickupCard .tableWrap :is(th,td):nth-child(n) {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding-inline: min(1.1vw,.5rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  #pickupCard .tableWrap :is(th,td):first-child {
+    width: 28%;
+    padding-inline-start: .1rem;
+    border-right: 0;
+  }
+  #pickupCard .tableWrap :is(th,td):last-child {
+    width: 30%;
+    padding-inline-end: .1rem;
+    text-align: end;
+    text-wrap: balance;
+  }
+  #pickupCard .tableWrap thead th {
+    color: #e7dcc6;
+    background-color: rgba(231,220,198,.045);
+    font-weight: 600;
+    vertical-align: middle;
+    text-wrap: balance;
+  }
+
+  /* Let the Switzerland delivery table use the full card width. */
+  .deliveryTableWrap { margin-inline: -1.25rem; }
+  .deliveryTableWrap .seoTable {
+    min-width: 0;
+    table-layout: fixed;
+    border-inline: 0;
+    border-radius: 0;
+    font-size: var(--lo-note);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+  }
+  .deliveryTableWrap .seoTable :is(th,td) {
+    padding: .6rem min(1.1vw,.5rem);
+    overflow-wrap: anywhere;
+  }
+  .deliveryTableWrap .seoTable thead th { font-weight: 600; }
+  .deliveryTableWrap .seoTable th:first-child { width: 28%; padding-inline-start: .5rem; }
+  .deliveryTableWrap .seoTable tr > :last-child {
+    width: 30%;
+    padding-inline-end: .5rem;
+    text-align: end;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 761px) {
+  #ratesCard .tableWrap table, #pickupCard .tableWrap table { min-width: 0; }
+  #ratesCard .tableWrap :is(td,th), #pickupCard .tableWrap :is(td,th) {
+    vertical-align: middle;
+    line-height: 1.45;
+    padding-inline: clamp(.5rem, 1vw, 1.125rem);
+    overflow-wrap: anywhere;
+  }
+  #ratesCard .tableWrap td { padding-block: .34rem; }
+  #ratesCard .tableWrap :is(td,th):where(:first-child) {
+    position: static;
+    width: 28%;
+    min-width: 0;
+    border-right: 0;
+    background: none;
+  }
+  #ratesCard .tableWrap :is(td,th):nth-child(n+4) {
+    width: 21%;
+    text-align: end;
+  }
+  #ratesCard .tableWrap thead th, #pickupCard .tableWrap thead th {
+    font-weight: 600;
+    font-size: var(--lo-note);
+    color: #e7dcc6;
+    background-color: rgba(231,220,198,.045);
+    text-wrap: balance;
+  }
+  #ratesCard .tableWrap tr:focus-within td { background-color: rgba(231,220,198,.05); }
+  #ratesCard .desktopRatesOnly .price { min-width: 6.25rem; text-align: right; }
+  [data-fleet-page="rates"] #top .pricingNote {
+    font-size: var(--lo-note);
+    line-height: 1.6;
+    margin-block: 1rem 0;
+    max-inline-size: 78ch;
+  }
+  [data-fleet-page="rates"] #top .heroActionCard {
+    background: none;
+    box-shadow: none;
+    border: 0;
+    border-top: 1px solid rgba(231,220,198,.2);
+    border-radius: 0;
+    padding: 1rem 0 0;
+  }
+  [data-fleet-page="rates"] .heroQuickBar {
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+  [data-fleet-page="rates"] .heroQuickLinks .ctaBtnPrimary { margin-inline-start: auto; }
+  [data-fleet-page="rates"] #top :is(.pricingSeoIntro,.pricingCompareCard) p,
+  #pricing-faq .pricingFaqAnswer { max-inline-size: 70ch; }
+  [data-fleet-page="rates"] .processList { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  [data-fleet-page="rates"] .processList li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  [data-fleet-page="rates"] #main-content .container {
+    max-width: var(--lo-wide);
+    --rates-guide: 29%;
+    --rates-gap: clamp(1.5rem,2.5vw,2.75rem);
+  }
+  [data-fleet-page="rates"] #top > .container {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: var(--rates-gap);
+  }
+  [data-fleet-page="rates"] #top > .container > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  [data-fleet-page="rates"] #top > .container > :is(.eyebrow,h1,.heroSubtitle) {
+    grid-column: 1;
+    max-width: 62ch;
+  }
+  [data-fleet-page="rates"] #top .heroSubtitle { margin: .625rem 0 0; }
+  [data-fleet-page="rates"] #top > .container > .pricingSeoIntro {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+    padding: 0 0 0 var(--rates-gap);
+    border: 0;
+    border-inline-start: 1px solid rgba(231,220,198,.23);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  [data-fleet-page="rates"] #top .pricingSeoIntro p { margin: 0; }
+  [data-fleet-page="rates"] #top #pricingIntroP2 { margin-top: .8rem; }
+  [data-fleet-page="rates"] #top > .container > .grid2 { margin-top: 1.75rem; }
+  [data-fleet-page="rates"] #top > .container > .card:not(.pricingSeoIntro) {
+    padding: clamp(1.5rem,2vw,2rem);
+  }
+  [data-fleet-page="rates"] #top > .container > .card:has(> #termsTitle) { grid-column: 1; }
+  [data-fleet-page="rates"] #top > .container > #pricingCompareCard { grid-column: 2; }
+  [data-fleet-page="rates"] #termsTitle + table th { width: 29%; }
+  [data-fleet-page="rates"] #top .processList { grid-template-columns: repeat(12, minmax(0,1fr)); }
+  [data-fleet-page="rates"] #top .processList li { grid-column: span 3; }
+  [data-fleet-page="rates"] #top .processList li:nth-last-child(-n+3) { grid-column: span 4; }
+  /* The two gallery previews contain ten and four images respectively. */
+  [data-fleet-page="rates"] #top #gallery { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  [data-fleet-page="rates"][data-model="portofino"] #top #gallery {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+  [data-fleet-page="rates"] #top #gallery img { height: auto; aspect-ratio: 4 / 3; }
+  #ratesCard, #pickupCard, #pricing-faq .container {
+    display: grid;
+    grid-template-columns: var(--rates-guide) minmax(0,1fr);
+    column-gap: var(--rates-gap);
+    align-items: start;
+  }
+  #ratesCard, #pickupCard { grid-template-rows: auto auto auto 1fr; }
+  #ratesCard > *, #pickupCard > * { grid-column: 1; min-width: 0; }
+  /* The heading introduces both the model choice and the tariff matrix. */
+  #ratesCard > #pkgTitle { grid-column: 1 / -1; grid-row: 1; }
+  #ratesCard > .desktopRatesOnly { grid-column: 2; grid-row: 2 / -1; }
+  #pickupCard > div { grid-column: 2; grid-row: 1 / -1; }
+  #ratesCard > .fleetField {
+    flex-direction: column;
+    align-items: start;
+    gap: .75rem;
+    margin-bottom: .85rem;
+  }
+  #ratesCard #rateModel { width: 100%; }
+  #pickupCard #pickupPricingTitle { margin-bottom: .6rem; text-wrap: balance; }
+  #ratesCard .rateRequestHint { margin-bottom: 0; }
+  #ratesCard #pkgNote { padding-top: 1rem; border-top: 1px solid rgba(231,220,198,.16); }
+  #pickupCard .tableWrap + p {
+    max-inline-size: 72ch;
+    margin: 1.2rem 0 0;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+}
+
+/* On short pages only the space above the footer grows. Keep the footer
+   in normal flow, including when filters or accordions change the page. */
+@media screen {
+  body:has(> footer) {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  body > footer { margin-block-start: auto; }
+}

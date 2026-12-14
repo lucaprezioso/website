@@ -137,6 +137,23 @@ export function initClarityJourney(planningModel) {
   function selectModel(model) {
     if ((model === "458" || model === "portofino") && model !== planningModel()) record("model_switch_to_" + model);
   }
+  // City cards and city/voucher menus update in document capture. Use the window
+  // phase, including native keyboard activation of the voucher radios.
+  // Only count an actual change during this action, never a later refresh.
+  window.addEventListener("click", e => {
+    if (!e.isTrusted || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+    const card = e.target.closest("[data-city-car], [data-offer-model], input[data-voucher-car], :is([data-city-entry], [data-voucher-entry]) header a[data-car-choice]");
+    if (!card || !allowed()) return;
+    const {cityCar, offerModel, voucherCar, carChoice} = card.dataset;
+    if (offerModel && e.target.closest("a, button:not(.offerSelect), .offerDisclosure")) return;
+    const model = cityCar || offerModel || voucherCar || carChoice;
+    if ((model !== "458" && model !== "portofino") || model === planningModel()) return;
+    const confirmed = () => {
+      if (planningModel() === model) record("model_switch_to_" + model);
+    };
+    document.addEventListener("lo:modelchange", confirmed, {once: true});
+    setTimeout(() => document.removeEventListener("lo:modelchange", confirmed), 0);
+  }, true);
   function choosePackage(isValueVoucher) {
     record(gift ? (isValueVoucher ? "voucher_value_chosen" : "voucher_package_chosen") : "package_chosen");
   }

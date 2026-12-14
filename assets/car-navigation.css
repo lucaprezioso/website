@@ -157,3 +157,77 @@ header #mobileMenu[popover]:not(:popover-open) { display:none !important }
     }
   }
 }
+
+/* The header may need a second row when the reader enlarges text. */
+body > header > .container { container:lo-header / inline-size }
+@media (min-width:521px) {
+  @container lo-header (max-width:28rem) {
+    header .navInner { flex-wrap:wrap }
+    header .navInner .navRight { max-width:100%; flex-wrap:wrap; justify-content:flex-end }
+  }
+}
+@media (max-width:760px) {
+  footer .footerInner, footer .footerNap { grid-template-columns:minmax(0,1fr) !important }
+  footer .footerInner > * { min-width:0; overflow-wrap:anywhere }
+  footer .footerNapItem, footer .footerNap a, footer .footerRight a {
+    max-width:100%;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  /* Test available space relative to the reader's chosen font size. */
+  @container lo-header (max-width:18rem) {
+    header .navInner { position:relative; flex-wrap:wrap }
+    header .navInner .navRight { max-width:100%; flex-wrap:wrap; justify-content:flex-end }
+    header .langSelect, header .carSelect, header .navRight { position:static }
+    header .carChoices { max-width:100%; box-sizing:border-box }
+    header .carChoices a { white-space:normal; overflow-wrap:anywhere }
+  }
+}
+
+/* Titles and section headings are shared in typography.css. */
+@media (max-width:760px) {
+  .expPage :is(.expCard h3,.expStory h3,.expMosaicCaption) {
+    hyphens:auto;
+    overflow-wrap:anywhere;
+  }
+}
+
+/* Reflow long labels and enlarged text even on a wide screen. */
+main :where(p,li,summary,blockquote,figcaption,h1,h2,h3) { overflow-wrap:anywhere }
+main :is(.btn,.expBtn,.phBtn,.vg-btn), main .ctaRow a,
+main .bookingForm button[type=submit], .loLangSuggest .loLangSuggestLink {
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+main :is(.galleryCtaCard,.galleryCtaActions,.wd-action), #top .offerLinks { flex-wrap:wrap }
+#top .offerLinks a { white-space:normal; overflow-wrap:anywhere }
+#main-content .gtOpener p, main .vg-card p { overflow-wrap:anywhere }
+main :is(.galleryCtaActions,.galleryCtaCard > *,.wd-options article,.fleetField,.filterGroup,.bookingForm > *) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+main .bookingForm :is(select,input,textarea), main .fleetField select {
+  min-width:0;
+  max-width:100%;
+}
+/* WebKit counts long options in the page width if white space is preserved. */
+main .bookingForm select { white-space:normal }
+footer :is(.footerInner,.footerNap) > * { min-width:0; overflow-wrap:anywhere }
+footer :is(.footerNapItem,.footerNap a,.footerRight a) { white-space:normal !important; overflow-wrap:anywhere }
+
+@media (max-width:760px) {
+  main :where(.legalStack,.blogCTA,.ctaPanel,.expVideoCopy,.phCopy,.vg-related,
+    .vg-gift-formats,.ow-benefits,.countryNote,.journeyStep,.seoCard) { overflow-wrap:anywhere }
+  main :is(.requestLayout,.legalStack,.galleryHeroGrid,.expVideoGrid,.phIntroGrid,
+    .phVideoGrid,.grid12) > *, main .galleryCount, .loLangSuggest .loLangSuggestText {
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  main .galleryCount { white-space:normal }
+  main .blogGrid { column-gap:min(1.2rem,20px) }
+  main .bookingForm .grid12 { column-gap:min(.75rem,14px) }
+  main .fleetField { max-width:100% }
+  main.vg .vg-form > .fleetField { display:flex; flex-flow:row wrap }
+}

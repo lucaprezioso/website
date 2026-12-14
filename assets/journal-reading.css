@@ -121,14 +121,16 @@
     grid-column: 1;
     grid-row: 1;
   }
-  #main-content .ed-rail-track {
+  /* Only the inner navigation sticks. Both tracks finish before full-width
+     specifications, article navigation and model cards. */
+  #main-content :is(.jr-outline-track,.ed-rail-track) {
     min-width: 0;
     align-self: stretch;
-    grid-column: 2;
     grid-row: 1;
     margin: 0;
   }
-  #main-content.edF8 .ed-rail-track {grid-row: 1 / 3;}
+  #main-content .ed-rail-track {grid-column: 2;}
+  #main-content.edF8 :is(.jr-outline-track,.ed-rail-track) {grid-row: 1 / 3;}
   #main-content.edRoma .ed-terminal {grid-column: 1 / -1; grid-row: 2;}
   #main-content.edF8 .f8Notes {grid-column: 1; grid-row: 2;}
   #main-content .ed-rail {
@@ -142,17 +144,6 @@
 }
 @media (width < 54rem) {
   #main-content.edRoma :is(.ed-data .comparisonNote,.ed-terminal .ed-verdict) {max-width:none;width:100%}
-  #main-content .jr-spread > .jr-reading > p:not([class]),
-  #main-content.edRoma .ed-reading p,
-  #main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
-    font-size: 1.125rem;
-  }
-  #main-content.edF8 .f8Standfirst {
-    font-size: clamp(1.125rem,2.94vw,1.22rem);
-  }
-  #main-content.edRoma .ed-intro .ed-first-paragraph {
-    font-size: 1.22rem;
-  }
 }
 @media (min-width:650px) and (width < 54rem) {
   #main-content .ed-rail .ed-suggestions {
@@ -166,48 +157,48 @@
   #main-content .ed-rail .ed-rec-index { min-height: 32px; }
 }
 
-/* Use the site’s local face for desktop reading copy. Narrow layouts retain
-   the established mobile treatment. */
-@media (min-width: 54rem) {
-  #main-content:is(.jr-feature, .jr-special, .edRoma, .edF8) {
-    --jr-site-text: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --jr-section-size: clamp(2rem, 2.65vw, 2.4rem);
-    --jr-copy-size: 1.0625rem;
-    --gt-read: var(--jr-site-text);
-    --gt-body: var(--jr-site-text);
-    --gt-prose: var(--jr-site-text);
-    --jr-serif: var(--jr-site-text);
-    --f8-text: var(--jr-site-text);
-  }
+/* The reading face and type scale are independent of the sidebar breakpoint. */
+#main-content:is(.jr-feature, .jr-special, .edRoma, .edF8) {
+  --jr-site-text: var(--lo-reading-face);
+  --jr-section-size: var(--lo-section);
+  --jr-copy-size: var(--lo-reading);
+  --gt-read: var(--jr-site-text);
+  --gt-body: var(--jr-site-text);
+  --gt-prose: var(--jr-site-text);
+  --jr-serif: var(--jr-site-text);
+  --f8-text: var(--jr-site-text);
+}
 
-  #main-content.jr-feature .gtFeatureHero .gtDeck,
-  #main-content.jr-special .jr-special-cover .jr-special-deck,
-  #main-content.edRoma .ed-intro .ed-first-paragraph,
-  #main-content.edF8 .f8Standfirst {
-    font: 400 1.125rem/1.58 var(--jr-site-text);
-    margin-inline: 0;
-  }
-  #main-content.jr-feature .gtFeatureBody :is(.gtReading, .gtLeadText) > :is(p, ul, ol, blockquote),
-  #main-content.jr-feature .gtFeatureBody > p,
-  #main-content.jr-feature .gtFeatureBody :is(.storyIntro, .f12Engine) p,
-  #main-content.jr-special .jr-reading :is(.gtProse, .content, .phCopy, .vaIntro, .vaArticleBody, .watchCard, .phCta, .wg-cta, .vaCtaPanel) p:not([class]),
-  #main-content.jr-special .jr-reading > p:not([class]),
-  #main-content.jr-special .jr-reading li:not([class]),
-  #main-content.edRoma .ed-reading p:where(:not(.ed-first-paragraph)),
-  #main-content.edRoma .ed-terminal .ed-verdict > p,
-  #main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
-    font: 400 var(--jr-copy-size)/1.65 var(--jr-site-text);
-  }
+#main-content.jr-feature .gtFeatureHero .gtDeck,
+#main-content.jr-special .jr-special-cover .jr-special-deck,
+#main-content.edRoma .ed-intro .ed-first-paragraph,
+#main-content.edF8 .f8Standfirst {
+  font: 400 var(--lo-reading)/1.58 var(--jr-site-text);
+  margin-inline: 0;
+}
+#main-content.jr-feature .gtFeatureBody :is(.gtReading, .gtLeadText) > :is(p, ul, ol, blockquote),
+#main-content.jr-feature .gtFeatureBody > p,
+#main-content.jr-feature .gtFeatureBody :is(.storyIntro, .f12Engine) p,
+#main-content.jr-special .jr-reading :is(.gtProse, .content, .phCopy, .vaIntro, .vaArticleBody, .watchCard, .phCta, .wg-cta, .vaCtaPanel) p:not([class]),
+#main-content.jr-special .jr-reading > p:not([class]),
+#main-content.jr-special .jr-reading li:not([class]),
+#main-content.edRoma .ed-reading p:where(:not(.ed-first-paragraph)),
+#main-content.edRoma .ed-terminal .ed-verdict > p,
+#main-content.edF8 .f8Reading p:where(:not(.f8SourceLine)) {
+  font: 400 var(--jr-copy-size)/var(--lo-reading-line) var(--jr-site-text);
+}
+
+@media (min-width: 54rem) {
   #main-content.jr-feature .gtFeatureBody h2,
   #main-content.jr-special .jr-reading h2,
   #main-content.edRoma .ed-chapter > h2,
   #main-content.edF8 :is(.f8Chapter, .f8Film) h2 {
     font-size: var(--jr-section-size);
-    line-height: 1.12;
+    line-height: var(--lo-section-line);
   }
   #main-content.jr-feature .gtFeatureBody h3,
   #main-content.jr-special .jr-reading h3 {
-    font-size: clamp(1.45rem, 1.9vw, 1.7rem);
+    font-size: var(--lo-subheading);
   }
 }
 
@@ -387,14 +378,14 @@
    opposite the photograph. The comparison features use a full-width lead. */
 @media (min-width:54rem) {
   #main-content:is(.jr-feature,.jr-special,.edF8) {
-    --jr-title-size:clamp(2.35rem,3.2vw + 1rem,3.55rem);
+    --jr-title-size:var(--lo-title);
   }
   #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero .heroTitle,
   #main-content.jr-special .jr-special-cover h1,
   #main-content.edF8 .f8LeadText h1 {
     font-size:var(--jr-title-size);
     font-weight:600;
-    line-height:1.05;
+    line-height:var(--lo-title-line);
     letter-spacing:-.028em;
     text-align:start;
     margin-inline:0;
@@ -402,7 +393,7 @@
     text-indent:0;
   }
   html:lang(de) #main-content.jr-feature .gtSingleHero:has(.gtKyburg) .heroTitle {
-    font-size:min(var(--jr-title-size),12.45cqi);
+    font-size:clamp(2rem,12.45cqi,var(--jr-title-size));
   }
   #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero:not(.gtSingleHero) .gtOpener,
   #main-content.jr-special .jr-special-cover:not(.jr-wedding-cover,.jr-film-cover,.jr-film-title) .jr-headline-panel {
@@ -416,7 +407,7 @@
   #main-content.jr-feature:where(:not(.edRoma,.edCalifornia)) .gtFeatureHero .gtSubtitle,
   #main-content.jr-special .jr-special-cover h1 .gtSubtitle,
   #main-content.edF8 .f8LeadText h1 .f8Sub {
-    font-size:.66em;
+    font-size:var(--lo-subtitle);
     font-weight:500;
     line-height:1.12;
     letter-spacing:-.018em;
@@ -430,7 +421,7 @@
     max-width:none;
     margin-inline:0;
     padding-inline:0;
-    font:500 clamp(3.05rem,5.5vw,5.25rem)/.98 "Cormorant Garamond",Georgia,serif;
+    font:500 var(--lo-title)/var(--lo-title-line) "Cormorant Garamond",Georgia,serif;
     letter-spacing:-.047em;
     text-align:start;
     text-wrap:balance;
@@ -441,7 +432,7 @@
     max-width:none;
     margin:.17em 0 0;
     padding:0;
-    font:italic 500 clamp(1.85rem,2.68vw,2.7rem)/1.08 "Cormorant Garamond",Georgia,serif;
+    font:italic 500 var(--lo-subtitle)/1.12 "Cormorant Garamond",Georgia,serif;
     letter-spacing:-.026em;
     color:#f3f1ee;
   }
@@ -1249,3 +1240,287 @@
     display:none;
   }
 }
+
+/* Keep the four single-column article layouts on the same reading scale.
+   Each title meets its existing desktop size at the 54rem transition. */
+@media (width < 54rem) {
+  #main-content {
+    --jr-title-size: var(--lo-title);
+    --jr-section-size: var(--lo-section);
+  }
+  #main-content.jr-feature .gtFeatureHero .heroTitle,
+  #main-content.jr-special .jr-special-cover h1,
+  #main-content.edRoma .ed-cover h1,
+  #main-content.edF8 .f8LeadText h1 {
+    font-size: var(--jr-title-size);
+    line-height: var(--lo-title-line);
+    overflow-wrap: anywhere;
+  }
+  html:lang(de) #main-content.jr-feature .gtSingleHero:has(.gtKyburg) .heroTitle {
+    /* Use the compound’s existing word break when readers enlarge text. */
+    font-size: clamp(2rem, 12.45cqi, var(--jr-title-size));
+  }
+  #main-content.jr-feature .gtFeatureHero .gtSubtitle,
+  #main-content.jr-special .jr-special-cover h1 .gtSubtitle,
+  #main-content.edRoma .ed-cover h1 .gtSub,
+  #main-content.edF8 .f8LeadText h1 .f8Sub {
+    font-size: var(--lo-subtitle);
+    line-height: 1.12;
+  }
+  /* Keep local navigation, captions and disclosure labels at their own sizes. */
+  #main-content.jr-feature .gtFeatureBody h2:where(:not(summary *, .comparisonPair *, .toc *, .storyIntroTitle, .planningCard *)),
+  #main-content.jr-special .jr-reading h2:where(:not(summary *, .toc *)),
+  #main-content.edRoma .ed-chapter > h2,
+  #main-content.edF8 :is(.f8Chapter, .f8Film) h2 {
+    font-size: var(--jr-section-size);
+    line-height: var(--lo-section-line);
+    overflow-wrap: anywhere;
+  }
+  #main-content .ed-ending .ed-garage > h2 {
+    font-size: var(--lo-section);
+    line-height: 1.1;
+  }
+  #main-content.jr-feature .gtFeatureBody h3,
+  #main-content.jr-special .jr-reading h3:where(:not(.vaSideCard *)) {
+    font-size: var(--lo-subheading);
+    overflow-wrap: anywhere;
+  }
+  #main-content .ow-benefits > div,
+  #main-content details.ed-source-disclosure > summary :is(h2,h3,h4) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #main-content .ow-benefits p { overflow-wrap: anywhere; }
+  @container journal-ending (max-width: 11rem) {
+    #main-content .ed-ending .ed-car-content {
+      padding-inline: .1875rem;
+      overflow-wrap: anywhere;
+    }
+    #main-content .ed-ending .ed-car-toggle {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+
+/* Wide Journal edition. The cover follows the masthead while the prose
+   keeps its existing measure between contents and recommendations. */
+#main-content .jr-anchor { scroll-margin-block-start: max(5.75rem, var(--ed-sticky-top, 0px)); }
+#main-content .jr-outline { display: none; }
+@media screen and (min-width:85rem) {
+  #main-content:is(.jr-special,.jr-feature,.edRoma,.edF8):has(.jr-outline) {
+    --max: var(--lo-wide, 1120px);
+  }
+  #main-content :is(.jr-spread,.ed-edition-body,.f8Spread):has(> .jr-outline-track) {
+    /* Give tables and photography a broader canvas. Keep both rails
+       aligned with the masthead and the middle column centred. */
+    --lo-reading: clamp(1.125rem, 1rem + .15vw, 1.15625rem);
+    --jr-copy-size: var(--lo-reading);
+    grid-template-columns: minmax(0,1fr) min(59%,49.5rem) minmax(0,1fr);
+    column-gap: clamp(2rem,2.5vw,2.5rem);
+  }
+  /* Prose has its own limit. Extra space belongs to figures and data,
+     while the eye can return comfortably to the next line. */
+  #main-content:is(.jr-special,.jr-feature,.edRoma,.edF8)
+    :is(.jr-spread,.ed-edition-body,.f8Spread):has(> .jr-outline-track)
+    > :is(.jr-reading,.ed-reading,.f8Reading)
+    :is(p,ul,ol,blockquote):not(figure *, table *, nav *) {
+    max-inline-size: min(45rem, 40em);
+  }
+  #main-content :is(.jr-spread,.ed-edition-body,.f8Spread):has(> .jr-outline-track)
+    > :is(.jr-reading,.ed-reading,.f8Reading,.f8Notes,.ed-source-disclosure) { grid-column: 2; }
+  #main-content .jr-outline-track ~ .ed-rail-track { grid-column: 3; margin-block-start: 0; }
+  #main-content .jr-index-in-rail,
+  #main-content .gtLeadIndex:has(> .jr-index-in-rail:only-child) { display:none !important; }
+
+  #main-content .jr-outline-track { grid-column: 1; }
+  #main-content .jr-outline {
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 15px 0 0;
+    border-top: 1px solid rgba(236,228,216,.22);
+    font: 400 .9rem/1.4 var(--lo-text-face);
+    color: #c4c0ba;
+  }
+  #main-content .jr-outline > div {
+    margin: 0 0 .5rem;
+    font: 650 .76rem/1.4 var(--lo-text-face);
+    letter-spacing: .135em;
+    text-transform: uppercase;
+    color: #e7dcc6;
+  }
+  #main-content .jr-outline ol,
+  #main-content .jr-outline li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+  }
+  #main-content .jr-outline li + li { border-block-start: 1px solid rgba(236,228,216,.12); }
+  #main-content .jr-outline a {
+    display: block;
+    padding: .5rem .25rem .5rem 0;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    font: inherit;
+    color: inherit;
+  }
+  #main-content .jr-outline a:is(:hover,:focus-visible,[aria-current]) { color: #f5e8cc; }
+  #main-content .jr-outline a[aria-current] { text-decoration: underline; text-underline-offset: .24em; }
+  #main-content .jr-outline a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  @media (min-height:28rem) {
+    #main-content .jr-outline {
+      position: sticky;
+      top: var(--ed-sticky-top,86px);
+      max-height: calc(100dvh - var(--ed-sticky-top,86px) - 1.25rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #867c6b transparent;
+    }
+  }
+}
+
+/* Journal data stays in semantic tables. A pinned column in a small
+   reading pane can obscure the entire next cell as the table scrolls. */
+#main-content :is(.tableWrap,.loGuideTable,.scenicTableWrap) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-color: #998a72 #201e1e;
+}
+#main-content :is(.tableWrap,.loGuideTable,.scenicTableWrap):focus-visible {
+  outline: 2px solid #e7dcc6;
+  outline-offset: 3px;
+}
+#main-content :is(.tableWrap,.loGuideTable,.scenicTableWrap) :is(th,td) {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+/* Let two-column lists fit even at phone width. Natural table layout
+   accommodates names and dates. Only the prose tables need a short
+   label column. Compact numeric lists give their row labels more room. */
+#main-content .tableWrap > table:not(:has(tr > :nth-child(3))) {
+  width: 100%;
+  min-width: 0 !important;
+  table-layout: auto;
+}
+#main-content .tableWrap > table:not(:has(tr > :nth-child(3))) :is(th,td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+#main-content .tableWrap > table:not(:has(tr > :nth-child(3))) :is(th,td):first-child {
+  overflow-wrap: break-word;
+}
+#main-content.swissDrivingGuide .tableWrap > table:not(:has(tr > :nth-child(3), th[style*="right"])) th:first-child {
+  width: 38%;
+}
+@media (width < 54rem) {
+  /* Override the legacy 720px minimum only for three-column tables.
+     Larger comparisons keep their own measures and scroll as a unit. */
+  #main-content :is(.tableWrap,.loGuideTable) > table:has(tr > :nth-child(3)):not(:has(tr > :nth-child(4))) {
+    min-width: 32rem !important;
+    width: 100%;
+  }
+  #main-content.maranelloStory .tableWrap > table {
+    table-layout: auto;
+  }
+  #main-content .tableWrap > table:not(:has(tr > :nth-child(3))) :is(th,td) {
+    padding: .72rem .65rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+  #main-content .tableWrap > table:not(:has(tr > :nth-child(3))) thead th {
+    font-size: .78rem;
+    letter-spacing: .07em;
+    line-height: 1.45;
+  }
+}
+@media (width < 30rem) {
+  /* Preserve whole words in long localized labels at the smallest widths. */
+  #main-content .tableWrap > table:not(:has(tr > :nth-child(3))) thead th {
+    text-transform: none;
+    font-size: .8125rem;
+    letter-spacing: normal;
+    padding-inline: .5rem;
+  }
+  #main-content.swissDrivingGuide .tableWrap > table:has(th[style*="right"]):not(:has(tr > :nth-child(3))) :is(th,td) {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Editorial rhythm. Keep a credit attached to its photograph, and let
+   the whole plate or table separate itself from the surrounding copy. */
+#main-content:is(.jr-feature, .jr-special, .edRoma, .edF8) {
+  --jr-caption-gap: clamp(.5rem, .75vw, .625rem);
+  --jr-block-gap: clamp(1.5rem, 2.1vw, 2rem);
+}
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody, .gtFeatureHero) .gtPlate > figcaption,
+#main-content.jr-feature .routeMap figure > figcaption,
+#main-content.jr-special :is(.jr-special-cover, .jr-reading) figure > figcaption,
+#main-content.edRoma .ed-plate figure > figcaption,
+#main-content.edF8 :is(.f8Study, .f8LeadPlate) > figcaption {
+  margin-block: 0;
+  padding-block-start: var(--jr-caption-gap);
+}
+
+/* Apply this to a whole group, never to an individual photo in a grid.
+   A heading directly above the group keeps its own tighter spacing. */
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody) :is(.gtReading, .gtChapter, .photoSpot, .f12Engine) >
+  :is(.gtPlate, .tableWrap, .scenicTableWrap, .comparisonPair, .swissPair, .detailPair, .imgGrid, .photoPair, .careGrid, .routeMap),
+#main-content.jr-feature .jr-reading :is(.loGuideTable, .loGuideGallery, .tripMaps > .routeMap),
+#main-content.jr-special .jr-reading .gtProse > :is(figure, .tableWrap, .wg-photos),
+#main-content.edRoma .ed-reading .ed-chapter > :is(.ed-plate, .tableWrap),
+#main-content.edF8 .f8Reading .f8Chapter > .f8Study {
+  margin-block: var(--jr-block-gap);
+}
+
+/* New chapters already carry top padding. Avoid a second gap at their
+   boundary. Keep the in-flow space for a group followed by prose. */
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody) :is(.gtChapter, .gtReading, .f12Engine) >
+  :is(.gtPlate, .tableWrap, .scenicTableWrap, .comparisonPair, .swissPair, .detailPair, .imgGrid, .careGrid, .routeMap, .trComparison, .trSocial):last-child,
+#main-content.jr-feature .jr-reading :is(.loGuideGallery, .tripMaps > .routeMap):last-child,
+#main-content.jr-special .jr-reading .gtProse > :is(figure, .tableWrap):last-child,
+#main-content.edRoma .ed-reading .ed-chapter > :is(.ed-plate, .tableWrap):last-child {
+  margin-block-end: 0;
+}
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody) :is(.gtReading, .gtChapter, .photoSpot) >
+  :is(.gtPlate, .tableWrap, .scenicTableWrap, .comparisonPair):first-child,
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody) :is(h2,h3) + :is(.gtPlate, .tableWrap, .scenicTableWrap),
+#main-content.edRoma .ed-reading .ed-chapter > h2 + .tableWrap {
+  margin-block-start: 0;
+}
+
+/* A few route guides set inline table margins. Allow surrounding text
+   to establish the same minimum gap without overriding those styles. */
+#main-content.gtRouteGuide .gtFeatureBody .gtReading:has(+ .tableWrap) {
+  margin-block-end: var(--jr-block-gap);
+}
+#main-content.gtRouteGuide .gtFeatureBody .tableWrap + .loHubLink {
+  margin-block-start: var(--jr-block-gap);
+}
+
+/* Some comparison plates add an explanation below both photo credits. */
+#main-content.jr-feature .comparisonPair .comparisonGrid + .comparisonCaption {
+  margin-block: 1rem 0;
+}
+#main-content.jr-feature :is(#articleBody, .gtFeatureBody) :is(.photoPair, .swissPair, .imgGrid) {
+  row-gap: var(--jr-block-gap);
+}
+@media (width < 54rem) {
+  #main-content.jr-feature .gtFeatureHero:has(.gtCover) .gtDeck {
+    margin-block-start: var(--jr-block-gap);
+  }
+}
+@media (max-width: 520px) {
+  #main-content.jr-feature #articleBody .detailsProfile > .detailPortrait {
+    margin-block-end: var(--jr-block-gap);
+  }
+}
+

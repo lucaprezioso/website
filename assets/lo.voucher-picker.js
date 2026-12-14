@@ -72,9 +72,27 @@
   }
   restoreEntry();
 
+  const giftChoice = () => {
+    const id = document.getElementById('gift-package')?.value;
+    return id === 'AMOUNT' || window.LOFleet.rates().some(rate => rate.id === id) ? id : '';
+  };
+
+  function restorePackage() {
+    if (!pageReady || !window.LOFleet) return;
+    const match = /^gift-request-([A-Z0-9_]+)$/.exec(window.LOFleet.split(location.hash));
+    const select = document.getElementById('gift-package');
+    if (!match || !select || !Array.from(select.options).some(option => option.value === match[1])) return;
+    if (select.value !== match[1]) {
+      select.value = match[1];
+      select.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+    document.getElementById('gift-request')?.scrollIntoView({block:'start'});
+  }
+
   function markControl(link) {
     const model = link.dataset.carChoice || window.LOFleet.current();
-    const section = window.LOFleet.split(location.hash);
+    const selected = giftChoice();
+    const section = selected ? 'gift-request-' + selected : window.LOFleet.split(location.hash);
     const url = new URL(link.hasAttribute('data-car-choice') ? location.href : link.href);
     url.hash = model + '/voucher-' + entry + (section ? '/' + section : '');
     link.setAttribute('data-model-link','');
@@ -238,6 +256,24 @@
   document.addEventListener('lo:modelchange',sync);
   document.addEventListener('DOMContentLoaded', () => {
     pageReady = true;
+    const choice = document.getElementById('gift-package');
+    choice?.addEventListener('change', () => {
+      const id = giftChoice();
+      const hash = '#' + window.LOFleet.current() + '/gift-request' + (id ? '-' + id : '');
+      if (hash !== location.hash) history.replaceState(history.state, '', hash);
+      updateHeader();
+    });
+    // Inline card activation sets the native select before the link is followed.
+    document.addEventListener('click', event => {
+      const card = event.target.closest?.('[data-gift-package]');
+      if (card && choice && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        choice.dispatchEvent(new Event('change', {bubbles:true}));
+        document.getElementById('gift-request')?.scrollIntoView({block:'start'});
+      }
+    });
+    window.addEventListener('hashchange', restorePackage);
+    restorePackage();
     sync();
     const header = document.querySelector('header');
     if (!header || !window.LOFleet) return;

@@ -14,6 +14,17 @@ function initJournalListing(lang) {
   initControls(lang);
   renderArticles(lang);
 
+  // Preserve everything already revealed. Fill an incomplete new row
+  // without replacing focused cards, refetching images or resetting filters.
+  JOURNAL_WIDE.addEventListener("change", ({matches}) => {
+    JOURNAL_PAGE_SIZE = matches ? 9 : 8;
+    const columns = matches ? 3 : 2;
+    const remainder = STATE.visible % columns;
+    if (remainder && STATE.visible < STATE.filteredCount) {
+      revealNextArticleBatch(lang, columns - remainder);
+    }
+  });
+
   function rememberPosition() {
     const journalListing = {
       url: location.href,
