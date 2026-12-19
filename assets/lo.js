@@ -1449,6 +1449,29 @@ if(navInner){
 }
   }
 
+  // After Tab, reveal a control hidden by the sticky header. Leave native
+  // section links, package navigation and nested scrolling areas alone.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Tab" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const previous = document.activeElement;
+    requestAnimationFrame(() => {
+      const target = document.activeElement;
+      if (target === previous || !target?.closest("main, footer") ||
+          target.closest('dialog, [role="dialog"], [popover]')) return;
+      const header = document.querySelector("body > header");
+      if (!header) return;
+      const edge = header.getBoundingClientRect().bottom;
+      const rect = target.getBoundingClientRect();
+      // Include the field label when both fit in the visible space.
+      const label = target.labels?.[0]?.getBoundingClientRect();
+      const top = label?.height && rect.bottom - label.top <= window.innerHeight - edge - 16
+        ? Math.min(rect.top, label.top) : rect.top;
+      if (edge > 0 && rect.bottom > 0 && top < edge + 8) {
+        window.scrollBy({top: top - edge - 8, behavior: "instant"});
+      }
+    });
+  });
+
   // WebKit does not consistently scroll a focused table or scroll-snap gallery
   // on the first arrow press. Let nested links and controls keep their own keys.
   document.addEventListener("keydown", event => {

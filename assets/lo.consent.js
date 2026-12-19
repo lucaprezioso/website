@@ -102,7 +102,7 @@
   }
   if (safeDocument) {
     // Google decorates native form.action on submit as well as outbound links.
-    // The original form, POST, confirmation URL and enhanced conversions remain
+    // The original form, POST, confirmation URL and conversion events remain
     // untouched. Record only the validated submit attempt before stopping replay.
     window.addEventListener('submit', function (event) {
       var form = event.target;
@@ -126,6 +126,10 @@
   // per-property cookie after the last cleanup. Reapply explicit withdrawals.
   if (production) clearDeclinedGoogleCookies(currentChoice);
   setDefaultConsent(currentChoice);
+  // Do not automatically match form fields to Google accounts, even with Ads
+  // measurement enabled. Set an explicit empty object before GTM starts.
+  // Leave contact clicks and confirmed lead events independent of identifiers.
+  if (trackingEnabled) window.gtag("set", "user_data", {});
   if (trackingEnabled) window.gtag("set", "url_passthrough", true);
   window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   // Keep measurement disabled on legal and error pages, including on reload.

@@ -394,7 +394,8 @@ for region, (package_id, fee, places) in regional_examples.items():
             amount = regional_amount(package["price"] + fee, lang)
             examples.append(f'{MODELS[model]} {amount} ({mileage})')
         hours = by_model["458"][package_id]["duration"][:-1]
-        prefix = {"en":f"{hours} hours with handover in {place}", "it":f"{hours} ore con ritiro a {place}",
+        prep_it = "ad" if place.startswith("A") else "a"
+        prefix = {"en":f"{hours} hours with handover in {place}", "it":f"{hours} ore con ritiro {prep_it} {place}",
                   "de":f"{hours} Stunden mit Übergabe in {place}"}[lang]
         if region == "zurich-airport":
             prefix = {"en":f"{hours} hours with handover at {place}", "it":f"{hours} ore con ritiro all’aeroporto di Zurigo",

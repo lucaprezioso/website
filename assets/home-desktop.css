@@ -419,6 +419,9 @@
 #quoteForm select { color-scheme: dark; }
 /* A native selection can cut off its fee on narrow fields. */
 #quoteForm .loBookingRateRow select { white-space: nowrap; text-overflow: ellipsis; }
+/* WebKit can include the unabridged option in the page width. Limit
+   paint to the native tariff field, keeping its label and details outside. */
+#quoteForm #packageId { contain: paint; }
 #quoteForm .loChoiceDetail:empty { display: none; }
 #quoteForm .loChoiceDetail {
   display: block;

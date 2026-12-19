@@ -1,4 +1,4 @@
-// Only carry optional dates and pickup time across an explicit same-tab language switch.
+// Carry rental scheduling or voucher preferences on an explicit same-tab language switch.
 // No form snapshot, URL parameters or persistent storage.
 (() => {
   'use strict';
@@ -9,13 +9,22 @@
   if (!form || !form.elements.preferred_date) return;
   const date = form.elements.preferred_date;
   const second = gift ? form.elements.deadline : document.getElementById('pickupTime');
+  const delivery = gift?.elements.namedItem('format');
+  // Localised option text is also the submitted value. The three templates
+  // share this option order, so transfer only a code, never wording or prices.
+  const formats = ['pdf', 'post', 'advice'];
   const day = /^\d{4}-\d{2}-\d{2}$/;
   const slot = gift ? day : /^\d{2}:\d{2}$/;
   function alternate(code) {
     if (!['de', 'en', 'it'].includes(code)) return '';
     const campaign = window.LO_LANGUAGE_URLS?.[code];
     const href = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]')?.href;
-    return campaign || (href && new URL(href).pathname);
+    return campaign || (href && new URL(href).pathname) || '';
+  }
+  function sourceMatches(path, code) {
+    const expected = alternate(code);
+    // Netlify also serves campaigns with one trailing slash.
+    return !!expected && (path === expected || (!expected.endsWith('/') && path === expected + '/'));
   }
 
   // Defer writing until this document actually leaves. A modified click or copied link
@@ -27,10 +36,14 @@
     if (!link || !event.isTrusted || event.button !== 0 || event.defaultPrevented ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
         (link.target && link.target !== '_self') || link.origin !== location.origin ||
-        link.dataset.lang === lang || link.pathname !== alternate(link.dataset.lang)) return;
+        link.dataset.lang === lang || link.pathname !== alternate(link.dataset.lang) ||
+        !sourceMatches(location.pathname, lang)) return;
     const drive = day.test(date.value) && date.validity.valid ? date.value : '';
     const other = slot.test(second.value) && second.validity.valid ? second.value : '';
-    if (drive || other) pending = {from: lang, to: link.pathname, at: Date.now(), drive, other};
+    const format = delivery?.options.length === formats.length ? formats[delivery.selectedIndex] : undefined;
+    if (drive || other || format) {
+      pending = {from: lang, source: location.pathname, to: link.pathname, at: Date.now(), drive, other, format};
+    }
   }, true);
   window.addEventListener('pagehide', () => {
     if (!pending) return;
@@ -47,16 +60,24 @@
     data = JSON.parse(raw);
     const ref = new URL(document.referrer);
     const age = Date.now() - data.at;
+    // Campaign and query pages intentionally send only the origin. Check
+    // the path pair against this page's own language map even in that case.
     if (performance.getEntriesByType('navigation')[0]?.type !== 'navigate' ||
         !Number.isSafeInteger(data.at) || age < 0 || age > 30000 ||
-        data.to !== location.pathname || data.from === lang ||
-        ref.origin !== location.origin || ref.pathname !== alternate(data.from)) return;
+        data.to !== location.pathname || data.to !== alternate(lang) ||
+        data.from === lang || !sourceMatches(data.source, data.from) ||
+        ref.origin !== location.origin || (ref.pathname !== '/' && ref.pathname !== data.source)) return;
   } catch (_) { return; }
 
   // Run after model, rate and pickup initialization. The Swiss calendar rechecks both
   // preferences together, including elapsed slots and the Weekday Privilege rule.
   window.addEventListener('DOMContentLoaded', () => {
-    if (date.value || second.value) return;
+    const index = formats.indexOf(data.format);
+    if (delivery?.options.length === formats.length && delivery.selectedIndex === 0 && index > 0) {
+      delivery.selectedIndex = index;
+      delivery.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    if (date.value || second.value || (!data.drive && !data.other)) return;
     if (typeof data.drive === 'string' && day.test(data.drive)) date.value = data.drive;
     if (typeof data.other === 'string' && slot.test(data.other)) second.value = data.other;
     date.dispatchEvent(new Event('change', {bubbles: true}));

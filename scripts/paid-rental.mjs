@@ -7,7 +7,7 @@ const wording = {
     film: 'Den Ferrari 458 Italia in Fahrt sehen', alternative: 'Andere Fahrmöglichkeit',
     descriptor: ['Zweisitziges Mittelmotor-Coupé mit V8-Saugmotor.', 'Offener Gran Turismo mit V8-Biturbo.'],
     focused: ['Im 458 Italia sitzt du tief, den frei saugenden V8 direkt hinter dir. Wir zeigen dir in Nänikon das Cockpit, bevor du selbst losfährst.', 'Am Zürichsee das Hardtop öffnen, auf der längeren Etappe den Komfort eines Gran Turismo geniessen. Deinen Portofino übernimmst du in Nänikon.'],
-    regional: city => [`Persönliche Übergabe · ${city.names.de}`, `Ferrari mieten ${city.locative.de}`, `Wir vereinbaren den Treffpunkt ${city.locative.de} mit dir. Beide Preise enthalten die Übergabe für CHF ${city.delivery}. In Nänikon entfällt die Liefergebühr.`],
+    regional: (city, region) => [`Persönliche Übergabe · ${city.names.de}`, `Ferrari mieten ${region}`, `Wir vereinbaren den Treffpunkt ${city.locative.de} mit dir. Beide Preise enthalten die Übergabe für CHF ${city.delivery}. In Nänikon entfällt die Liefergebühr.`],
     rental: ['Selbst fahren · Zürich', 'Ferrari mieten in Zürich', 'Coupé oder Cabrio? Beide Ferrari fährst du selbst. Die Abholung in Nänikon bei Zürich ist in beiden Preisen enthalten.'],
     switzerland: ['Selbst fahren · Schweiz', 'Ferrari mieten in der Schweiz', 'Deine Fahrt beginnt in Nänikon bei Zürich. Für eine Übergabe an einem anderen Ort wählst du im Formular den gewünschten Treffpunkt.'],
     drive: ['Selbst fahren · Nänikon', 'Selbst am Steuer eines Ferrari', 'Wir zeigen dir vor der Fahrt Schaltung und Bedienelemente. Du brauchst einen gültigen Führerausweis seit mindestens drei Jahren und musst mindestens 21 Jahre alt sein.'],
@@ -25,7 +25,7 @@ const wording = {
     film: 'Watch the Ferrari 458 Italia on the road', alternative: 'Another way to drive',
     descriptor: ['Two-seat, mid-engined coupé with a naturally aspirated V8.', 'Open-top grand tourer with a twin-turbo V8.'],
     focused: ['Sit low in the cockpit with the naturally aspirated V8 just behind your seat. We’ll show you around the 458 Italia before you set off from Nänikon.', 'Lower the hardtop by Lake Zurich and settle into the Portofino for a longer drive. Collect your twin-turbo V8 grand tourer in Nänikon.'],
-    regional: city => [`Personal handover · ${city.names.en}`, `Drive a Ferrari ${city.locative.en}`, `We’ll agree a meeting point ${city.locative.en} with you. Both prices include the CHF ${city.delivery} handover. Collection in Nänikon carries no delivery fee.`],
+    regional: (city, region) => [`Personal handover · ${city.names.en}`, `Drive a Ferrari ${region}`, `We’ll agree a meeting point ${city.locative.en} with you. Both prices include the CHF ${city.delivery} handover. Collection in Nänikon carries no delivery fee.`],
     rental: ['Self-drive · Zurich', 'Drive a Ferrari in Zurich', 'Choose a mid-engined coupé or an open-top grand tourer. You drive either car yourself, with collection in Nänikon near Zurich included.'],
     switzerland: ['Self-drive · Switzerland', 'Rent a Ferrari in Switzerland', 'Start your drive in Nänikon near Zurich. If another handover point suits your itinerary, choose it in the enquiry form.'],
     drive: ['Self-drive · Nänikon', 'Take the wheel of a Ferrari', 'We’ll take you through the controls and gearshift before your drive. Drivers must be at least 21 and have held a valid licence for at least three years.'],
@@ -42,7 +42,7 @@ const wording = {
     film: 'Guarda la Ferrari 458 Italia su strada', alternative: 'Un’altra esperienza di guida',
     descriptor: ['Coupé a due posti con V8 aspirato in posizione centrale.', 'Gran turismo a cielo aperto con V8 biturbo.'],
     focused: ['Siedi in basso, con il V8 aspirato alle tue spalle. Prima di partire da Nänikon ti mostriamo il posto di guida e i comandi della 458 Italia.', 'Sul lago di Zurigo puoi aprire il tetto rigido. Nelle tappe più lunghe ritrovi il comfort di una gran turismo con V8 biturbo. Il ritiro è a Nänikon.'],
-    regional: city => [`Consegna di persona · ${city.names.it}`, `Noleggia una Ferrari ${city.locative.it}`, `I prezzi indicati includono la consegna e il ritiro ${city.locative.it}. Se ritiri e riconsegni la Ferrari a Nänikon, risparmi CHF ${city.delivery}.`],
+    regional: (city, region) => [`Consegna di persona · ${city.names.it}`, `Noleggia una Ferrari ${region}`, `I prezzi indicati includono la consegna e il ritiro ${city.locative.it}. Se ritiri e riconsegni la Ferrari a Nänikon, risparmi CHF ${city.delivery}.`],
     rental: ['Alla guida · Zurigo', 'Noleggia una Ferrari a Zurigo', 'Una coupé a motore centrale o una gran turismo da guidare a cielo aperto. Al volante ci sei tu. Entrambi i prezzi includono il ritiro a Nänikon, vicino a Zurigo.'],
     switzerland: ['Alla guida · Svizzera', 'Noleggia una Ferrari in Svizzera', 'Parti da Nänikon, vicino a Zurigo. Se preferisci ricevere la vettura in un’altra località, indica il luogo di consegna nel modulo.'],
     drive: ['Alla guida · Nänikon', 'Al volante di una Ferrari', 'Prima della partenza ti illustriamo il cambio e i comandi. Per guidare occorrono almeno 21 anni e una patente valida conseguita da almeno tre anni.'],
@@ -97,9 +97,11 @@ function money(value, lang) {
 
 export function campaignOffers(route, city, offers) {
   const t = wording[route.lang];
-  const [eyebrow, heading, lead] = city ? t.regional(city) : t[route.mode];
+  // A regional campaign can have a more specific meeting area for its quoted price.
+  const handover = city?.handover ? { ...city, ...city.handover } : city;
+  const [eyebrow, heading, lead] = city ? t.regional(handover, city.locative[route.lang]) : t[route.mode];
   const rentalId = ['bern', 'basel'].includes(route.city) ? 'P6_L' : 'P3_U';
-  const location = city ? city.names[route.lang] : t.base;
+  const location = city ? handover.names[route.lang] : t.base;
   let ferrari458Photo = '458';
   if (city || route.mode === 'rental') ferrari458Photo = 'location458';
   if (route.mode === 'wedding') ferrari458Photo = 'wedding';
@@ -125,7 +127,7 @@ export function campaignOffers(route, city, offers) {
     <div class="paid-decision"><div class="paid-current" aria-live="polite">${t.selected} · <strong data-paid-selection>Ferrari 458 Italia</strong> · ${location}</div>
       <a id="paid-request" class="btn btnPrimary" data-paid-request href="#request">${t.cta}</a><a class="paid-rates-link" href="#pricing">${t.rates}</a></div></div>${cinematic ? '' : film}</div></div><script defer src="/assets/paid-film.js"></script></section>`;
   let packagesSub = t.rateLead;
-  if (city) packagesSub = t.regionalRates(city);
+  if (city) packagesSub = t.regionalRates(handover);
   if (route.mode === 'wedding' && t.weddingRates) packagesSub = t.weddingRates;
   return { html, filmHint, heading, lead, packagesTitle: t.rateTitle, packagesSub, packagesNote: t.rateNote };
 }

@@ -46,7 +46,11 @@ const CITY_CONFIG = {
     pickup: "AARGAU",
     names: { de: "Aargau", en: "Aargau", it: "Argovia" },
     locative: { de: "im Aargau", en: "in Aargau", it: "in Argovia" },
-    deliveryPhrase: { de: "in den Aargau", en: "to Aargau", it: "in Argovia" },
+    handover: {
+      names: { de: "Aarau", en: "Aarau", it: "Aarau" },
+      locative: { de: "im Raum Aarau", en: "in the Aarau area", it: "nella zona di Aarau" },
+    },
+    deliveryPhrase: { de: "in den Raum Aarau", en: "to the Aarau area", it: "nella zona di Aarau" },
     slugs: { de: "ferrari-mieten-aargau", en: "ferrari-rental-aargau", it: "noleggio-ferrari-argovia" },
   },
   bern: {
@@ -147,7 +151,7 @@ const SWITZERLAND_COPY = {
     pickupNote: "Die Abholung in Nänikon ist inbegriffen. Regionale Übergaben kosten ab CHF 140. Für Zürich Flughafen, Zürich und Winterthur gelten je nach Mietpaket eigene Tarife.",
     faqSub: "Antworten zur Ferrari Vermietung, Abholung und Lieferung in der Schweiz.",
     faqQ7: "Wo kann ich den Ferrari in der Schweiz übernehmen?",
-    faqA7: "Die Hauptabholung in Nänikon nahe Zürich ist kostenlos. Lieferung nach Zug und Aargau kostet CHF 140, nach Luzern und St. Gallen CHF 190; nach Bern, Basel und Chur CHF 290. Weitere Orte prüfen wir auf Anfrage.",
+    faqA7: "Die Hauptabholung in Nänikon nahe Zürich ist kostenlos. Die Lieferung nach Zug und in den Raum Aarau kostet CHF 140, nach Luzern und St. Gallen CHF 190; nach Bern, Basel und Chur CHF 290. Weitere Orte prüfen wir auf Anfrage.",
   },
   en: {
     requestTitle: "Request your Ferrari rental in Switzerland",
@@ -156,7 +160,7 @@ const SWITZERLAND_COPY = {
     pickupNote: "Pickup in Nänikon is included. Regional handover starts at CHF 140. Zurich Airport, Zurich and Winterthur have separate rates depending on the rental package.",
     faqSub: "Answers about Ferrari rental, pickup and delivery in Switzerland.",
     faqQ7: "Where can I collect the Ferrari in Switzerland?",
-    faqA7: "Main pickup in Nänikon near Zurich is free. Delivery to Zug and Aargau costs CHF 140, and to Lucerne and St. Gallen CHF 190; delivery to Bern, Basel and Chur costs CHF 290. We can review other locations on request.",
+    faqA7: "Main pickup in Nänikon near Zurich is free. Delivery to Zug and the Aarau area costs CHF 140, and to Lucerne and St. Gallen CHF 190; delivery to Bern, Basel and Chur costs CHF 290. We can review other locations on request.",
   },
   it: {
     requestTitle: "Richiedi il noleggio Ferrari in Svizzera",
@@ -165,7 +169,7 @@ const SWITZERLAND_COPY = {
     pickupNote: "Il ritiro a Nänikon è incluso. La consegna nelle altre regioni parte da CHF 140. Per Zurigo, Winterthur e l’aeroporto di Zurigo la tariffa dipende dal pacchetto scelto.",
     faqSub: "Risposte sul noleggio Ferrari, il ritiro e la consegna in Svizzera.",
     faqQ7: "Dove posso ritirare la Ferrari in Svizzera?",
-    faqA7: "Il ritiro principale a Nänikon vicino a Zurigo è gratuito. La consegna a Zugo e Argovia costa CHF 140, a Lucerna e San Gallo CHF 190; a Berna, Basilea e Coira CHF 290. Valutiamo altre località su richiesta.",
+    faqA7: "Il ritiro principale a Nänikon vicino a Zurigo è gratuito. La consegna a Zugo e nella zona di Aarau costa CHF 140, a Lucerna e San Gallo CHF 190; a Berna, Basilea e Coira CHF 290. Valutiamo altre località su richiesta.",
   },
 };
 
@@ -234,8 +238,9 @@ const WEDDING_COPY = {
 };
 
 function buildCityCopy(lang, city) {
-  const name = city.names[lang];
-  const locative = city.locative[lang];
+  const handover = city.handover || city;
+  const name = handover.names[lang];
+  const locative = handover.locative[lang];
   const deliveryPhrase = city.deliveryPhrase[lang];
   const fee = city.delivery;
 
@@ -506,6 +511,8 @@ function transformHtml(html, route, publicUrl) {
 
   // Keep the full homepage implementation, but remove content that dilutes paid-search
   // intent. Organic SEO support remains available on the normal homepage.
+  html = removeSectionById(html, "international-visitors");
+  html = removeStyleById(html, "lo-visitor-style");
   html = removeSectionById(html, "seoSupport");
   html = removeSectionById(html, "occasionLinks");
   html = removeStyleById(html, "lo-occasion-links-style");
@@ -561,6 +568,8 @@ export default async function adsLanding(request) {
   const readSource = sourcePath => fetch(new URL(sourcePath, request.url), {
     headers: {
       accept: "text/html,application/xhtml+xml",
+      // Paid vouchers use their own copy and the neutral form after Christmas.
+      ...(route.mode === "gift" ? { "x-lo-voucher-template": "paid" } : {}),
       "user-agent": request.headers.get("user-agent") || "LuxuryObsession-AdsLanding",
     },
   });
@@ -589,7 +598,11 @@ export default async function adsLanding(request) {
   const html = rendered.replace(/(<a\b[^>]*class="brand"[^>]*>[\s\S]*?<\/a>)/i, brand => brand
     .replace(/(<img\b[^>]*?)alt="[^"]*"([^>]*class="brandIcon"[^>]*>)/i, '$1alt=""$2')
     .replace('<span class="brandGold">Luxury Obsession</span>', '<span class="brandGold" data-lo-split="1"><span class="brandWord brandWord1">Luxury</span> <span class="brandWord brandWord2">Obsession</span></span>'));
-  const responseHtml = html.replace('</head>', '<link rel="stylesheet" href="/assets/paid-consent.css?v=662921d512da"></head>');
+  // Keep the organic location and journal navigation out of paid landing pages.
+  const responseHtml = html
+    .replace(/<style id="lo-regional-footer">[\s\S]*?<\/style>\n?/, "")
+    .replace(/\n?<nav class="container rentalPlaces"[^>]*>[\s\S]*?<\/nav>/, "")
+    .replace('</head>', '<link rel="stylesheet" href="/assets/paid-consent.css?v=662921d512da"></head>');
   const headers = new Headers(upstream.headers);
   headers.delete("content-length");
   headers.delete("content-encoding");
@@ -601,7 +614,12 @@ export default async function adsLanding(request) {
   // The transformed HTML is deterministic for a deployed version. Cache it at Netlify's
   // edge and ignore normal tracking parameters (gclid/utm_*) in the cache key. A deploy
   // automatically invalidates this cache.
-  headers.set("netlify-cdn-cache-control", "public, max-age=3600, stale-while-revalidate=86400");
+  // Avoid serving the December gift prompt beyond its last day in Zurich.
+  const untilBoxingDay = Math.floor((Date.parse("2026-12-26T00:00:00+01:00") - Date.now()) / 1000);
+  const christmasGift = route.mode === "gift" && untilBoxingDay >= 0;
+  headers.set("netlify-cdn-cache-control", christmasGift
+    ? "public, max-age=" + Math.min(3600, untilBoxingDay) + ", must-revalidate"
+    : "public, max-age=3600, stale-while-revalidate=86400");
   headers.set("netlify-vary", "query=lo_variant");
 
   return new Response(responseHtml, { status: 200, headers });
