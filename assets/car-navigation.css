@@ -111,7 +111,7 @@ header #hamburger { anchor-name:--lo-navigation-button }
 header #mobileMenu[popover] {
   position:fixed;
   inset:4rem var(--lo-page-gutter) auto auto;
-  width:min(20rem,calc(100vw - 2 * var(--lo-page-gutter)));
+  width:min(20rem,calc(100% - 2 * var(--lo-page-gutter)));
 }
 @supports (top:anchor(bottom)) {
   header #mobileMenu[popover] {
@@ -230,4 +230,45 @@ footer :is(.footerNapItem,.footerNap a,.footerRight a) { white-space:normal !imp
   main .bookingForm .grid12 { column-gap:min(.75rem,14px) }
   main .fleetField { max-width:100% }
   main.vg .vg-form > .fleetField { display:flex; flex-flow:row wrap }
+}
+
+/* Shared compact wordmark. Reserve space for the fullest row (booking).
+   Use the content box as well as the viewport so scrollbars count. */
+@media (max-width:580px) {
+  header .navInner .brand .brandGold {
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    width:min-content;
+    white-space:normal !important;
+    gap:.06em !important;
+    line-height:1.04 !important;
+  }
+}
+@media (min-width:521px) and (max-width:580px) {
+  header .navInner .brand .brandGold {
+    font-size:1rem;
+    letter-spacing:.14em;
+  }
+}
+/* Do not jump to the full desktop type size before the booking row fits. */
+@media (min-width:641px) and (max-width:670px) {
+  header .navInner .brand .brandGold { font-size:.90rem; letter-spacing:.14em }
+}
+@media (max-width:353px) {
+  header .navInner .brand .brandGold { display:none !important }
+}
+@container lo-header (max-width:318px) {
+  header .navInner .brand .brandGold { display:none !important }
+}
+
+/* When the larger crest first appears, keep the controls out of the
+   right gutter. Retain the button heights and leave the menu full size. */
+@container lo-header (max-width:364px) {
+  header .navRight .langToggle { padding-inline:5px !important }
+  header .navRight .carToggle { gap:3px }
+  header .navRight .carIcon { width:29px }
+  header .navRight a.navCta { padding-inline:5px !important }
+}
+@container lo-header (max-width:344px) {
+  header .navInner .navRight { gap:2px !important }
 }

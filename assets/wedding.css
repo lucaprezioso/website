@@ -135,6 +135,8 @@
     column-gap: clamp(2rem, 5vw, 5rem);
   }
   .seoMain section:not(#wedding-packages,#wedding-models) > h2 { grid-row: 1; grid-column: 1; margin: 0; }
+  /* A wrapping title should not increase the gap between paragraphs. */
+  .seoMain section:is(#wedding-decoration,#wedding-moments) > h2 { grid-row: 1 / span 2; }
   .seoMain section > :is(p,ol,.faqList,.relatedLinks) { grid-column: 2; }
   #wedding-models > :is(h2,.weddingModels) { grid-column: 1 / -1; }
   #wedding-models > h2, .seoMain section:has(.imageGrid) h2 { margin-bottom: 1.4rem; }
