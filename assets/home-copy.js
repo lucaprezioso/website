@@ -340,5 +340,6 @@ function fillHomePackageCard(card, name, price, highlight, terms) {
   append(amount, 'span', '', 'CHF');
   if (highlight) append(card, 'div', 'pricingTag pkgCorner', highlight);
   const bottom = append(card, 'div', 'pkgBot');
-  append(bottom, 'div', 'pricingKm', terms);
+  const unlimited = {de:'unbegrenzte km', en:'unlimited km', it:'km illimitati'};
+  append(bottom, 'div', 'pricingKm', terms.replace('∞', unlimited[document.documentElement.lang] || '∞'));
 }

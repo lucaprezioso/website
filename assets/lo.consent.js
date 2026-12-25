@@ -213,6 +213,16 @@
     if (pendingAction === "accept") applyChoice(true, true, "full");
     if (pendingAction === "reject") applyChoice(false, false);
     if (pendingAction === "settings") openPreferences();
+    // Opens the public preferences from an account link. It never grants consent.
+    function settingsFromLink() {
+      if (window.location.hash !== "#privacy-settings") return;
+      try {
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      } catch (_) { /* The dialog also works with the fragment left in place. */ }
+      openPreferences();
+    }
+    window.addEventListener("hashchange", settingsFromLink);
+    settingsFromLink();
   }
 
   function copyChoice(choice) {

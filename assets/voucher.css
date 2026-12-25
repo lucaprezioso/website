@@ -195,3 +195,15 @@ html[data-fleet-page="gift"] :is(header, footer) > .container,
   }
   .vg-gift-copy, .vg-gift-panel figure { grid-area: auto; }
 }
+
+/* Mirror the drive request's supplemental line only for clipped choices. */
+#gift-form #gift-package { contain: paint; white-space: nowrap; text-overflow: ellipsis; }
+#gift-form .loChoiceDetail:empty { display: none; }
+#gift-form .loChoiceDetail, #gift-form #loDriveSeason {
+  color: var(--champagne, #e7dcc6);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+#gift-form #loDriveSeason { margin: -.75rem 0 0; }

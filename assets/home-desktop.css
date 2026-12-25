@@ -431,3 +431,32 @@
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
+
+/* Keep the package name intact. Reserve the same number of lines per row
+   for each language, and let larger text expand rather than disappear. */
+#packagesGrid .pkgTop h3 {
+  display: grid;
+  align-content: center;
+  min-height: 2.5em;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#packagesGrid .pricingKm { text-wrap: balance; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  #packagesGrid .pricingCard {
+    flex-basis: clamp(10rem, 45%, 12rem) !important;
+    min-width: 0;
+    padding: 1rem .75rem;
+    gap: .75rem;
+  }
+  #packagesGrid .pricingTag.pkgCorner { margin-top: 0; }
+  #packagesGrid .pricingKm { min-height: calc(2lh + .85rem + 1px); }
+}
+#quoteForm #loDriveSeason {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--champagne, #e7dcc6);
+}

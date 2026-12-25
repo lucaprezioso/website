@@ -8,6 +8,33 @@
   const form = gift || document.getElementById('quoteForm');
   if (!form || !form.elements.preferred_date) return;
   const date = form.elements.preferred_date;
+  // A requested drive is subject to confirmation. A gift can still be
+  // delivered in winter. Leave both calendars and their validation unchanged.
+  const reminderEnds = Date.parse('2027-03-01T00:00:00+01:00');
+  const season = gift ? {
+    de: 'Die ersten Fahrten sind voraussichtlich ab Ende Februar oder Anfang März 2027 möglich.',
+    en: 'We expect drives to resume in late February or early March 2027.',
+    it: 'Contiamo di riprendere le uscite tra fine febbraio e inizio marzo 2027.'
+  }[lang] : document.querySelector('[data-rental-season]')?.textContent.trim();
+  const anchor = date.closest(gift ? 'label' : '.loBookingDateRow');
+  if (season && anchor && Date.now() < reminderEnds) {
+    const note = document.createElement('p');
+    note.className = 'full pricingNote';
+    note.id = 'loDriveSeason';
+    note.textContent = season;
+    if (gift) anchor.after(note);
+    else anchor.before(note);
+    function syncReminder() {
+      note.hidden = Date.now() >= reminderEnds;
+      const ids = new Set((date.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+      if (note.hidden) ids.delete(note.id);
+      else ids.add(note.id);
+      date.setAttribute('aria-describedby', [...ids].join(' '));
+    }
+    document.addEventListener('DOMContentLoaded', syncReminder, {once:true});
+    window.addEventListener('pageshow', syncReminder);
+    date.addEventListener('focus', syncReminder);
+  }
   const second = gift ? form.elements.deadline : document.getElementById('pickupTime');
   const delivery = gift?.elements.namedItem('format');
   // Localised option text is also the submitted value. The three templates
