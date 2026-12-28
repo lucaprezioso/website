@@ -618,3 +618,60 @@ button.lbNav {
   color:#fff;
 }
 button.lbNav:is(:hover,:focus-visible) {background:rgba(10,10,15,.93);border-color:white}
+
+/* Body links follow the surrounding copy, including the account FAQ. */
+#international-visitors p a,
+#faq .faqAnswer a[href^="https://account.luxuryobsession.ch/"],
+.vg p a:not(.btn),
+#main-content .eventPrice p a {
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:.14em;
+}
+#international-visitors p a:focus-visible,
+#faq .faqAnswer a[href^="https://account.luxuryobsession.ch/"]:focus-visible,
+.vg p a:not(.btn):focus-visible,
+#main-content .eventPrice p a:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+
+/* Build-time hints also work without scripts. The linked description supplies
+   the spoken warning. Existing route and video arrows stay untouched. */
+[aria-describedby~="loTabHint"]:not([data-lo-has-arrow])::after,
+[aria-describedby~="loFilmTabHint"]::after {
+  content:"";
+  display:inline-block;
+  box-sizing:border-box;
+  width:.55em;
+  height:.55em;
+  margin-left:.32em;
+  vertical-align:.08em;
+  border-top:1px solid;
+  border-right:1px solid;
+  background:linear-gradient(135deg,transparent 40%,currentColor 48% 52%,transparent 60%);
+}
+:is(.ctaBtn,.btn,.socialBtn)[aria-describedby~="loTabHint"] { position:relative }
+:is(.ctaBtn,.btn,.socialBtn)[aria-describedby~="loTabHint"]:not([data-lo-has-arrow])::after {
+  position:absolute;
+  width:.48em;
+  height:.48em;
+  top:.4em;
+  right:1.02em;
+  margin:0;
+}
+/* Register the cue beside the label wherever the button has room.
+   The smallest city actions keep the cue in the upper corner. */
+:is(.socialBtn,#btnOpenMaps,#btnWhatsApp,#gift-whatsapp)[aria-describedby~="loTabHint"]:not([data-lo-has-arrow])::after {
+  top:50%;
+  right:.42em;
+  transform:translateY(-50%);
+}
+:is(.socialBtn,#btnOpenMaps)[aria-describedby~="loTabHint"] > :is(svg,span) { translate:-.35em 0 }
+[aria-describedby~="loFilmTabHint"]::after {
+  position:absolute;
+  top:13px;
+  right:13px;
+  color:white;
+  filter:drop-shadow(0 0 2px black);
+}

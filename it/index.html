@@ -390,7 +390,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
-<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/lo.home-models.css?v=inline-stories-2"><script defer src="/assets/lo.home-models.js?v=inline-stories-2"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=compact-header-28"><link rel="stylesheet" href="/assets/home-desktop.css?v=928205aadbd2"><script defer src="/assets/home-review-paging.js"></script><script defer src="/assets/enquiry-validation.js?v=b920145c8bef"></script><script defer src="/assets/enquiry-success.js"></script><link rel="stylesheet" href="/assets/language-links.css">
+<style>form label[for="fullName"]::after, form label[for="email"]::after{content:" *";color:inherit}</style><script src="/assets/lo.rates.js"></script><script src="/assets/lo.models.js"></script><link rel="stylesheet" href="/assets/lo.models.css"><link rel="stylesheet" href="/assets/lo.home-models.css?v=inline-stories-2"><script defer src="/assets/lo.home-models.js?v=inline-stories-2"></script><link rel="stylesheet" href="/assets/car-navigation.css?v=compact-header-28"><link rel="stylesheet" href="/assets/home-desktop.css?v=928205aadbd2"><script defer src="/assets/home-review-paging.js"></script><script defer src="/assets/enquiry-validation.js?v=b920145c8bef"></script><script defer src="/assets/enquiry-success.js"></script><script defer src="/assets/enquiry-check.js?v=8cb5d0a002cf"></script><link rel="stylesheet" href="/assets/language-links.css">
 <link rel="stylesheet" href="/assets/lo.consent-a977798f22a1.css">
 <style>#quoteForm[hidden],#rentalAssist[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="/assets/typography.css">
@@ -794,7 +794,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <form hidden data-clarity-mask="true" action="/enquiry-received/?lang=it&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="quote-request-summary-v6">
 <input id="formLanguage" name="language" type="hidden" value="it">
-<input id="requestSummary" name="request_summary" type="hidden">
+<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof">
 <p hidden="">
 <label>Do not fill this out: <input id="botField" name="bot-field"></label>
 </p>
@@ -857,7 +857,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <textarea id="notes" maxlength="2000" name="notes"></textarea>
 <p class="pricingNote" id="notesHint" style="margin:0.35rem 0 0">Indicazioni utili per la tua richiesta</p>
 </div>
-<button class="btn btnPrimary" id="btnSubmit" type="submit">Invia richiesta</button>
+<button class="btn btnPrimary" id="btnSubmit" type="submit" disabled>Invia richiesta</button>
 <details class="loBookingDetails"><summary>Prima di prenotare</summary><p>Età minima 21 anni; patente valida da almeno tre anni. Cauzione rimborsabile: CHF 1’500 dai 25 anni in su; CHF 3’000 dai 21 ai 24 anni. La cauzione e la franchigia assicurativa sono importi distinti. Confermiamo per iscritto copertura assicurativa, franchigia, consegna e condizioni di cancellazione o modifica prima del pagamento.</p></details>
 <p class="loFormPrivacy">Usiamo i tuoi dati per gestire questa richiesta. <a href="/informativa-privacy">Informativa privacy</a>.</p>
 <div aria-live="polite" class="pricingNote" id="formStatus" role="status" style="display:none;margin-top:0.6rem"></div>
@@ -1005,6 +1005,10 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <summary class="faqSummary" id="faqQ10">Qual è la politica di cancellazione?</summary>
 <div class="faqAnswer"><p id="faqA10">Dipende dal momento e dalla disponibilità. Confermiamo le condizioni di cancellazione e riprogrammazione per iscritto prima del pagamento.</p></div>
 </details><details class="card carbonPanel carbonDark faqItem"><summary class="faqSummary">Posso guidare la Ferrari all’estero?</summary><div class="faqAnswer"><p>Il noleggio prevede la guida in Svizzera. Se desideri varcare il confine, indicaci i Paesi e il percorso nella richiesta. Serve la nostra autorizzazione scritta prima del viaggio. Confermiamo copertura assicurativa ed eventuali supplementi prima della prenotazione.</p></div></details>
+<details class="card carbonPanel carbonDark faqItem">
+<summary class="faqSummary">Come funziona il programma fedeltà di Luxury Obsession?</summary>
+<div class="faqAnswer"><p><a href="https://account.luxuryobsession.ch/it/">My Luxury Obsession</a> ti permette di consultare prenotazioni, buoni regalo e livello fedeltà. Al termine del primo noleggio di una Ferrari a tuo nome, raggiungi automaticamente il primo di quattro livelli. I vantaggi possono includere sconti sui prossimi noleggi, regali e inviti a eventi Ferrari.</p></div>
+</details>
 </div>
 </div>
 </section>
@@ -1758,7 +1762,7 @@ renderPackagesPreview();
         renderPickupOptions();
         rentalCalendar.refresh();
       });
-      // Netlify form submission and language-aware confirmation page
+      // Verified public submission and language-aware confirmation page
       const form = document.getElementById("quoteForm");
       const status = document.getElementById("formStatus");
       const submitBtn = document.getElementById("btnSubmit");
@@ -1820,27 +1824,8 @@ renderPackagesPreview();
           if (formLanguage) formLanguage.value = formLang;
           if (requestSummary) requestSummary.value = summary;
 
-          if (status) {
-            status.style.display = "block";
-            status.style.color = "rgba(255,255,255,0.78)";
-            status.textContent = formLang === "de"
-              ? "Anfrage wird gesendet..."
-              : (formLang === "it"
-                ? "Invio della richiesta..."
-                : "Sending your request...");
-          }
-
           submissionInFlight = true;
           if (submitBtn) submitBtn.disabled = true;
-
-          const isLocal =
-            window.location.hostname === "localhost" ||
-            window.location.hostname === "127.0.0.1";
-
-          if (isLocal) {
-            window.location.assign(successPath + "&local=1");
-            return;
-          }
 
           try {
             // Populate every existing Netlify field; keep the summary brief.
@@ -1853,6 +1838,8 @@ renderPackagesPreview();
             formData.set("email", email);
             formData.set("phone", phone || "Not provided");
             formData.set("package_id", rateLabel);
+            formData.set("receipt_options", ["p1","drive",valueOf("carId"),pkg || "RECOMMEND",
+              valueOf("pickupLocation"),valueOf("pickupTime")].join("|"));
             formData.set("preferred_date", date || "Not provided");
             formData.set("pickup_time", timeLabel);
             formData.set("pickup_location", pickupLabel);
@@ -1863,19 +1850,13 @@ renderPackagesPreview();
               formData.set("bot-field", botField.value);
             }
 
-            const response = await fetch("/", {
-              method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body: formData.toString()
-            });
-
-            if (!response.ok) {
-              throw new Error("Netlify form submission failed");
+            const accepted = await window.LOEnquiry.send(form, formData, submitBtn, status, "rental");
+            if (!accepted) {
+              submissionInFlight = false;
+              if (submitBtn) submitBtn.disabled = false;
+              return;
             }
-
-            
-			finishEnquiry(successPath, form, carLabel, "rental");
-			
+            finishEnquiry(successPath, form, carLabel, "rental");
           } catch (err) {
             submissionInFlight = false;
             if (submitBtn) submitBtn.disabled = false;
@@ -1886,11 +1867,12 @@ renderPackagesPreview();
               status.textContent = formLang === "de"
                 ? "Die Anfrage konnte nicht gesendet werden. Bitte kontaktiere uns per WhatsApp oder E-Mail."
                 : (formLang === "it"
-                  ? "Non è stato possibile inviare la richiesta. La preghiamo di contattarci via WhatsApp o email."
+                  ? "Non è stato possibile inviare la richiesta. Riprova o contattaci via WhatsApp o email."
                   : "The request could not be sent. Please contact us by WhatsApp or email.");
             }
           }
         });
+        if (submitBtn) submitBtn.disabled = false;
         form.hidden = false;
         document.getElementById("rentalAssist").hidden = true;
       }

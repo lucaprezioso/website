@@ -1,3 +1,5 @@
+# The event handler is never a static resource.
+/netlify/functions/*  /404.html  404!
 # Keep old confirmation links usable without loading legacy conversion rules.
 /submitted_form/index.html /enquiry-received/ 301!
 /submitted_form /enquiry-received/ 301!

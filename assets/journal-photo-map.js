@@ -77,6 +77,12 @@
       }
     });
     tiles.addTo(map);
+    // Leaflet renders its own prefix and the tile attribution after load.
+    panel.querySelectorAll('.leaflet-control-attribution a[href]').forEach(link => {
+      link.target = '_blank';
+      link.relList.add('noopener');
+      link.setAttribute('aria-describedby', 'loTabHint');
+    });
   }
 
   if ("IntersectionObserver" in window) {
