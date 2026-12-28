@@ -794,7 +794,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <form hidden data-clarity-mask="true" action="/enquiry-received/?lang=it&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="quote-request-summary-v6">
 <input id="formLanguage" name="language" type="hidden" value="it">
-<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof">
+<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof"><input type="hidden" name="source_page"><input type="hidden" name="member_id"><input type="hidden" name="enquiry_details">
 <p hidden="">
 <label>Do not fill this out: <input id="botField" name="bot-field"></label>
 </p>
@@ -859,7 +859,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div>
 <button class="btn btnPrimary" id="btnSubmit" type="submit" disabled>Invia richiesta</button>
 <details class="loBookingDetails"><summary>Prima di prenotare</summary><p>Età minima 21 anni; patente valida da almeno tre anni. Cauzione rimborsabile: CHF 1’500 dai 25 anni in su; CHF 3’000 dai 21 ai 24 anni. La cauzione e la franchigia assicurativa sono importi distinti. Confermiamo per iscritto copertura assicurativa, franchigia, consegna e condizioni di cancellazione o modifica prima del pagamento.</p></details>
-<p class="loFormPrivacy">Usiamo i tuoi dati per gestire questa richiesta. <a href="/informativa-privacy">Informativa privacy</a>.</p>
+<p class="loFormPrivacy">Usiamo i tuoi dati per gestire questa richiesta. L’email di conferma include anche il messaggio. Evita di inserire dati sensibili. <a href="/informativa-privacy">Informativa privacy</a>.</p>
 <div aria-live="polite" class="pricingNote" id="formStatus" role="status" style="display:none;margin-top:0.6rem"></div>
 </form>
 </div>
@@ -1844,6 +1844,9 @@ renderPackagesPreview();
             formData.set("pickup_time", timeLabel);
             formData.set("pickup_location", pickupLabel);
             formData.set("notes", notes || "None");
+            formData.set("source_page", window.location.pathname);
+            formData.set("message", valueOf("notes"));
+            formData.set("venue", valueOf("wedding-venue"));
 
             const botField = document.getElementById("botField");
             if (botField) {

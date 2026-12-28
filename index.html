@@ -894,7 +894,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <form hidden data-clarity-mask="true" action="/enquiry-received/?lang=de&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="quote-request-summary-v6">
 <input id="formLanguage" name="language" type="hidden" value="de">
-<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof">
+<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof"><input type="hidden" name="source_page"><input type="hidden" name="member_id"><input type="hidden" name="enquiry_details">
 <p hidden="">
 <label>Do not fill this out: <input name="bot-field"></label>
 </p>
@@ -959,7 +959,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div>
 <button class="btn btnPrimary" id="btnSubmit" type="submit" disabled>Anfrage senden</button>
 <details class="loBookingDetails"><summary>Vor deiner Buchung</summary><p>Mindestalter 21 Jahre; gültiger Führerausweis seit mindestens drei Jahren erforderlich. Rückzahlbare Kaution: CHF 1’500 ab 25 Jahren; CHF 3’000 für Fahrer von 21 bis 24 Jahren. Kaution und Versicherungs-Selbstbehalt sind getrennte Beträge. Versicherungsschutz, Selbstbehalt, Übergabe sowie Stornierungs- oder Umbuchungsbedingungen bestätigen wir vor der Zahlung schriftlich.</p></details>
-<p class="loFormPrivacy">Deine Angaben verwenden wir zur Bearbeitung dieser Anfrage. <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+<p class="loFormPrivacy">Deine Angaben verwenden wir zur Bearbeitung dieser Anfrage. Die Bestätigung per E-Mail enthält auch die Nachricht. Bitte keine sensiblen Daten angeben. <a href="/datenschutz">Datenschutzerklärung</a>.</p>
 <div aria-live="polite" class="pricingNote" id="formStatus" role="status" style="display:none;margin-top:0.6rem"></div>
 </form>
 </div>
@@ -1979,6 +1979,9 @@ renderPackagesPreview();
             formData.set("pickup_time", timeLabel);
             formData.set("pickup_location", pickupLabel);
             formData.set("notes", notes || "None");
+            formData.set("source_page", window.location.pathname);
+            formData.set("message", valueOf("notes"));
+            formData.set("venue", valueOf("wedding-venue"));
 
             const botField = form.querySelector('[name="bot-field"]');
             if (botField) {

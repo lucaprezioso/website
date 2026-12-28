@@ -13,16 +13,16 @@ const sans = 'Arial,Helvetica,sans-serif';
 const serif = "Georgia,'Times New Roman',serif";
 const table = '<table role="presentation" cellpadding="0" cellspacing="0" border="0"';
 const full = table+' width="100%"';
-const titleText = 'font-family:'+serif+';font-size:32px;font-weight:400;line-height:1.13;color:#faf7ef;letter-spacing:-.45px;overflow-wrap:break-word';
+const titleText = 'font-family:'+serif+';font-size:32px;font-weight:400;line-height:1.13;color:#faf7ef;letter-spacing:-.45px;overflow-wrap:anywhere;word-break:break-word';
 const para = 'font-family:'+sans+';font-size:16px;line-height:1.55;color:#e7e5e2';
 const line = 'border-top:1px solid #363438;';
 const compact = 'font-family:'+sans+';font-size:14px;line-height:1.5;color:#bcbabe';
 
 function facts(rows) {
  if (!rows.length) return '';
- return full+' style="border-bottom:1px solid #393638;border-collapse:collapse">'+rows.map(([name,value])=>
-  '<tr><td valign="top" style="'+line+compact+';padding:12px 12px 12px 0">'+safe(name)+'</td>'+
-  '<td valign="top" align="right" style="'+line+para+';font-size:15px;line-height:1.45;font-weight:bold;padding:12px 0;color:#faf5eb">'+safe(value)+'</td></tr>'
+ return full+' style="table-layout:fixed;border-bottom:1px solid #393638;border-collapse:collapse">'+rows.map(([name,value])=>
+  '<tr><td width="42%" valign="top" style="'+line+compact+';overflow-wrap:anywhere;word-break:break-word;padding:10px 9px 10px 0">'+safe(name)+'</td>'+
+  '<td valign="top" align="right" style="'+line+para+';font-size:15px;line-height:1.45;font-weight:bold;overflow-wrap:anywhere;word-break:break-word;padding:10px 0;color:#faf5eb">'+safe(value)+'</td></tr>'
  ).join('')+'</table>';
 }
 function benefits(lines) {
@@ -48,8 +48,10 @@ function action(label,url) {
 }
 export function letter(lang, fields, url) {
  if (!Object.hasOwn(location,lang)) throw Error('Unsupported language');
- const {kicker,heading,intro,rows=[],lines=[],bullets=[],after,notes=[],button}=fields;
- const extra = facts(rows)+benefits(lines)+summary(bullets);
+ const {kicker,heading,intro,model,label,note,rows=[],lines=[],bullets=[],after,notes=[],button}=fields;
+ const modelTitle=model?'<p style="margin:0 0 12px;font:400 24px/1.18 Georgia,serif;color:#f4e8d6">'+safe(model)+'</p>':'';
+ const message=note?'<div style="border-left:2px solid #b3915a;margin:18px 0 0;padding:0 0 0 13px;font:15px/1.5 Arial,sans-serif;color:#e7e5e2;overflow-wrap:anywhere;word-break:break-word"><strong style="color:#e0c89e;font-size:13px">'+safe(label)+'</strong><br>'+safe(note).replaceAll('\n','<br>')+'</div>':'';
+ const extra = modelTitle+facts(rows)+message+benefits(lines)+summary(bullets);
  const caption = kicker?'<p style="margin:0 0 9px;color:#ddc9a4;font-family:'+sans+';font-size:11px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:2px">'+safe(kicker)+'</p>':'';
  return `<!doctype html>
 <html lang="${lang}">
@@ -62,12 +64,12 @@ export function letter(lang, fields, url) {
 <body style="margin:0;padding:0;background:#07070a;font-family:${sans};color:#faf7ef;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%">
 ${full} bgcolor="#07070a"><tr><td align="center" style="padding:18px 8px">
 <!--[if mso]><table role="presentation" cellspacing="0" cellpadding="0" border="0" width="560"><tr><td><![endif]-->
-${full} bgcolor="#101014" style="max-width:560px;border:1px solid #2d2c30;border-radius:14px;border-spacing:0">
+${full} bgcolor="#101014" style="max-width:560px;table-layout:fixed;border:1px solid #2d2c30;border-radius:14px;border-spacing:0">
 <tr><td align="center" style="padding:23px 10px 22px;border-bottom:1px solid #403c35">
 <img src="${signature}" width="258" height="44" alt="Luxury Obsession" style="display:block;margin:0 auto;border:0;width:258px;max-width:100%;height:auto;background:#101014;color:#e8dbc4;font-family:Georgia,serif;font-weight:bold;font-size:15px;letter-spacing:2px;line-height:44px;text-align:center;text-transform:uppercase">
 </td></tr>
 <tr><td style="padding:28px 6% 30px;text-align:left">
-${full} style="border-collapse:collapse"><tr><td>
+${full} style="border-collapse:collapse;table-layout:fixed"><tr><td style="overflow-wrap:anywhere;word-break:break-word">
 ${caption}<h1 style="margin:0 0 17px;${titleText}">${safe(heading)}</h1>
 <p style="margin:0;${para}">${safe(intro)}</p>
 </td></tr>

@@ -800,7 +800,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 <form hidden data-clarity-mask="true" action="/enquiry-received/?lang=en&amp;submitted=1" class="card bookingForm carbonPanel carbonDark formCard" data-netlify="true" id="quoteForm" method="POST" name="quote-request-summary-v6" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="quote-request-summary-v6">
 <input id="formLanguage" name="language" type="hidden" value="en">
-<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof">
+<input id="requestSummary" name="request_summary" type="hidden"><input type="hidden" name="receipt_options"><input type="hidden" name="receipt_proof"><input type="hidden" name="source_page"><input type="hidden" name="member_id"><input type="hidden" name="enquiry_details">
 <p hidden="">
 <label>Do not fill this out: <input name="bot-field"></label>
 </p>
@@ -865,7 +865,7 @@ ich danke nochmals Anna und sein Mann für diese super Organisation, war sehr se
 </div>
 <button class="btn btnPrimary" id="btnSubmit" type="submit" disabled>Send request</button>
 <details class="loBookingDetails"><summary>Before you book</summary><p>Minimum age 21; a valid driving licence held for at least three years is required. Refundable deposit: CHF 1,500 for drivers aged 25 and above; CHF 3,000 for ages 21 to 24. The deposit and insurance excess are separate. We confirm insurance cover, the applicable excess, pickup and cancellation or rescheduling terms in writing before payment.</p></details>
-<p class="loFormPrivacy">Your details are used to handle this enquiry. <a href="/privacy-policy">Privacy policy</a>.</p>
+<p class="loFormPrivacy">Your details are used to handle this enquiry. Your confirmation email includes your message. Please leave out sensitive details. <a href="/privacy-policy">Privacy policy</a>.</p>
 <div aria-live="polite" class="pricingNote" id="formStatus" role="status" style="display:none;margin-top:0.6rem"></div>
 </form>
 </div>
@@ -1880,6 +1880,9 @@ renderPackagesPreview();
             formData.set("pickup_time", timeLabel);
             formData.set("pickup_location", pickupLabel);
             formData.set("notes", notes || "None");
+            formData.set("source_page", window.location.pathname);
+            formData.set("message", valueOf("notes"));
+            formData.set("venue", valueOf("wedding-venue"));
 
             const botField = form.querySelector('[name="bot-field"]');
             if (botField) {
