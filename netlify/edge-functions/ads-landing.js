@@ -473,8 +473,10 @@ function transformHtml(html, route, publicUrl) {
   html = campaignSchema(html, route, publicUrl, paid);
 
   if (route.mode === "wedding") {
-    html = setMetaContent(html, "property", "og:image", "https://luxuryobsession.ch/media/wedding-couple-with-ferrari.webp");
-    html = setMetaContent(html, "name", "twitter:image", "https://luxuryobsession.ch/media/wedding-couple-with-ferrari.webp");
+    const weddingPhoto = "https://luxuryobsession.ch/media/wedding-portofino-lake-og.jpg";
+    html = setMetaContent(html, "property", "og:image", weddingPhoto);
+    html = setMetaContent(html, "property", "og:image:height", "630");
+    html = setMetaContent(html, "name", "twitter:image", weddingPhoto);
   }
 
   const textKeys = [

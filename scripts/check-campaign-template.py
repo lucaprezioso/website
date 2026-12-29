@@ -58,7 +58,7 @@ for entry in weddings:
     for key in ('wedding-models', 'wedding-timing', 'wedding-decoration', 'wedding-self-drive'):
         if template.sections.count(key) != 1:
             raise ValueError(f'{entry} requires one wedding source section #{key}')
-    for photo in ('/media/gallery/wedding-couple-with-car-480.webp', '/media/portofino/portofino-roof-down-480.webp',
+    for photo in ('/media/gallery/wedding-couple-with-car-480.webp', '/media/wedding-portofino-lake-480.webp',
                   '/media/wedding-couple-inside-ferrari.webp'):
         if photo not in template.images:
             raise ValueError(f'{entry} is missing wedding campaign source image {photo}')

@@ -2,11 +2,10 @@
 export const signature = 'https://account.luxuryobsession.ch/assets/mail/lo-signature-v1.png';
 const location = {en:'Nänikon, Switzerland', de:'Nänikon, Schweiz', it:'Nänikon, Svizzera'};
 const home = {en:'https://luxuryobsession.ch/en/',de:'https://luxuryobsession.ch/',it:'https://luxuryobsession.ch/it/'};
-const map = 'https://maps.app.goo.gl/NUBnAA8kKw68ugHv7';
 
 export function footerText(lang) {
  if (!Object.hasOwn(location,lang)) throw Error('Unsupported language');
- return 'Luxury Obsession – '+home[lang]+'\n'+location[lang]+' – '+map;
+ return 'Luxury Obsession – '+home[lang]+'\n'+location[lang];
 }
 const safe = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sans = 'Arial,Helvetica,sans-serif';
@@ -79,7 +78,7 @@ ${action(button,url)}
 ${notes.length?'<tr><td style="padding-top:24px">'+notes.map((t,i)=>'<p style="margin:'+(i?'10px 0 0':'0')+';'+compact+'">'+safe(t)+'</p>').join('')+'</td></tr>':''}
 </table>
 </td></tr>
-<tr><td style="border-top:1px solid #302e31;padding:17px 8px;text-align:center;font-family:${sans};font-size:12px;color:#b7b4b3;line-height:1.55"><a style="white-space:nowrap;color:#b7b4b3;text-decoration:none" target="_blank" rel="noopener noreferrer" href="${home[lang]}">Luxury Obsession</a> &nbsp;·&nbsp; <a href="${map}" target="_blank" rel="noopener noreferrer" style="color:#b7b4b3;text-decoration:none;white-space:nowrap">${location[lang]}</a></td></tr>
+<tr><td style="border-top:1px solid #302e31;padding:17px 8px;text-align:center;font-family:${sans};font-size:12px;color:#b7b4b3;line-height:1.55"><a style="white-space:nowrap;color:#b7b4b3;text-decoration:none" target="_blank" rel="noopener noreferrer" href="${home[lang]}">Luxury Obsession</a> &nbsp;·&nbsp; <span style="color:#b7b4b3;text-decoration:none;white-space:nowrap">${location[lang]}</span></td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr></table>

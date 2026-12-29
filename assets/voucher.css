@@ -196,14 +196,135 @@ html[data-fleet-page="gift"] :is(header, footer) > .container,
   .vg-gift-copy, .vg-gift-panel figure { grid-area: auto; }
 }
 
-/* Mirror the drive request's supplemental line only for clipped choices. */
-#gift-form #gift-package { contain: paint; white-space: nowrap; text-overflow: ellipsis; }
-#gift-form .loChoiceDetail:empty { display: none; }
-#gift-form .loChoiceDetail, #gift-form #loDriveSeason {
-  color: var(--champagne, #e7dcc6);
-  font-size: .875rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
+/* Voucher request. One estimate moves just before Send on smaller screens. */
+#gift-request {
+  max-width:796px;
+  margin-inline:auto;
+  padding-block:clamp(30px,3.4vw,62px) 56px;
+  --vg-line:#ffffff24;
 }
-#gift-form #loDriveSeason { margin: -.75rem 0 0; }
+#gift-request .vg-intro {margin-bottom:22px}
+#main-content #gift-request .vg-intro h2 {font-size:clamp(2.125rem,2.65vw,2.625rem);line-height:1.07;margin:0;text-wrap:balance}
+#gift-request .vg-intro h2::after {
+  content:"";display:block;width:70px;height:1px;
+  background:linear-gradient(90deg,#e5d4b4,transparent);margin:18px 0 15px;
+}
+#gift-request .vg-intro p {margin:0;font-size:1rem;line-height:1.62;color:#c7c4c3}
+#gift-request h3 {font-size:1.625rem;line-height:1.12;margin:0;font-weight:500}
+#gift-request .vg-direct {margin-top:25px}
+#gift-request .vg-direct h3 {font-size:1.44rem}
+#gift-request .vg-direct p, #gift-summary {margin:8px 0 0;font-size:.8125rem;line-height:1.5;color:#b8b6b5}
+#gift-request .vg-form-actions {gap:10px;margin-top:16px}
+#gift-request .vg-form-actions button {display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:.875rem;padding:9px 15px}
+#gift-request .vg-form-actions svg {width:17px;height:17px;color:#ece1cd}
+#gift-estimate {min-width:0}
+#gift-estimate img {display:none}
+#gift-estimate .vg-estimate-copy {border-top:1px solid var(--vg-line);padding-top:15px}
+#gift-estimate h3 {font-size:1.375rem}
+#gift-summary {margin-top:4px}
+#gift-estimate dl {margin:0}
+#gift-estimate dl div {
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:12px;margin-top:14px;line-height:1.45;color:#cbcac9;font-size:.875rem;
+}
+#gift-estimate dd {margin:0;text-align:right;color:#eeeae2;font-weight:500}
+#gift-estimate .vg-estimate-total {border-top:1px solid #ffffff2b;padding-top:13px;font-size:.9375rem;color:#f4f2ee}
+#gift-estimate .vg-estimate-total dd {font-size:1.0625rem;color:#f1e1c2;font-weight:600}
+#gift-estimate :is(dd,dt) {min-width:0;overflow-wrap:anywhere}
+
+#gift-form {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;
+  min-width:0;gap:14px 13px;padding:clamp(21px,2vw,30px);margin:0;
+  border:1px solid var(--vg-line);border-radius:17px;
+  background:linear-gradient(130deg,#121215,#0b0b0f 93%);box-shadow:0 13px 55px #0002;
+}
+#gift-form .vg-form-title {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:3px;font-size:.75rem;color:#b8b6b5}
+#gift-form .vg-form-title h3 {color:#faf7ef}
+#gift-form .vg-details {border-top:1px solid var(--vg-line);padding-top:19px;margin-top:4px}
+#gift-form .vg-star {color:#e7dcc6}
+#gift-form label {min-width:0;gap:7px;margin:0;font-size:.875rem;line-height:1.38;color:#e9e2d8}
+#gift-form .vg-choice {grid-column:span 2}
+#gift-form :is(input,select,textarea) {
+  display:block;max-width:100%;min-height:44px;box-sizing:border-box;
+  background:#0b0b0f;color:#faf8f4;border:1px solid #ffffff36;border-radius:10px;
+  margin:0;padding:9px 12px;font-size:.9375rem;line-height:1.45;box-shadow:none;
+}
+#gift-form :is(input,select,textarea):focus-visible {outline:2px solid #e7dcc6;outline-offset:2px}
+#gift-form textarea {height:74px;min-height:65px}
+#gift-form input[type=date] {appearance:none;padding-inline:10px;display:flex;align-items:center;justify-content:space-between;font-size:.875rem}
+#gift-form input::-webkit-date-and-time-value {text-align:left}
+#gift-form input::-webkit-calendar-picker-indicator {cursor:pointer;margin-left:2px}
+#gift-form .vg-select {position:relative;display:block;min-width:0}
+#gift-form .vg-select::after {
+  content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;
+  border:solid currentColor;border-width:0 1px 1px 0;
+  transform:translateY(-75%) rotate(45deg);pointer-events:none;
+}
+#gift-form select {appearance:none;cursor:pointer;padding-right:30px;white-space:nowrap;text-overflow:ellipsis}
+#gift-form select.vg-truncated {color:transparent}
+#gift-form select option {background:#0b0b0f;color:#faf8f4}
+#gift-short-package {
+  position:absolute;left:13px;right:30px;top:50%;transform:translateY(-50%);color:#faf8f4;
+  font-size:.9375rem;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#gift-form .loChoiceDetail:empty, #gift-status:empty {display:none}
+#gift-form .loChoiceDetail, #gift-form .pricingNote, #gift-form .vg-help, #gift-form .vg-note {
+  margin:0;color:#c8c4bf;font-size:.8125rem;line-height:1.5;overflow-wrap:anywhere;
+}
+#gift-form .loChoiceDetail, #gift-form .pricingNote {color:#e7dcc6;margin-top:-7px}
+#gift-form .vg-help {position:relative;padding-left:23px;margin-top:-3px}
+#gift-form .vg-help::before {
+  content:"i";position:absolute;top:3px;left:1px;width:14px;height:14px;box-sizing:border-box;
+  border:1px solid #e7dcc6;border-radius:50%;color:#e7dcc6;font:12px/12px Georgia,serif;text-align:center;
+}
+#gift-form .vg-help p {display:inline;color:inherit;font:inherit}
+#gift-form #gift-send {display:flex;align-items:center;justify-content:center;min-height:49px;gap:12px;margin-top:3px}
+#gift-form .loFormPrivacy {margin:0;font-size:.75rem;color:#bcbabb;line-height:1.55;max-width:none}
+#gift-form .loFormPrivacy a {color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block}
+@media (min-width:1080px) {
+  #gift-request {
+    display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);
+    grid-template-rows:auto auto auto 1fr;align-items:start;
+    column-gap:clamp(32px,4.2vw,72px);max-width:none;
+  }
+  #gift-request .vg-intro, #gift-estimate-slot, #gift-request .vg-direct {grid-column:1}
+  #gift-request .vg-intro {margin-top:9px}
+  #gift-request .vg-direct {padding-top:22px;border-top:1px solid var(--vg-line)}
+  #gift-form {grid-area:1/2/5/3}
+  #gift-estimate img {display:block;width:100%;aspect-ratio:2.15;object-fit:cover;object-position:50% 51%;border-radius:13px}
+  #gift-estimate img[src*="portofino"] {object-position:center 59%}
+  #gift-estimate .vg-estimate-copy {padding-top:21px;border-top:0}
+  #gift-estimate h3 {font-size:1.625rem}
+}
+@media (min-width:1080px) and (max-width:1220px) {
+  #gift-request {column-gap:32px}
+  #gift-form {column-gap:10px}
+  #gift-form label {font-size:.8125rem}
+  #gift-form :is(input,select,textarea), #gift-short-package {font-size:.875rem}
+  #gift-form select {padding-left:9px}
+}
+@media (max-width:720px) {
+  #main-content #gift-request .vg-intro h2 {font-size:1.9375rem}
+  #gift-request .vg-intro p {font-size:.9375rem}
+  #gift-form {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:18px 16px}
+  #gift-form :is(.vg-choice,.vg-model,.vg-format,.vg-budget,.vg-contact) {grid-column:1/-1}
+  #gift-form .vg-form-title h3 {font-size:1.4375rem}
+  #gift-form label {font-size:.8125rem}
+  #gift-form :is(input,select,textarea), #gift-short-package {font-size:1rem}
+  #gift-form input[type=date] {font-size:.875rem;padding-inline:7px}
+  #gift-estimate .vg-estimate-total dd {font-size:.9375rem}
+}
+@media (max-width:529px) {
+  #gift-form label:not(:has(input[type=date])) {grid-column:1/-1}
+}
+@media (max-width:379px) {
+  #gift-form {grid-template-columns:minmax(0,1fr);padding:16px 12px}
+  #gift-form .vg-form-title {gap:7px}
+  #gift-form .vg-form-title h3 {font-size:1.25rem}
+  #gift-request .vg-form-actions button {padding-inline:11px}
+}
+@media (forced-colors:active) {
+  #gift-form .vg-select::after, #gift-short-package {display:none}
+  #gift-form select.vg-truncated {color:CanvasText}
+  #gift-form select {appearance:auto}
+}

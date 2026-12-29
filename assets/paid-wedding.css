@@ -16,9 +16,9 @@
 .wd-car[aria-pressed="true"] { border-color:#e4c797;box-shadow:0 0 0 1px #e4c797; }
 .wd-car:focus-visible,.wd-textlink:focus-visible,.wd-advice summary:focus-visible { outline:3px solid #f6d8a5;outline-offset:4px; }
 .wd-portrait { display:block;position:relative;width:100%; }
-.wd-portrait img { display:block;height:clamp(145px,22vw,264px);width:100%;object-fit:cover;object-position:center 58%; }
-.wd-car[data-paid-model="458"] img { object-position:center 62%; }
-.wd-check { width:1.4rem;height:1.4rem;position:absolute;left:.65rem;bottom:.65rem;display:grid;place-items:center;border:1px solid #ead9bb;color:transparent;border-radius:50%;background:#151213b3; }
+.wd-portrait img { display:block;height:auto;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center; }
+.wd-car[data-paid-model="458"] img { object-position:center 65%; }
+.wd-check { width:1.4rem;height:1.4rem;position:absolute;right:.65rem;top:.65rem;display:grid;place-items:center;border:1px solid #ead9bb;color:transparent;border-radius:50%;background:#151213b3; }
 .wd-car[aria-pressed="true"] .wd-check { background:#ead9bb;color:#241b16; }
 .wd-carcopy { display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.16rem .5rem;padding:.82rem 1rem; }
 .wd-carcopy strong { font:600 clamp(1.5rem,2.7vw,2.4rem)/1.07 'Cormorant Garamond',Georgia,serif; }
@@ -66,7 +66,6 @@ html[data-model="portofino"] .wd-options [data-wedding-rate="458"] { display:non
   .wd-reason { font-size:.8rem; }
   .wd-price { font-size:1rem;margin-top:auto;padding-top:.3rem; }
   .wd-terms { text-align:left;font-size:.75rem;line-height:1.35; }
-  .wd-portrait img { height:clamp(116px,33vw,200px); }
   .wd-action { display:grid;grid-template-columns:1fr;gap:.4rem;margin-top:.9rem; }
   .wd-action p { font-size:.8rem; }
   .wd-action .wd-textlink { justify-self:center;min-height:34px; }
