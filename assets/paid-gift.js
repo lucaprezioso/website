@@ -45,6 +45,10 @@
       document.querySelectorAll('[data-pg-request],[data-gift-package]').forEach(link => {
         link.setAttribute('href', requestHash(link.dataset.pgRequest || link.dataset.giftPackage));
       });
+      // Changing the package uses replaceState, so the header gets no hashchange.
+      for (const link of document.querySelectorAll('header a[data-car-choice]')) {
+        link.href = location.pathname + location.search + '#' + link.dataset.carChoice + (path ? '/' + path : '');
+      }
       window.LO_NAV_REQUEST_URL = requestHash(choice.value);
       const nav = document.getElementById('navRequest');
       if (nav) nav.href = window.LO_NAV_REQUEST_URL;

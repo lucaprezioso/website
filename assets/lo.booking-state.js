@@ -41,7 +41,7 @@
     let lastApplied = '';
     let scrollFrame = 0;
 
-    function apply() {
+    function apply(event) {
       const url = new URL(window.location.href);
       const fragment = fragmentState(url.hash);
       const packageExists = value => value && Array.from(packageSelect.options).some(option => option.value === value);
@@ -69,8 +69,16 @@
         try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
       }
       chosen = true;
-      if (key === lastApplied) return;
-      if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      if (key === lastApplied) {
+        // Paid car cards and form edits use pushState/replaceState without a
+        // hashchange. A return to the same offer still needs navigation, but
+        // switching only the car in the header should keep the scroll position.
+        if (window.LO_IS_ADS_LANDING && selectedPackage && event?.oldURL &&
+            window.LOFleet.split(new URL(event.oldURL).hash) !== window.LOFleet.split(url.hash)) {
+          showRequest(packageSelect);
+        }
+        return;
+      }
       lastApplied = key;
       restoring = true;
 
@@ -101,8 +109,12 @@
       }
 
       restoring = false;
+      showRequest(selectedPackage ? packageSelect : notes);
+    }
 
+    function showRequest(focusTarget) {
       // One post-layout scroll after localized options and existing listeners exist.
+      if (scrollFrame) cancelAnimationFrame(scrollFrame);
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
         const target = document.getElementById('request') || form;
@@ -110,7 +122,7 @@
         const top = Math.max(0, window.scrollY + target.getBoundingClientRect().top - (header ? header.getBoundingClientRect().height : 0) - 16);
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({top, behavior: reduced ? 'instant' : 'smooth'});
-        (selectedPackage ? packageSelect : notes).focus({preventScroll: true});
+        focusTarget.focus({preventScroll: true});
       });
     }
 

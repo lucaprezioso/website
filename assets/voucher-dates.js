@@ -163,9 +163,11 @@
     checkDrivingDay();
   }
 
-  function checkDates(event) {
+  function checkVoucherFields(event) {
     refresh();
-    for (const input of dates) {
+    // Drafts bypass native form submission. Check the optional budget and dates
+    // without requiring the contact fields used only by the web form.
+    for (const input of [form.elements.budget, ...dates]) {
       if (!input.reportValidity()) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -195,8 +197,8 @@
   window.addEventListener('pageshow', () => queueMicrotask(refresh));
   form.addEventListener('focusin', refresh);
   // Recheck even when the page has stayed open over midnight.
-  form.addEventListener('submit', checkDates, true);
+  form.addEventListener('submit', checkVoucherFields, true);
   for (const id of ['gift-whatsapp', 'gift-email']) {
-    document.getElementById(id)?.addEventListener('click', checkDates, true);
+    document.getElementById(id)?.addEventListener('click', checkVoucherFields, true);
   }
 })();
