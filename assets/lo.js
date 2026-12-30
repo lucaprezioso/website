@@ -574,6 +574,89 @@ function loRewriteInternalLinks(effectiveLang){
     header.setAttribute("data-lo-members", "");
   }
 
+  // The host-only session and the tier artwork stay in the account origin.
+  // The original link always reserves its exact place and works on its own.
+  function initAccountMenu(){
+    const origin = "https://account.luxuryobsession.ch";
+    const lang = document.documentElement.lang;
+    const link = document.querySelector("body > header .loAccountTools > a.loAccountLink");
+    if(location.origin !== "https://luxuryobsession.ch" || window !== window.top ||
+        !link || !LANGS.includes(lang) || link.href !== origin+"/"+lang+"/") return;
+    const tools = link.parentElement;
+    if(tools.querySelector("iframe.loMemberMenu")) return;
+    const frame = document.createElement("iframe");
+    frame.className = "loMemberMenu";
+    frame.title = link.getAttribute("aria-label");
+    frame.referrerPolicy = "no-referrer";
+    frame.loading = "lazy";
+    frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-top-navigation-by-user-activation");
+    frame.src = origin+"/member-menu?lang="+lang;
+    frame.style.cssText = "position:absolute;top:0;left:0;border:0;margin:0;padding:0;display:block;max-width:none;z-index:110;visibility:hidden";
+    tools.style.position = "relative";
+    let ready = false, open = false;
+    const send = data => frame.contentWindow?.postMessage(data,origin);
+
+    function layout(){
+      const rect = link.getBoundingClientRect();
+      const base = tools.getBoundingClientRect();
+      const size = Math.round(rect.width);
+      if(!size) return;
+      const viewport = document.documentElement.clientWidth;
+      const width = open ? Math.min(320,viewport-20) : size;
+      const panelX = Math.max(10,Math.min(rect.right-width,viewport-width-10));
+      const left = open ? rect.x-panelX : 0;
+      const top = Math.ceil(link.closest("header").getBoundingClientRect().bottom-rect.y)+8;
+      const height = open ? Math.min(top+480,Math.max(size,window.innerHeight-rect.y-12)) : rect.height;
+      Object.assign(frame.style,{
+        left:(rect.x-base.x-left)+"px", top:(rect.y-base.y)+"px",
+        width:width+"px",height:height+"px",
+        // Only the icon and the panel accept taps. Leave the adjacent
+        // hamburger, vehicle and language controls accessible while open.
+        clipPath:open ? "polygon("+left+"px 0,"+(left+size)+"px 0,"+(left+size)+"px "+rect.height+"px,"+
+          left+"px "+rect.height+"px,"+left+"px "+top+"px,100% "+top+"px,100% 100%,0 100%,0 "+top+"px,"+left+"px "+top+"px)" : "none"
+      });
+      if(ready) send({loMenu:"layout",size,icon:Math.round(link.querySelector("svg").getBoundingClientRect().width),left,top,open});
+    }
+    function close(focus = false){
+      if(!open) return;
+      open = false;
+      send({loMenu:"close",focus});
+      layout();
+    }
+    window.addEventListener("message",event=>{
+      if(event.origin!==origin || !frame.contentWindow || event.source!==frame.contentWindow) return;
+      const state = event.data?.loMenu;
+      if(state==="ready"){
+        ready = true;
+        open = false;
+        layout();
+        frame.style.visibility = "visible";
+        if(document.activeElement===link) frame.focus({preventScroll:true});
+        link.style.opacity = "0";
+        link.tabIndex = -1;
+        link.setAttribute("aria-hidden","true");
+      } else if(ready && state==="open"){
+        for(const picker of tools.closest("header").querySelectorAll('.carToggle[aria-expanded="true"], #langToggle[aria-expanded="true"], #hamburger[aria-expanded="true"]')) picker.click();
+        open = true;
+        layout();
+      } else if(state==="close") close();
+    });
+    const dismiss = event => { if(event.target!==frame) close(); };
+    for(const type of ["pointerdown","focusin","click"]) document.addEventListener(type,dismiss,true);
+    document.addEventListener("keydown",event=>{ if(event.key==="Escape") close(true); });
+    window.addEventListener("pagehide",()=>close());
+    window.addEventListener("pageshow",event=>{
+      if(event.persisted && ready){layout();send({loMenu:"refresh"});}
+    });
+    link.after(frame);
+    layout();
+    if(typeof ResizeObserver==="function"){
+      const observer = new ResizeObserver(layout);
+      for(const item of [link,tools,link.closest("header")]) observer.observe(item);
+    }
+    window.addEventListener("resize",layout,{passive:true});
+  }
+
   function initFooterYear(){
     const yearEl = document.getElementById("year");
     if(!yearEl) return;
@@ -965,6 +1048,7 @@ function loMeasureNav({ width, burger, wrap, hideKeys, measureWidths = true }){
 
   // Clone header so data attributes affect layout exactly like the real one.
   const clone = header.cloneNode(true);
+  clone.querySelectorAll("iframe.loMemberMenu").forEach(node=>node.remove());
 
   clone.setAttribute("data-burger", burger ? "1" : "0");
   clone.setAttribute("data-brand-wrap", wrap ? "1" : "0");
@@ -1445,6 +1529,7 @@ function initSharedUI
 
     buildMobileMenu(effectiveLang);
     initHamburger();
+    initAccountMenu();
     initAnalyticsEvents();
     initMobileOccasionAccordion();
 
