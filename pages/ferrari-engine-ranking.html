@@ -225,7 +225,21 @@ header .brand .brandIcon{width:48px;height:48px;flex:0 0 48px;object-fit:contain
 header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 @media(max-width:760px){header .brand .brandIcon{width:44px;height:44px;flex-basis:44px}header .navInner{padding-top:4px!important;padding-bottom:4px!important}}
 @media(max-width:360px){header .brand .brandIcon{width:40px;height:40px;flex-basis:40px}}
+@media screen and (min-width: 1200px) {
+  body > header > .container { --lo-wide: clamp(1120px, calc(.88 * var(--lo-header-viewport, 100vw)), 1448px); }
+}
 </style>
+<script>
+/* Match the homepage viewport width before paint, keeping the article's stable gutter. */
+(function () {
+  function syncHeaderWidth() {
+    document.documentElement.style.setProperty('--lo-header-viewport', window.innerWidth + 'px');
+  }
+  syncHeaderWidth();
+  window.addEventListener('resize', syncHeaderWidth);
+  window.addEventListener('pageshow', syncHeaderWidth);
+})();
+</script>
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
@@ -308,7 +322,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 </div></section><section class="gtChapter"><h2 id="p6"><span class="gtRankNumber">6.</span> Dino 246 GT V6</h2>
 <div class="gtReading"><p>At 2.4 litres the Dino’s six looks modest among these engines. Its footprint in motorsport is anything but. An iron-block V6 from the same family found its way into the Lancia Stratos, which won three consecutive World Rally Championship manufacturers’ titles from 1974 to 1976. Long before today's horsepower figures, compact dimensions could be the decisive technical advantage. The name commemorates Enzo Ferrari’s son Alfredo. For a road car originally sold under the Dino badge, sixth place among Ferrari’s greats feels particularly fitting.</p>
 </div></section></div><section class="gtChapter gtPhotoChapter"><div class="gtChapterText"><h2 id="p5"><span class="gtRankNumber">5.</span> F40 twin-turbo V8</h2>
-<div class="gtReading"><p>The F40 has a way of making a tachometer feel like a countdown. Its 2.9-litre V8 builds boost and then delivers it with an urgency that modern calibration usually tries to smooth away. Launched in 1987 during Enzo Ferrari’s lifetime, it gave a generation a particular idea of what a turbocharged supercar should feel like. On the ownership side, the video cites ageing fuel cells. Specification varies by market, and the fuel system is separate from the engine itself. Even allowing for that distinction, preserving an F40 takes a specialist’s budget.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Inside the F40’s twin-turbo engine bay."><figcaption>Inside the F40’s twin-turbo engine bay. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<div class="gtReading"><p>The F40 has a way of making a tachometer feel like a countdown. Its 2.9-litre V8 builds boost and then delivers it with an urgency that modern calibration usually tries to smooth away. Launched in 1987 during Enzo Ferrari’s lifetime, it gave a generation a particular idea of what a turbocharged supercar should feel like. On the ownership side, the video cites ageing fuel cells. Specification varies by market, and the fuel system is separate from the engine itself. Even allowing for that distinction, preserving an F40 takes a specialist’s budget.</p><p>How the two engines deliver their power becomes clearest on the way out of a bend in our comparison of the <a href="/en/ferrari-f40-vs-f50">Ferrari F40 and F50</a>.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Inside the F40’s twin-turbo engine bay."><figcaption>Inside the F40’s twin-turbo engine bay. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
 </section><div class="gtRankPair"><section class="gtChapter"><h2 id="p4"><span class="gtRankNumber">4.</span> 308 &amp; 328 transverse V8</h2>
 <div class="gtReading"><p>How does a belt-driven Ferrari finish eleven places ahead of another belt-driven Ferrari? Turn the engine through ninety degrees. In the 308 and 328 the transverse installation lets a specialist reach the belts with the engine still in the chassis. The 328 adds a 3.2-litre V8 and, in European specification, 270 CV. That sounds modest just after the F40. Come the next major service, however, access is the specification the owner is most likely to appreciate.</p>
 </div></section><section class="gtChapter"><h2 id="p3"><span class="gtRankNumber">3.</span> Colombo V12</h2>

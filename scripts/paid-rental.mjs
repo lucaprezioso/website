@@ -59,7 +59,7 @@ const photos = {
   '458': ['/media/unwatermarked/ferrari-458-italia-front-', [[480,'480'],[810,'810'],[1080,'1080']],1080,720],
   location458: ['/media/homepage/ferrari-458-hotel-compact-', [[480,'480'],[640,'640'],[800,'800'],[1080,'1080'],[1382,'1382']],1382,747],
   portofino: ['/media/portofino/portofino-roof-down', [[480,'-480'],[800,'-800'],[1280,'']],1280,853],
-  wedding: ['/media/gallery/wedding-couple-with-car-', [[480,'480'],[960,'960'],[1086,'1086']],1086,1448],
+  wedding: ['/media/unwatermarked/gallery/wedding-couple-with-car-', [[480,'480'],[960,'960']],1086,1448],
 };
 
 function photo(key) {

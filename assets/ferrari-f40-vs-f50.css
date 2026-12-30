@@ -1,0 +1,49 @@
+/* F40 and F50 comparison. All standard Journal typography and navigation are shared. */
+#main-content .ed-edition-body .ed-reading{min-width:0}
+#main-content .ed-plate .comparisonFigure .openphoto{padding:0;display:block;width:100%;position:relative;cursor:zoom-in;background:none;border:0}
+#main-content.edRoma .ed-plate figure.comparisonFigure .openphoto img{display:block;width:100%;height:auto;object-fit:cover;object-position:50% var(--anchor,50%);aspect-ratio:var(--photo-ratio)}
+#main-content.edRoma .ed-cover .ed-plate figure.comparisonFigure .openphoto img{aspect-ratio:2.47;object-position:center 64%}
+#main-content.edRoma .ed-cover .ed-plate figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:.24rem 1rem;flex-wrap:wrap}
+#main-content .ed-plate figcaption small{display:block;margin:.31em 0 0}
+#main-content .ed-plate figcaption a,#main-content .ed-reading .ed-chapter p a,#main-content .media-note a,#main-content .ed-sources a{text-decoration:underline;text-decoration-color:#e7dcc659;text-underline-offset:3px;color:var(--ed-accent)}
+#main-content .ed-reading .ed-chapter p a:hover,#main-content .ed-plate figcaption a:hover,#main-content .media-note a:hover,#main-content .ed-sources a:hover{color:white;text-decoration-color:currentColor}
+#main-content .tableWrap>table:is(#factory,#roadtest){table-layout:fixed;width:100%;min-width:0!important}
+#main-content :is(#factory,#roadtest) :is(th,td){overflow-wrap:break-word;white-space:normal;position:static;hyphens:auto;padding:.61rem .44rem}
+#main-content #factory :is(th,td):first-child{width:30%}
+#main-content :is(#factory,#roadtest) th{font-weight:550}
+#main-content .ed-chapter #roadtest tr > :first-child{width:41%}
+#main-content .ed-chapter #roadtest :is(td,th){padding:.51rem .43rem}
+#main-content .media-note,#main-content .ed-chapter .table-note{font:400 .815rem/1.6 var(--gt-ui);color:var(--ed-muted);margin:0 0 1.65rem;letter-spacing:0}
+#main-content .ed-chapter .table-note{margin-top:-.8rem}
+#main-content .media-note nav{display:flex;flex-wrap:wrap;justify-content:start;gap:0 1.1rem;padding-top:4px}
+#main-content .media-note a{display:inline-block;padding:.36rem 0;min-height:32px}
+#main-content .ed-chapter .journalFilm{margin:1.45rem 0 .7rem;scroll-margin-top:6rem;border-radius:14px}
+#main-content #articleBody .journalFilm .filmLink{text-decoration:none}
+#main-content #articleBody .journalFilm .filmPlay{font:550 .875rem/1.4 var(--gt-ui)}
+#main-content .journalFilm .filmPlay svg{display:inline-block;width:.8rem;height:.83rem;vertical-align:-.09rem;fill:#fff;margin-right:.22rem}
+#main-content .ed-source-content .origin-title{color:var(--ed-ink);font:600 .87rem/1.6 var(--gt-ui);margin:1.25rem 0 .75rem}
+#main-content .ed-source-content .creditnote,#main-content .ed-sources li small{font:400 .79rem/1.55 var(--gt-ui);color:var(--ed-muted);margin:0 0 1rem}
+#main-content .ed-sources li small{display:block;margin:.2rem 0 .65rem}
+#main-content .ed-source-content li{word-break:normal;overflow-wrap:anywhere}
+#main-content #articleBody .ed-source-disclosure{margin-block-start:2.2rem}
+#main-content .openphoto:focus-visible,#light :focus-visible{outline:2px solid #e7dcc6;outline-offset:3px}
+#main-content .journalFilm :focus-visible{outline-offset:-3px}
+#main-content.edRoma .ed-cover .gtSub{font-variant-numeric:lining-nums}
+@media(max-width:600px){
+ #main-content.edRoma .ed-cover .ed-plate figure.comparisonFigure .openphoto img{aspect-ratio:1.87}
+ #main-content :is(#factory,#roadtest) :is(th,td){font-size:clamp(11.6px,3.26vw,13px);line-height:1.5;padding:.58rem .26rem}
+ #main-content .ed-chapter #roadtest :is(td,th){padding:.47rem .3rem}
+ #main-content .journalFilm .filmPlay{bottom:.55rem}
+ #main-content .media-note nav{gap:0 1rem}
+}
+#main-content .ed-plate .comparisonFigure .openphoto:after{content:"";position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:#101016a6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='M12 3h5v5M17 3l-5 5M8 17H3v-5m0 5 5-5'/%3E%3C/svg%3E") no-repeat center}
+dialog#light:not([open]){display:none}
+dialog#light{z-index:9999;position:fixed;inset:0;padding:0;border:0;max-width:100vw;width:100%;max-height:100dvh;height:100%;margin:auto;background:rgba(5,5,9,.99);color:#f3f1ee}
+dialog#light[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem}
+dialog#light img{display:block;width:auto;height:auto;min-height:0;max-width:96vw;object-fit:contain}
+dialog#light p{margin:0 20px;max-width:min(760px,90vw);text-align:center;color:#ddd;font:400 13px/1.5 Inter,Arial,sans-serif}
+dialog#light button{min-width:48px;min-height:42px;padding:5px 16px;background:#202023;color:white;border:1px solid #ffffff55;border-radius:2.1rem;cursor:pointer;font:500 14px Inter,sans-serif}
+.dcontrols{display:flex;gap:12px}
+html:has(#light[open]){overflow:hidden}
+#light::backdrop{background:#050509}
+#light img{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}

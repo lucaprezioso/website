@@ -225,7 +225,21 @@ header .brand .brandIcon{width:48px;height:48px;flex:0 0 48px;object-fit:contain
 header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 @media(max-width:760px){header .brand .brandIcon{width:44px;height:44px;flex-basis:44px}header .navInner{padding-top:4px!important;padding-bottom:4px!important}}
 @media(max-width:360px){header .brand .brandIcon{width:40px;height:40px;flex-basis:40px}}
+@media screen and (min-width: 1200px) {
+  body > header > .container { --lo-wide: clamp(1120px, calc(.88 * var(--lo-header-viewport, 100vw)), 1448px); }
+}
 </style>
+<script>
+/* Match the homepage viewport width before paint, keeping the article's stable gutter. */
+(function () {
+  function syncHeaderWidth() {
+    document.documentElement.style.setProperty('--lo-header-viewport', window.innerWidth + 'px');
+  }
+  syncHeaderWidth();
+  window.addEventListener('resize', syncHeaderWidth);
+  window.addEventListener('pageshow', syncHeaderWidth);
+})();
+</script>
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
@@ -315,7 +329,7 @@ footer .rentalPlaces a:is(:hover,:focus-visible){color:var(--text);text-decorati
 </div></section><section class="gtChapter"><h2 id="p6"><span class="gtRankNumber">6.</span> Dino 246 GT V6</h2>
 <div class="gtReading"><p>Der 2,4-Liter-Sechszylinder des Dino wirkt in diesem Feld bescheiden. Seine Spuren im Motorsport sind beträchtlich. Ein Grauguss-V6 derselben Familie trieb den Lancia Stratos an, der von 1974 bis 1976 dreimal in Folge die Rallye-Markenweltmeisterschaft gewann. Gerade die kompakten Abmessungen waren für einen solchen Wagen ein technischer Vorteil. Der Name erinnert an Enzo Ferraris Sohn Alfredo. Dass es ein ursprünglich unter der Marke Dino verkaufter Sportwagen in dieser Ferrari-Rangliste auf Platz sechs schafft, hat einen besonderen Reiz.</p>
 </div></section></div><section class="gtChapter gtPhotoChapter"><div class="gtChapterText"><h2 id="p5"><span class="gtRankNumber">5.</span> F40 Biturbo-V8</h2>
-<div class="gtReading"><p>Im F40 fühlt sich der Drehzahlmesser wie ein Countdown an. Der 2,9-Liter-V8 baut Ladedruck auf und entfaltet seine Kraft dann mit einer Wucht, die heutige Motorabstimmungen meist glätten. Als der F40 1987 zu Lebzeiten Enzo Ferraris erschien, prägte er für eine Generation die Vorstellung vom Turbo-Supersportwagen. Bei den Kosten verweist das Video auf alternde Kraftstoffbehälter. Die Ausführung hängt vom Markt ab, ausserdem gehört der Tank zur Kraftstoffanlage des Autos. Schon die fachgerechte Pflege eines F40 setzt jedoch ein entsprechendes Budget voraus.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Blick in den Motorraum des F40 mit seinen beiden Turboladern."><figcaption>Blick in den Motorraum des F40 mit seinen beiden Turboladern. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<div class="gtReading"><p>Im F40 fühlt sich der Drehzahlmesser wie ein Countdown an. Der 2,9-Liter-V8 baut Ladedruck auf und entfaltet seine Kraft dann mit einer Wucht, die heutige Motorabstimmungen meist glätten. Als der F40 1987 zu Lebzeiten Enzo Ferraris erschien, prägte er für eine Generation die Vorstellung vom Turbo-Supersportwagen. Bei den Kosten verweist das Video auf alternde Kraftstoffbehälter. Die Ausführung hängt vom Markt ab, ausserdem gehört der Tank zur Kraftstoffanlage des Autos. Schon die fachgerechte Pflege eines F40 setzt jedoch ein entsprechendes Budget voraus.</p><p>Wie unterschiedlich die beiden Motoren ihre Kraft entfalten, zeigt sich am Kurvenausgang. Mehr dazu im <a href="/de/ferrari-f40-vs-f50">Vergleich von Ferrari F40 und F50</a>.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Blick in den Motorraum des F40 mit seinen beiden Turboladern."><figcaption>Blick in den Motorraum des F40 mit seinen beiden Turboladern. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
 </section><div class="gtRankPair"><section class="gtChapter"><h2 id="p4"><span class="gtRankNumber">4.</span> 308 und 328 mit quer eingebautem V8</h2>
 <div class="gtReading"><p>Wie kann ein Ferrari mit Zahnriemen elf Plätze vor einem anderen Ferrari mit Zahnriemen landen? Man drehe den Motor um neunzig Grad. Beim 308 und 328 ermöglicht die Querlage den Riemenwechsel, während der Motor im Chassis bleibt. Im 328 stehen aus 3,2 Litern in europäischer Ausführung 270 PS zur Verfügung. Nach dem F40 liest sich das zurückhaltend. Beim nächsten grossen Service dürfte dem Besitzer eine andere Eigenschaft wichtiger sein, nämlich der Platz für das Werkzeug.</p>
 </div></section><section class="gtChapter"><h2 id="p3"><span class="gtRankNumber">3.</span> Colombo-V12</h2>

@@ -225,7 +225,21 @@ header .brand .brandIcon{width:48px;height:48px;flex:0 0 48px;object-fit:contain
 header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 @media(max-width:760px){header .brand .brandIcon{width:44px;height:44px;flex-basis:44px}header .navInner{padding-top:4px!important;padding-bottom:4px!important}}
 @media(max-width:360px){header .brand .brandIcon{width:40px;height:40px;flex-basis:40px}}
+@media screen and (min-width: 1200px) {
+  body > header > .container { --lo-wide: clamp(1120px, calc(.88 * var(--lo-header-viewport, 100vw)), 1448px); }
+}
 </style>
+<script>
+/* Match the homepage viewport width before paint, keeping the article's stable gutter. */
+(function () {
+  function syncHeaderWidth() {
+    document.documentElement.style.setProperty('--lo-header-viewport', window.innerWidth + 'px');
+  }
+  syncHeaderWidth();
+  window.addEventListener('resize', syncHeaderWidth);
+  window.addEventListener('pageshow', syncHeaderWidth);
+})();
+</script>
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
@@ -308,7 +322,7 @@ header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 </div></section><section class="gtChapter"><h2 id="p6"><span class="gtRankNumber">6.</span> Dino 246 GT V6</h2>
 <div class="gtReading"><p>Fra questi motori il sei cilindri di 2,4 litri della Dino sembra piccolo. Nei rally ha lasciato una traccia enorme. Un V6 in ghisa della stessa famiglia finì sulla Lancia Stratos, campione del mondo costruttori per tre anni consecutivi dal 1974 al 1976. In una vettura così compatta, pochi centimetri potevano contare quanto una manciata di cavalli. Il nome ricorda Alfredo, il figlio di Enzo Ferrari. C’è una certa poesia nel sesto posto di una sportiva venduta in origine con il marchio Dino.</p>
 </div></section></div><section class="gtChapter gtPhotoChapter"><div class="gtChapterText"><h2 id="p5"><span class="gtRankNumber">5.</span> F40 V8 biturbo</h2>
-<div class="gtReading"><p>Sulla F40 il contagiri sembra scandire un conto alla rovescia. Il V8 di 2,9 litri accumula pressione e poi eroga la sua spinta con una violenza che le calibrazioni moderne tendono a smussare. Presentata nel 1987, quando Enzo Ferrari era ancora in vita, ha fissato per una generazione l’idea stessa di supercar turbo. Fra i costi il video cita l’invecchiamento dei serbatoi. La specifica varia secondo il mercato e il serbatoio appartiene all’impianto carburante della vettura. Anche tenendo conto della distinzione, conservare una F40 richiede un budget da specialista.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Il vano motore della F40 con le due turbine."><figcaption>Il vano motore della F40 con le due turbine. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
+<div class="gtReading"><p>Sulla F40 il contagiri sembra scandire un conto alla rovescia. Il V8 di 2,9 litri accumula pressione e poi eroga la sua spinta con una violenza che le calibrazioni moderne tendono a smussare. Presentata nel 1987, quando Enzo Ferrari era ancora in vita, ha fissato per una generazione l’idea stessa di supercar turbo. Fra i costi il video cita l’invecchiamento dei serbatoi. La specifica varia secondo il mercato e il serbatoio appartiene all’impianto carburante della vettura. Anche tenendo conto della distinzione, conservare una F40 richiede un budget da specialista.</p><p>È in uscita di curva che si capisce quanto cambi l’erogazione passando dal V8 biturbo al V12 aspirato. Ne parliamo nel <a href="/it/ferrari-f40-vs-f50">confronto fra Ferrari F40 e F50</a>.</p></div></div><figure class="comparisonFigure gtPlate gtTallPlate" style="--gt-plate-limit:427px;--gt-source-width:960px;--gt-source-ratio:960/1440"><img src="/media/ferrari-engine-ranking/f40-960.webp" srcset="/media/ferrari-engine-ranking/f40-480.webp 480w, /media/ferrari-engine-ranking/f40-960.webp 960w" sizes="(max-width: 760px) 94vw, 860px" width="960" height="1440" loading="lazy" decoding="async" alt="Il vano motore della F40 con le due turbine."><figcaption>Il vano motore della F40 con le due turbine. <a href="https://commons.wikimedia.org/wiki/File:Ferrari_F40_engine_bay_-_Flickr_-_Supermac1961.jpg">Supermac1961</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
 </section><div class="gtRankPair"><section class="gtChapter"><h2 id="p4"><span class="gtRankNumber">4.</span> 308 e 328 V8 trasversale</h2>
 <div class="gtReading"><p>Come può una Ferrari con distribuzione a cinghia arrivare undici posizioni davanti a un’altra Ferrari che usa la stessa soluzione? Basta guardare in che verso è montato il motore. Sulle 308 e 328 la disposizione trasversale permette di intervenire con il V8 ancora nel telaio. La 328 porta la cilindrata a 3,2 litri e, nella versione europea, la potenza a 270 CV. Dopo la F40 sembrano pochi. Al tagliando successivo, però, il proprietario avrà un altro motivo per apprezzare quel vano motore.</p>
 </div></section><section class="gtChapter"><h2 id="p3"><span class="gtRankNumber">3.</span> V12 Colombo</h2>

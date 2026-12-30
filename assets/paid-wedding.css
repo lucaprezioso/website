@@ -50,7 +50,7 @@ html[data-model="portofino"] .wd-options [data-wedding-rate="458"] { display:non
 .wd-advice { border-top:1px solid #44372f;border-bottom:1px solid #44372f;background:#151314; }
 .wd-advice-grid { display:grid;grid-template-columns:minmax(220px,.76fr) minmax(300px,1.2fr);gap:clamp(1.2rem,4.5vw,4.1rem);align-items:center; }
 .wd-advice figure { margin:0; }
-.wd-advice figure img { display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:50% 47%;border-radius:9px; }
+.wd-advice figure img { display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:50% 30%;border-radius:9px; }
 .wd-advice figcaption { font:italic 1.12rem 'Cormorant Garamond',Georgia,serif;color:#ceba9f;margin:.5rem 0 0; }
 .wd-advice details { border-bottom:1px solid #54473c;padding:.15rem 0 .4rem; }
 .wd-advice summary { cursor:pointer;min-height:44px;padding:.55rem 0;color:#eddfcf;font-weight:600; }
@@ -72,5 +72,5 @@ html[data-model="portofino"] .wd-options [data-wedding-rate="458"] { display:non
   .wd-options,.wd-advice-grid { grid-template-columns:1fr; }
   .wd-options article { min-width:0; overflow-wrap:anywhere; }
   .wd-advice-grid { align-items:start; }
-  .wd-advice figure img { max-height:230px;object-position:center 42%; }
+  .wd-advice figure img { max-height:230px;object-position:center 19%; }
 }

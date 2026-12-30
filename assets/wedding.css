@@ -92,22 +92,65 @@
 .weddingModels .modelLinks a { margin: 0; }
 .weddingModels a.btnPrimary { text-decoration: none; margin: 0; }
 #wedding-models > h3 { margin-top: 2rem; }
-.imageGrid { display: grid; gap: 1.25rem; }
 #wedding-timing ol { padding-left: 1.45rem; }
 #wedding-timing li { padding-left: .4rem; max-width: 78ch; }
 #wedding-timing li + li { margin-top: .9rem; }
 #wedding-timing li::marker { color: var(--champagne); font-weight: 600; }
-.imageGrid figure { min-width: 0; margin: 0; }
-.imageGrid img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius);
+/* The native picker, the model cards and the lightbox all follow LOFleet. */
+.weddingGalleryHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+  margin-bottom: 1.45rem;
 }
-.imageGrid figure:first-child img { object-position: center 65%; }
-.imageGrid figcaption { margin-top: .6rem; color: rgba(255,255,255,.74); font-size: .9rem; line-height: 1.5; }
+#gallery .weddingGalleryHead h2, #gallery .fleetField { margin: 0; }
+#gallery .weddingGalleryHead h2 { font-size: var(--lo-section); line-height: var(--lo-section-line); }
+#gallery .fleetField {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  color: var(--champagne);
+  font-size: .9rem;
+}
+#gallery .fleetField select { cursor: pointer; min-height: 46px; border-radius: 10px; }
+#gallery .imageGrid { display: grid; gap: clamp(1.25rem, 2vw, 2.5rem); }
+#gallery figure { min-width: 0; margin: 0; }
+#gallery .gItem { position: relative; display: block; width: 100%; border-radius: var(--radius); cursor: zoom-in; }
+#gallery .gItem svg {
+  position: absolute;
+  top: .9rem;
+  right: .9rem;
+  width: 2rem;
+  height: 2rem;
+  padding: .47rem;
+  border-radius: 50%;
+  color: white;
+  background: rgba(5,5,9,.60);
+  pointer-events: none;
+}
+#gallery .gItem:focus-visible, #lightbox button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
+#gallery .gItem img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+#gallery figcaption { margin-top: .65rem; color: rgba(255,255,255,.74); font-size: .9rem; line-height: 1.5; }
+#lbImg { display: block; object-fit: contain; width: auto; max-width: 100%; margin: auto; }
+#lightbox .lbClose, #lightbox .lbNav { z-index: 1; background-color: rgba(10,10,15,.8); }
+#lightbox .lbCap { overflow-wrap: anywhere; }
+@media (min-width: 701px) {
+  html:not([data-model="portofino"]) #gallery .imageGrid { max-width: 1036px; margin-inline: auto; }
+}
+@media (max-width: 700px) {
+  #gallery .fleetField, #gallery .fleetField select { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gallery .gItem img { transform: none; transition: none; }
+}
+@media (scripting: none) {
+  #gallery .fleetField, #gallery .gItem svg { display: none; }
+  #gallery [data-only-model] { display: block !important; }
+  #gallery .gItem { pointer-events: none; }
+}
 .faqList { display: grid; gap: .7rem; min-width: 0; }
 .faqList details { border: 1px solid rgba(255,255,255,.11); border-radius: 14px; padding: 1rem 1.1rem; background: rgba(255,255,255,.035); }
 .faqList summary { cursor: pointer; color: #fff; font-weight: 600; }

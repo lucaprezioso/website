@@ -92,8 +92,11 @@ export function renderPaidWedding(source, shell, route, rates) {
     const contents=section(source,id);
     return '<details><summary>'+contents.match(/<h2>([\s\S]*?)<\/h2>/)[1]+'</summary>'+contents.replace(/<h2>[\s\S]*?<\/h2>/,'')+'</details>';
   }).join('');
-  const inside = source.match(/<img\b(?=[^>]*\bsrc="\/media\/wedding-couple-inside-ferrari\.webp")[^>]*>/)[0]
-    .replace('src="/media/wedding-couple-inside-ferrari.webp"', 'src="/media/gallery/wedding-couple-inside-480.webp" srcset="/media/gallery/wedding-couple-inside-480.webp 480w, /media/gallery/wedding-couple-inside-960.webp 960w" sizes="(max-width:680px) 91vw, 420px"');
+  // Reuse the localized alt text and dimensions, with clean versions for the advice panel.
+  const inside = source.match(/<img\b(?=[^>]*\bsrc="\/media\/gallery\/wedding-couple-inside-480\.webp")[^>]*>/)[0]
+    .replaceAll('/media/gallery/wedding-couple-inside-', '/media/unwatermarked/gallery/wedding-couple-inside-')
+    .replace(/srcset="[^"]*"/, 'srcset="/media/unwatermarked/gallery/wedding-couple-inside-480.webp 480w, /media/unwatermarked/gallery/wedding-couple-inside-960.webp 960w"')
+    .replace(/sizes="[^"]*"/, 'sizes="(max-width:680px) 91vw, 420px"');
   const advice='<section class="wd-band wd-advice"><div class="container wd-advice-grid"><figure>'+inside+'<figcaption>'+t.photo+'</figcaption></figure><div><h2>'+t.practical+'</h2><details><summary>'+t.choices+'</summary>'+carAdvice+'</details>'+details+'</div></div></section>';
   // Keep the venue and wet-weather answers from the wedding FAQ. Other answers are
   // already covered by the offer examples, planning details and qualification terms.

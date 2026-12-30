@@ -408,7 +408,21 @@ header .brand .brandIcon{width:48px;height:48px;flex:0 0 48px;object-fit:contain
 header .navInner{padding-top:6px!important;padding-bottom:6px!important}
 @media(max-width:760px){header .brand .brandIcon{width:44px;height:44px;flex-basis:44px}header .navInner{padding-top:4px!important;padding-bottom:4px!important}}
 @media(max-width:360px){header .brand .brandIcon{width:40px;height:40px;flex-basis:40px}}
+@media screen and (min-width: 1200px) {
+  body > header > .container { --lo-wide: clamp(1120px, calc(.88 * var(--lo-header-viewport, 100vw)), 1448px); }
+}
 </style>
+<script>
+/* Match the homepage viewport width before paint, keeping the article's stable gutter. */
+(function () {
+  function syncHeaderWidth() {
+    document.documentElement.style.setProperty('--lo-header-viewport', window.innerWidth + 'px');
+  }
+  syncHeaderWidth();
+  window.addEventListener('resize', syncHeaderWidth);
+  window.addEventListener('pageshow', syncHeaderWidth);
+})();
+</script>
 <script defer src="/assets/lo.photo-context.js?v=20261007a"></script>
 
 
