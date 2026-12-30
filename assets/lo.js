@@ -1090,6 +1090,7 @@ function applyPriorityNav(){
 }
 
 // Shared planning links carry the selected vehicle in the fragment, before any section ID.
+const aboutPaths = new Set(['/ueber-uns', '/en/about-us', '/it/chi-siamo']);
 const fleetPaths = new Set(['/', '/en/', '/it/', '/preise', '/en/pricing', '/it/pricing', '/galerie', '/en/gallery', '/it/galleria', '/ferrari-gutschein-zuerich', '/en/ferrari-gift-voucher-zurich', '/it/buono-regalo-ferrari-zurigo', '/philosophie', '/en/philosophy', '/it/philosophy',
     '/en/experiences', '/en/ferrari-wedding-car-rental-zurich', '/en/ferrari-corporate-event-rental-zurich',
     '/en/ferrari-birthday-rental-zurich', '/it/experiences', '/erlebnisse',
@@ -1125,7 +1126,10 @@ function initPlanningLinks(){
       target = window.LOFleet.route(original, planningModel());
     }
     if (planningModel() === "portofino"){
-      if (regionalFleetPaths.has(url.pathname)){
+      // Carry a real vehicle selection through About, never a model inferred from an article slug.
+      const aboutLink = aboutPaths.has(url.pathname) && !window.LO_IS_ADS_LANDING &&
+        (window.LOFleet || document.documentElement.dataset.regionModel);
+      if (regionalFleetPaths.has(url.pathname) || aboutLink){
         url.searchParams.delete("car");
         if (!/^#(?:458|portofino)(?:$|\/)/.test(url.hash)) {
           url.hash = "portofino" + (url.hash ? "/" + url.hash.slice(1) : "");
