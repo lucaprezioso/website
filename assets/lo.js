@@ -588,7 +588,7 @@ function loRewriteInternalLinks(effectiveLang){
     frame.className = "loMemberMenu";
     frame.title = link.getAttribute("aria-label");
     frame.referrerPolicy = "no-referrer";
-    frame.loading = "lazy";
+    frame.loading = "eager";
     frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-top-navigation-by-user-activation");
     frame.src = origin+"/member-menu?lang="+lang;
     frame.style.cssText = "position:absolute;top:0;left:0;border:0;margin:0;padding:0;display:block;max-width:none;z-index:110;visibility:hidden";

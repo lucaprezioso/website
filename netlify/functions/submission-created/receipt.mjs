@@ -74,12 +74,18 @@ function messageText(v,limit){
 function summary(data,created,key){
   const parsed=selectionFor(data,created,key);
   if(!parsed)return null;
-  const {t,lang,gift,member,amount,p,fee,base,total,selection,option,date,model,advice}=parsed;
+  const {t,lang,gift,member,amount,p,fee,base,selection,option,date,model,advice}=parsed;
+  let total=parsed.total;
   const signed=verifiedDetails(data,created,key);
   // Only the authenticated account service can set role, tier and benefits.
-  const x=signed&&(member?['member','collaborator'].includes(signed.role):!signed.role)?signed:null;
+  const webMember=!member && signed?.role==='web-member' &&
+    Number.isInteger(signed.tier) && !!tiers[signed.tier] &&
+    Number.isInteger(signed.rate) && signed.rate>=0 && signed.rate<=100;
+  const x=signed&&(member?['member','collaborator'].includes(signed.role):!signed.role||webMember)?signed:null;
+  if(!member && x?.membershipPending)total=null;
+  if(webMember && base!=null && fee!=null) total=(base*100-base*x.rate+fee*100)/100;
   const partner=member&&x?.role==='collaborator';
-  const namedMember=member&&x?.role==='member'&&Number.isInteger(x.tier)&&!!tiers[x.tier];
+  const namedMember=webMember||member&&x?.role==='member'&&Number.isInteger(x.tier)&&!!tiers[x.tier];
   const name=readableName(x?.name);
   const first=name.split(/\s+/)[0];
   const phone=clean(x?.phone,40).replace(/\p{Zs}/gu,' ');
@@ -99,8 +105,9 @@ function summary(data,created,key){
   const rows=[];
   const add=(label,value)=>{if(value)rows.push([label,value]);};
   if(partner)add(t('Request type','Anfrageart','Tipo di richiesta'),t('For a client','Für einen Kunden','Per un cliente'));
+  else if(!member && x?.membershipPending)add(t('Loyalty tier','Treuestufe','Livello fedeltà'),open);
   else if(!member||namedMember)add(t('Loyalty tier','Treuestufe','Livello fedeltà'),
-    member?tiers[x.tier]:t('Guest','Gast','Ospite'));
+    namedMember?tiers[x.tier]:t('Guest','Gast','Ospite'));
   if(amount){
     add(t('Model preference','Wunschmodell','Modello preferito'),model);
     add(t('Voucher value','Gutscheinwert','Valore del buono'),base==null?open:money(base));
@@ -131,7 +138,7 @@ function summary(data,created,key){
     add(t('Pickup time (Zurich)','Abholzeit (Zürich)','Orario di ritiro (Zurigo)'),option==='OTHER'?other:option||agree);
     add(t('Pickup & return','Abholung & Rückgabe','Ritiro e riconsegna'),selection==='OTHER'?other:pickups[selection][lang]);
   }
-  const selected=namedMember&&p&&!gift&&Array.isArray(x.benefits)?x.benefits:[];
+  const selected=member&&namedMember&&p&&!gift&&Array.isArray(x.benefits)?x.benefits:[];
   const pending=t('Pending','Noch offen','Da confermare');
   let hours=0;
   for(const item of selected){

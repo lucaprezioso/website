@@ -1,5 +1,6 @@
-// Anonymous rental and voucher intake. The account has its own authenticated
+// Public rental and voucher intake. The account has its own authenticated
 // submitter. Never send Turnstile tokens, server credentials or cookies to Forms.
+import {resolveMembership} from '../lib/enquiry-context.mjs';
 import {configured} from './enquiry-config.mjs';
 import {seal} from './submission-created/form-proof.mjs';
 import {validEnquiry} from './submission-created/receipt.mjs';
@@ -94,12 +95,14 @@ export async function submit(req,context,{env=process.env,transport=fetch}={}) {
   if(!configured(env))return response(503,'unavailable');
   const size=Number(req.headers.get('content-length'));
   if(size>24576 || !/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')||''))return response(400,'invalid');
-  let checked,token;
+  let checked,token,input;
   try{
     const raw=await req.text();
     if(raw.length>24576)return response(413,'invalid');
-    const input=JSON.parse(raw);
-    if(!obj(input)||Object.keys(input).length!==2||!Object.hasOwn(input,'fields')||!Object.hasOwn(input,'token'))return response(400,'invalid');
+    input=JSON.parse(raw);
+    if(!obj(input)||Object.keys(input).some(k=>!['fields','token','membership'].includes(k))||
+       (Object.hasOwn(input,'membership') && input.membership!==null &&
+         (typeof input.membership!=='string'||input.membership.length>180))||!Object.hasOwn(input,'fields')||!Object.hasOwn(input,'token'))return response(400,'invalid');
     token=input.token;
     checked=check(input.fields);
     if(!checked)return response(400,'invalid');
@@ -116,6 +119,17 @@ export async function submit(req,context,{env=process.env,transport=fetch}={}) {
       return response(403,'captcha');
     // Only the allowlisted fields go to this project's existing staff form.
     // Let Forms keep Akismet, routing, submission storage and notifications.
+    const member=resolveMembership(input,env.LO_ENQUIRY_SIGNING_KEY);
+    if (checked.details && member) {
+      Object.assign(checked.details,member);
+      const tier=['Spettatore','Tifoso','Test driver','Pilota','Commendatore'][member.tier];
+      checked.params.set('request_summary',checked.params.get('request_summary')+' · Verified member: '+tier+' · '+member.rate+'%');
+    } else if (checked.details && member===undefined) {
+      // Account service or browser unavailable. Preserve the enquiry without
+      // making a false guest assertion or granting an unverified discount.
+      checked.details.membershipPending=true;
+      checked.params.set('request_summary',checked.params.get('request_summary')+' · Check membership before confirming');
+    }
     const submission=seal(checked.params,env.LO_ENQUIRY_SIGNING_KEY,checked.details);
     const accepted=await transport(env.URL+'/',{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',
       signal:AbortSignal.timeout(7000),...submission});
