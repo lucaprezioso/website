@@ -136,7 +136,7 @@
       ctaRequest: "Request availability",
 
       heroNoteLine1: "Currently available: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Drives are expected to resume in late February or early March 2027. We’ll confirm the handover and delivery fee for your date.",
+      heroNoteLine2: "We’ll confirm the handover and delivery fee for your date.",
 
       locTitle: "Ferrari pickup in Zurich",
       locSub: "A refined handover in the city, then a seamless exit toward the lake and beyond.",
@@ -204,7 +204,7 @@
       ctaRequest: "Verfügbarkeit anfragen",
 
       heroNoteLine1: "Jetzt verfügbar: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Saisonstart voraussichtlich Ende Februar oder Anfang März 2027. Übergabe und Liefergebühr bestätigen wir für deinen Termin.",
+      heroNoteLine2: "Übergabe und Liefergebühr bestätigen wir für deinen Termin.",
 
       locTitle: "Ferrari Abholung in Zürich",
       locSub: "Eine elegante Übergabe in der Stadt, danach nahtlos hinaus Richtung See und Land.",
@@ -272,7 +272,7 @@
       ctaRequest: "Richiedi disponibilità",
 
       heroNoteLine1: "Disponibile ora: <strong>Ferrari 458 Italia</strong>",
-      heroNoteLine2: "Prevediamo di riprendere le uscite tra fine febbraio e inizio marzo 2027. Confermeremo luogo e costo della consegna per la tua data.",
+      heroNoteLine2: "Confermeremo luogo e costo della consegna per la tua data.",
 
       locTitle: "Ritiro Ferrari a Zurigo",
       locSub: "Consegna curata in città, poi uscita fluida verso lago e strade più aperte.",

@@ -56,11 +56,6 @@
   }
   placeEstimate();
   desktop.addEventListener('change', placeEstimate);
-  document.addEventListener('DOMContentLoaded', () => {
-    // The seasonal reminder has its own expiry logic in lo.language-dates.js.
-    const note = document.getElementById('loDriveSeason');
-    if (note) form.querySelector('.vg-help')?.append(' ', note);
-  });
 
   function packageLabel(pack) {
     const duration = pack.id === 'WD' ? tr('Mon–Fri', 'Mo–Fr', 'Lun–ven') :

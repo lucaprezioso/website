@@ -23,7 +23,7 @@
 }
 
 /* The organic offer identifies Home. Paid pages replace it and retain
-   their campaign layouts, including the additional seasonal note. */
+   their campaign layouts. */
 #top.offerIntro .offerProse { display: contents; }
 /* On wide screens the model comparison balances the introduction.
    In single-column layouts the adjoining copy and photos already do that. */
@@ -354,6 +354,14 @@
   text-wrap: balance;
 }
 
+/* Keep the handover text on its own, naturally wrapped line on phones. */
+@media (max-width: 760px) {
+  #quoteForm #carNote {
+    flex: 0 0 100%;
+    text-wrap: wrap;
+  }
+}
+
 /* Keep the input aligned with Rate. Reserve the neighbouring gap for
    the transparent part of the button, without covering either select. */
 @supports selector(:popover-open) {
@@ -453,10 +461,4 @@
   }
   #packagesGrid .pricingTag.pkgCorner { margin-top: 0; }
   #packagesGrid .pricingKm { min-height: calc(2lh + .85rem + 1px); }
-}
-#quoteForm #loDriveSeason {
-  margin: 0;
-  font-size: .875rem;
-  line-height: 1.45;
-  color: var(--champagne, #e7dcc6);
 }

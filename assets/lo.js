@@ -594,7 +594,7 @@ function loRewriteInternalLinks(effectiveLang){
     frame.referrerPolicy = "no-referrer";
     frame.loading = "eager";
     frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-top-navigation-by-user-activation");
-    frame.src = origin+"/member-menu?lang="+lang+"&v=8214";
+    frame.src = origin+"/member-menu?lang="+lang+"&v=8215";
     frame.style.cssText = "position:absolute;top:0;left:0;border:0;margin:0;padding:0;display:block;max-width:none;z-index:110;visibility:hidden";
     tools.style.position = "relative";
     let ready = false, open = false, pending = false, starting = true;
