@@ -50,7 +50,18 @@ def mobile_languages(header, lang, title):
             + ''.join(links.values()) + '</div></div>')
 
 
-def render(text, versions):
+def account_bootstrap():
+    # Keep a single implementation for built pages and local source previews.
+    # Only this fixed, reviewed section runs before deferred assets. It reads
+    # no cookies or storage and never receives an icon code.
+    source = (ROOT/'assets'/'lo.js').read_text(encoding='utf-8')
+    script = once(source, r'// BEGIN ACCOUNT BOOTSTRAP\n(.*?)\n  // END ACCOUNT BOOTSTRAP')[1]
+    if not script.strip().startswith('function initAccountMenu(){') or '</script' in script.lower():
+        raise ValueError('Review the inline account bootstrap')
+    return '<script data-lo-account-start="">(' + script.strip() + ')();</script>'
+
+
+def render(text, versions, bootstrap):
     lang = once(text, r'<html\b[^>]*\slang="([^"]+)"')[1]
     account, newsletter, title = LABELS[lang]
     url = f'{PORTAL}/{lang}/'
@@ -75,6 +86,12 @@ def render(text, versions):
     for marker in (person, signup, languages, 'class="loAccountLink"', 'class="loNewsletterLink"'):
         if text.count(marker) != 1:
             raise ValueError('Unexpected or stale member links')
+    # The complete header is available now, including the natural button size.
+    # Replace an earlier copy as well, so repeated builds remain idempotent.
+    start = once(text, r'</header>(?:<script data-lo-account-start="">.*?</script>)?')
+    text = text[:start.start()] + '</header>' + bootstrap + text[start.end():]
+    if text.count('data-lo-account-start=') != 1:
+        raise ValueError('Duplicate account bootstrap')
     # Refresh these existing cache keys without adding another browser request.
     for name, digest in versions.items():
         asset = once(text, r'assets/' + re.escape(name) + r'(?:\?v=[\w.-]+)?(?=")')
@@ -88,6 +105,7 @@ def main():
     args = parser.parse_args()
     versions = {name: hashlib.sha256((ROOT/'assets'/name).read_bytes()).hexdigest()[:12]
                 for name in ('lo.js', 'car-navigation.css', 'typography.css')}
+    bootstrap = account_bootstrap()
     pending = {}
     count = 0
     for path in sorted(ROOT.rglob('*.html')):
@@ -98,7 +116,7 @@ def main():
         if 'id="hamburger"' not in text and 'class="footerRight"' not in text:
             continue  # Redirect, standalone receipt or error page.
         try:
-            updated = render(text, versions)
+            updated = render(text, versions, bootstrap)
         except (ValueError, KeyError) as error:
             raise SystemExit(f'{rel} — {error}') from error
         count += 1

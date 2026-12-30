@@ -4,9 +4,19 @@ import {createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 export const validKey = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value) && new Set(value).size>=6;
 const mac=(key,kind,body)=>createHmac('sha256',Buffer.from(key,'hex')).update('lo-form-v1/'+kind+'\n'+body).digest('hex');
 const bound=(prefix,f)=>JSON.stringify([prefix,f.email.trim().toLowerCase(),f.language,f.preferred_date,f.receipt_options]);
-export function seal(params,key,details) {
+// Only the authenticated public-form relay derives a repeatable ID. Its
+// server key binds the caller and the exact draft without exposing either
+// in the provider's idempotency keys. All other senders keep random IDs.
+export function noticeId(key,subject,requestId,draft) {
   if(!validKey(key))throw Error('Form signing unavailable');
-  const stamp=String(Date.now()), prefix=stamp+'.'+randomUUID();
+  const hex=mac(key,'public-notice',JSON.stringify([subject,requestId,draft]));
+  // Application-defined UUID (version 8, RFC variant).
+  const variant=(8 | (parseInt(hex[16],16)&3)).toString(16);
+  return [hex.slice(0,8),hex.slice(8,12),'8'+hex.slice(13,16),variant+hex.slice(17,20),hex.slice(20,32)].join('-');
+}
+export function seal(params,key,details,id=randomUUID()) {
+  if(!validKey(key)||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id))throw Error('Form signing unavailable');
+  const stamp=String(Date.now()), prefix=stamp+'.'+id;
   // Keep the core proof compatible with existing senders. Only explicitly
   // selected, authenticated fields may supplement a notice. In particular
   // the private, composite Netlify notes are never a source of email text.

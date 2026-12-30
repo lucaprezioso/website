@@ -576,12 +576,16 @@ function loRewriteInternalLinks(effectiveLang){
 
   // The host-only session and the tier artwork stay in the account origin.
   // The original link always reserves its exact place and works on its own.
+  // Keep this function self-contained. sync-member-links.py places the same
+  // code just after the header so it can run before the deferred site scripts.
+  // BEGIN ACCOUNT BOOTSTRAP
   function initAccountMenu(){
+    "use strict";
     const origin = "https://account.luxuryobsession.ch";
     const lang = document.documentElement.lang;
     const link = document.querySelector("body > header .loAccountTools > a.loAccountLink");
     if(location.origin !== "https://luxuryobsession.ch" || window !== window.top ||
-        !link || !LANGS.includes(lang) || link.href !== origin+"/"+lang+"/") return;
+        !link || !["en","de","it"].includes(lang) || link.href !== origin+"/"+lang+"/") return;
     const tools = link.parentElement;
     if(tools.querySelector("iframe.loMemberMenu")) return;
     const frame = document.createElement("iframe");
@@ -590,11 +594,40 @@ function loRewriteInternalLinks(effectiveLang){
     frame.referrerPolicy = "no-referrer";
     frame.loading = "eager";
     frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-top-navigation-by-user-activation");
-    frame.src = origin+"/member-menu?lang="+lang;
+    frame.src = origin+"/member-menu?lang="+lang+"&v=8214";
     frame.style.cssText = "position:absolute;top:0;left:0;border:0;margin:0;padding:0;display:block;max-width:none;z-index:110;visibility:hidden";
     tools.style.position = "relative";
-    let ready = false, open = false;
+    let ready = false, open = false, pending = false, starting = true;
     const send = data => frame.contentWindow?.postMessage(data,origin);
+    // The neutral placeholder uses the same SVG box as the native link. Its
+    // width also controls the account frame's layout protocol.
+    const icon = link.querySelector("svg");
+    icon.style.color = "transparent";
+    icon.style.borderRadius = "50%";
+    icon.style.boxShadow = "inset 0 0 0 1px rgba(231,220,198,.36)";
+    link.setAttribute("aria-busy","true");
+    function stopWaiting(){
+      starting = false;
+      icon.style.color = icon.style.borderRadius = icon.style.boxShadow = "";
+      link.removeAttribute("aria-busy");
+    }
+    function follow(){
+      if(!pending) return;
+      pending = false;
+      link.click();
+    }
+    // Plain activations wait for the account frame. Modified clicks and
+    // disabled JavaScript retain the original, localized link.
+    link.addEventListener("click",event=>{
+      if(!starting || !event.isTrusted || event.defaultPrevented || event.button!==0 ||
+          event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      pending = true;
+    });
+    const fallback = setTimeout(()=>{
+      stopWaiting();
+      follow();
+    },3500);
 
     function layout(){
       const rect = link.getBoundingClientRect();
@@ -615,11 +648,11 @@ function loRewriteInternalLinks(effectiveLang){
         clipPath:open ? "polygon("+left+"px 0,"+(left+size)+"px 0,"+(left+size)+"px "+rect.height+"px,"+
           left+"px "+rect.height+"px,"+left+"px "+top+"px,100% "+top+"px,100% 100%,0 100%,0 "+top+"px,"+left+"px "+top+"px)" : "none"
       });
-      if(ready) send({loMenu:"layout",size,icon:Math.round(link.querySelector("svg").getBoundingClientRect().width),left,top,open});
+      if(ready) send({loMenu:"layout",size,icon:Math.round(icon.getBoundingClientRect().width),left,top,open});
     }
     function close(focus = false){
-      if(!open) return;
-      open = false;
+      if(!open && !pending) return;
+      pending = open = false;
       send({loMenu:"close",focus});
       layout();
     }
@@ -627,6 +660,8 @@ function loRewriteInternalLinks(effectiveLang){
       if(event.origin!==origin || !frame.contentWindow || event.source!==frame.contentWindow) return;
       const state = event.data?.loMenu;
       if(state==="ready"){
+        clearTimeout(fallback);
+        stopWaiting();
         ready = true;
         open = false;
         layout();
@@ -635,13 +670,20 @@ function loRewriteInternalLinks(effectiveLang){
         link.style.opacity = "0";
         link.tabIndex = -1;
         link.setAttribute("aria-hidden","true");
+        if(pending && event.data.activate===true) send({loMenu:"activate"});
+        else follow();
+      } else if(ready && state==="waiting" && !open && navigator.userActivation?.isActive && document.activeElement===frame){
+        pending = true;
+      } else if(ready && state==="fallback"){
+        follow();
       } else if(ready && state==="open"){
+        pending = false;
         for(const picker of tools.closest("header").querySelectorAll('.carToggle[aria-expanded="true"], #langToggle[aria-expanded="true"], #hamburger[aria-expanded="true"]')) picker.click();
         open = true;
         layout();
       } else if(state==="close") close();
     });
-    const dismiss = event => { if(event.target!==frame) close(); };
+    const dismiss = event => { if(event.target!==frame && !link.contains(event.target)) close(); };
     for(const type of ["pointerdown","focusin","click"]) document.addEventListener(type,dismiss,true);
     document.addEventListener("keydown",event=>{ if(event.key==="Escape") close(true); });
     window.addEventListener("pagehide",()=>close());
@@ -656,6 +698,7 @@ function loRewriteInternalLinks(effectiveLang){
     }
     window.addEventListener("resize",layout,{passive:true});
   }
+  // END ACCOUNT BOOTSTRAP
 
   function initFooterYear(){
     const yearEl = document.getElementById("year");
