@@ -675,3 +675,49 @@ button.lbNav:is(:hover,:focus-visible) {background:rgba(10,10,15,.93);border-col
   color:white;
   filter:drop-shadow(0 0 2px black);
 }
+
+/* Keep the public legal links together above the two independent choices.
+   The unenhanced footer also works before the consent control is available. */
+body > footer .footerRight:has(> a.loNewsletterLink) {
+  width:100%;
+  min-width:0;
+  gap:0 !important;
+}
+body > footer .footerRight:has(> a.loNewsletterLink) > .loConsentManage {
+  flex:0 1 auto;
+}
+body > footer .footerRight:has(> a.loNewsletterLink) > .footerLegal {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:inherit;
+  flex:0 0 100%;
+  min-width:0;
+}
+body > footer .footerRight:not(:has(> .footerLegal)) > a.loNewsletterLink {
+  flex:0 0 100%;
+  justify-content:inherit;
+}
+body > footer .footerRight > a.loNewsletterLink::before { content:none }
+@media (min-width:68.751em) {
+  body > footer .footerRight:has(> a.loNewsletterLink),
+  body > footer .footerRight:has(> a.loNewsletterLink) > .footerLegal {
+    column-gap:1rem !important;
+  }
+  body > footer .footerRight:has(> a.loNewsletterLink) :is(a,button) {
+    display:inline-flex;
+    align-items:center;
+    min-height:36px;
+    min-width:0;
+    max-width:100%;
+    font-size:.78rem;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  body > footer .footerRight > a.loNewsletterLink { color:#e6d7ba !important }
+  body > footer .footerRight > a.loNewsletterLink:is(:hover,:focus-visible) {
+    color:white !important;
+    text-decoration:underline !important;
+    text-underline-offset:.2em;
+  }
+}

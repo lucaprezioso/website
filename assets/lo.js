@@ -543,6 +543,37 @@ function loRewriteInternalLinks(effectiveLang){
     });
   }
 
+  // A local server may serve source HTML before scripts/sync-member-links.py runs.
+  // Built pages already have these links, including when scripting is disabled.
+  function ensureMemberLinks(){
+    const header = document.querySelector("body > header:not([data-lo-members])");
+    if(!header) return;
+    const lang = document.documentElement.lang;
+    const burger = header.querySelector(".navRight > button#hamburger");
+    const footer = document.querySelector("body > footer .footerRight");
+    if(!LANGS.includes(lang) || !burger || !footer || !header.querySelector("#mobileMenu") ||
+       header.querySelector(".loAccountLink") || footer.querySelector(".loNewsletterLink")) return;
+
+    const [account, newsletter] = {
+      de: ["Mein Konto", "Newsletter abonnieren"],
+      en: ["My account", "Subscribe to the newsletter"],
+      it: ["Il mio account", "Iscriviti alla newsletter"]
+    }[lang];
+    const url = "https://account.luxuryobsession.ch/" + lang + "/";
+    const safe = 'rel="nofollow noreferrer" referrerpolicy="no-referrer"';
+    const tools = document.createElement("div");
+    tools.className = "loAccountTools";
+    tools.innerHTML = `<a class="loAccountLink" href="${url}" aria-label="${account}" title="${account}" ${safe}>` +
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+      '<circle cx="12" cy="7.5" r="4"></circle><path d="M4 20.5c.35-8.7 15.65-8.7 16 0"></path></svg></a>';
+    burger.before(tools);
+    tools.append(burger);
+    footer.insertAdjacentHTML("beforeend",
+      `<a class="loNewsletterLink" href="${url}?newsletter=1" title="${newsletter}" ${safe}>Newsletter</a>`);
+    header.setAttribute("data-lo-members", "");
+  }
+
   function initFooterYear(){
     const yearEl = document.getElementById("year");
     if(!yearEl) return;
@@ -575,6 +606,38 @@ function initFooterLegalLinks(lang){
   };
 
   const items = itemsByLang[effectiveLang] || itemsByLang.de;
+
+  const newsletter = footerRight.querySelector("a.loNewsletterLink");
+  if(newsletter){
+    // Keep the real localized link and the consent button's original listeners.
+    // The consent script may append its button before or after this script.
+    let legal = footerRight.querySelector(".footerLegal");
+    if(!legal){
+      legal = document.createElement("span");
+      legal.className = "footerLegal";
+      footerRight.prepend(legal);
+      if(!consentManage){
+        const pending = new MutationObserver(() => {
+          const button = footerRight.querySelector(".loConsentManage");
+          if(!button) return;
+          pending.disconnect();
+          footerRight.insertBefore(button, newsletter);
+        });
+        pending.observe(footerRight, {childList:true});
+      }
+    }
+    for(const item of items){
+      const a = footerRight.querySelector("#" + item.id) || document.createElement("a");
+      a.id = item.id;
+      a.textContent = item.text;
+      a.href = item.href;
+      if(a.parentElement !== legal) legal.appendChild(a);
+    }
+    if(consentManage && consentManage.nextElementSibling !== newsletter){
+      footerRight.insertBefore(consentManage, newsletter);
+    }
+    return;
+  }
 
   footerRight.innerHTML = "";
   items.forEach((it, idx) => {
@@ -1360,7 +1423,7 @@ function initSharedUI
 (lang){
     const effectiveLang = lang || getLang();
 
-
+    ensureMemberLinks();
     try{ loRewriteInternalLinks(effectiveLang); } catch(_e) {}
     try{ simplifyPrimaryNav(effectiveLang); } catch(_e) {}
 

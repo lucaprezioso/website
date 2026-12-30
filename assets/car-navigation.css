@@ -272,3 +272,69 @@ footer :is(.footerNapItem,.footerNap a,.footerRight a) { white-space:normal !imp
 @container lo-header (max-width:344px) {
   header .navInner .navRight { gap:2px !important }
 }
+
+/* Keep the account link and menu as two independent targets. lo.js measures
+   a copy of this row without IDs before choosing the desktop layout. */
+header[data-lo-members] .loAccountTools {
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  gap:.45rem;
+}
+header[data-lo-members] .loAccountLink {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  flex:none;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  color:#e7dcc6;
+  text-decoration:none;
+  touch-action:manipulation;
+}
+header[data-lo-members] .loAccountLink svg { display:block; pointer-events:none }
+header[data-lo-members] .loAccountLink:hover { color:#fff9eb; background:rgba(231,220,198,.08) }
+header[data-lo-members] .loAccountLink:focus-visible {
+  outline:2px solid #e8d8ba;
+  outline-offset:-2px;
+}
+header[data-lo-members] .loMenuLanguages {
+  margin-top:.5rem;
+  padding-top:.8rem;
+  border-top:1px solid rgba(231,220,198,.18);
+}
+header[data-lo-members] .mobileLangList .mobileLangBtn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  box-sizing:border-box;
+}
+@media (max-width:1120px) {
+  header[data-lo-members] .loAccountTools { gap:.65rem }
+  header[data-lo-members] .loAccountLink { width:44px; height:44px }
+}
+@media (max-width:760px) {
+  /* Each language remains available inside the compact navigation. */
+  header[data-lo-members] .navRight .langSelect { display:none !important }
+  header[data-lo-members] .loAccountTools { gap:4px }
+  header[data-lo-members] .loAccountLink svg { width:22px; height:22px }
+}
+@media (max-width:520px) {
+  header[data-lo-members] .loAccountLink { width:34px; height:34px }
+}
+@container lo-header (max-width:344px) {
+  header[data-lo-members] .loAccountTools { gap:2px }
+}
+
+/* Before enhancement, longer static menus occupy more space than the four
+   desktop destinations. Keep the native menu until the whole row fits. */
+@media (min-width:1121px) {
+  @container lo-header (max-width:87rem) {
+    header[data-lo-members]:not([data-burger]) .navRight:has(.carSelect) .navLinks:has(a:nth-child(5)) { display:none !important }
+    header[data-lo-members]:not([data-burger]) .navRight:has(.carSelect):has(.navLinks a:nth-child(5)) #hamburger { display:inline-flex !important }
+    header[data-lo-members]:not([data-burger]) .navInner:has(.carSelect):has(.navLinks a:nth-child(5)) + #mobileMenu:popover-open { display:block !important }
+  }
+}
