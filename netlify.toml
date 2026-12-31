@@ -1,5 +1,5 @@
 [build]
-  command = "python3 scripts/build-model-prices.py && python3 scripts/build-reviews.py && python3 scripts/sync-typography.py && python3 scripts/check-campaign-template.py && python3 scripts/check-journal-routes.py && python3 scripts/build-external-links.py && python3 scripts/sync-member-links.py"
+  command = "python3 scripts/build-model-prices.py && python3 scripts/build-reviews.py && python3 scripts/sync-typography.py && python3 scripts/check-campaign-template.py && python3 scripts/check-journal-routes.py && python3 scripts/build-external-links.py && python3 scripts/sync-member-links.py && python3 scripts/check-sitemap.py"
 
 [functions]
   directory = "netlify/functions"

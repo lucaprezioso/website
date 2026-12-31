@@ -163,11 +163,12 @@ def uster_table(model):
                  " / ".join(map(francs, limited)) or "—", " / ".join(map(francs, unlimited)) or "—"]
         rows.append("<tr>" + "".join(f"<td>{escape(value)}</td>" for value in cells) + "</tr>")
     return (f'<table class="seoTable" tabindex="0" data-region-panel="{model}" aria-label="Tarife {MODELS[model]}">'
+            f'<caption>{escape(MODELS[model])} ab Nänikon</caption>'
             '<thead><tr><th>Dauer</th><th>Km</th><th>Preis mit km-Limit</th><th>Preis unbegrenzt</th></tr></thead>'
             '<tbody>' + "".join(rows) + '</tbody></table>')
 uster = ROOT / "pages/de/ferrari-mieten-uster.html"
 result, count = re.subn(r"(<!-- uster-tariffs:start -->).*?(<!-- uster-tariffs:end -->)",
-                        lambda m: m[1] + "".join(uster_table(model) for model in MODELS) + m[2],
+                        lambda m: m[1] + " ".join(uster_table(model) for model in MODELS) + m[2],
                         uster.read_text(), flags=re.S)
 if count != 1:
     raise ValueError("Missing Uster price table")
@@ -425,7 +426,14 @@ for region, (package_id, fee, places) in regional_examples.items():
                 seen_models.add(model)
                 rates = by_model[model]
                 difference = int(rates["P12_L"]["km"]) - int(rates["P6_L"]["km"])
-                return match["opening"] + str(difference) + "</span>"
+                # Each model's alternative must also make sense in unstyled HTML.
+                name = MODELS[model]
+                sentence = {
+                    "de": f"Beim {name} sind im 12-Stunden-Paket {difference} km mehr enthalten als im 6-Stunden-Paket.",
+                    "en": f"For the {name}, the 12-hour package includes {difference} km more than the six-hour package.",
+                    "it": f"Per la {name}, il pacchetto da 12 ore include {difference} km in più rispetto a quello da 6 ore.",
+                }[lang]
+                return match["opening"] + escape(sentence) + "</span>"
             pattern = (r'(?P<opening><span\b(?=[^>]*\bdata-region-panel="(?P<model>[^"]+)")'
                        r'(?=[^>]*\bdata-mileage-upgrade\b)[^>]*>)[^<]*</span>')
             source = re.sub(pattern, upgrade_mileage, source)
@@ -521,8 +529,8 @@ for path in ROOT.rglob("*.html"):
 
 intro_templates = {
     "de": "Zwölf Stunden im {car} kosten ab CHF {p12} mit {km12} km, 24 Stunden ab CHF {p24} mit {km24} km und 48 Stunden ab CHF {p48} mit {km48} km.",
-    "en": "Rent the {car} for three hours from CHF {p3} with {km3}. Twelve-hour packages start at CHF {p12} with {km12} km, 24 hours at CHF {p24} with {km24} km and 48 hours at CHF {p48} with {km48} km.",
-    "it": "Puoi noleggiare la {car} per tre ore da CHF {p3} con {km3}. Per 12 ore i prezzi partono da CHF {p12} con {km12} km, per 24 ore da CHF {p24} con {km24} km e per 48 ore da CHF {p48} con {km48} km.",
+    "en": "Twelve hours in the {car} start at CHF {p12} with {km12} km, 24 hours at CHF {p24} with {km24} km and 48 hours at CHF {p48} with {km48} km.",
+    "it": "Per la {car}, il prezzo per 12 ore parte da CHF {p12} con {km12} km, per 24 ore da CHF {p24} con {km24} km e per 48 ore da CHF {p48} con {km48} km.",
 }
 italia_paths = {"de":"/ferrari-mieten-zuerich", "en":"/en/ferrari-rental-zurich", "it":"/it/noleggio-ferrari-zurigo"}
 descriptions = {
@@ -531,10 +539,49 @@ descriptions = {
     "it": "Tariffe della Ferrari 458 Italia (da CHF {italia}) e della Ferrari Portofino (da CHF {portofino}): da 3 ore a una settimana, con chilometri, cauzione e costi di consegna."
 }
 comparison = {
-    "de": "Für drei Stunden mietest du den {portofino} ab CHF {pf_price} mit {pf_km} und den {italia} ab CHF {it_price} mit {it_km}.",
-    "en": "For three hours, the {portofino} starts at CHF {pf_price} with {pf_km}, and the {italia} at CHF {it_price} with {it_km}.",
-    "it": "Per tre ore, la {portofino} parte da CHF {pf_price} con {pf_km} e la {italia} da CHF {it_price} con {it_km}.",
+    "de": "Drei Stunden ab Nänikon kosten im {portofino} CHF {pf_price} mit {pf_km} und im {italia} CHF {it_price} mit {it_km}.",
+    "en": "For three hours from Nänikon, the {portofino} costs CHF {pf_price} with {pf_km} and the {italia} CHF {it_price} with {it_km}.",
+    "it": "Per tre ore da Nänikon, la {portofino} costa CHF {pf_price} con {pf_km} e la {italia} CHF {it_price} con {it_km}.",
 }
+
+# The active model controls the EN/IT answers just as it does the summary.
+# Generate both from the same public catalogue and leave the German comparison intact.
+def pricing_answers(lang, model):
+    name = MODELS[model]
+    packages = by_model[model]
+
+    def distance(key):
+        km = packages[key]["km"]
+        if km == "Unlimited":
+            return "unlimited kilometres" if lang == "en" else "chilometri illimitati"
+        return km + " km"
+
+    def rate(key):
+        price = format(packages[key]["price"], ",").replace(",", "," if lang == "en" else "’")
+        with_km = "with" if lang == "en" else "con"
+        return f"CHF {price} {with_km} {distance(key)}"
+
+    if lang == "en":
+        return [
+            f"A 12-hour rental of the {name} starts at {rate('P12_L')}. "
+            f"For 24 hours, choose between {rate('P24_L200')}, {rate('P24_L500')} or {rate('P24_U')}.",
+            f"The 48-hour Weekend Escape in the {name} costs {rate('WE_500')} or {rate('WE_800')}. "
+            "We agree the exact pickup and return times when confirming your booking.",
+            f"The 3-hour Brief Escape in the {name} includes {distance('P3_U')}. "
+            "Unlimited mileage is available for 6, 12 and 24 hours. The mileage allowance covers the entire rental period. "
+            "For packages with a mileage limit, additional kilometres cost CHF 5 each.",
+        ]
+    return [
+        f"Il noleggio della {name} per 12 ore parte da {rate('P12_L')}. "
+        f"Per 24 ore puoi scegliere tra {rate('P24_L200')}, {rate('P24_L500')} oppure {rate('P24_U')}.",
+        f"Il pacchetto Weekend Escape di 48 ore con la {name} costa {rate('WE_500')} oppure {rate('WE_800')}. "
+        "Gli orari esatti di ritiro e restituzione vengono concordati alla conferma della prenotazione.",
+        f"Il pacchetto Breve Fuga di 3 ore con la {name} include {distance('P3_U')}. "
+        "Per 6, 12 e 24 ore sono disponibili pacchetti con chilometri illimitati. "
+        "I chilometri inclusi si riferiscono all’intera durata del noleggio. "
+        "Nei pacchetti con un limite di chilometri, ogni chilometro aggiuntivo costa CHF 5.",
+    ]
+
 for lang, model_file, pricing_file, *_ in pages:
     path = ROOT / (pricing_file + ".html")
     rows = []
@@ -546,8 +593,8 @@ for lang, model_file, pricing_file, *_ in pages:
             p = min((r for r in rates if r["duration"] == f"{hours}h"), key=lambda r:r["price"])
             fields[f"p{hours}"] = format(p["price"], ",").replace(",", "," if lang == "en" else "’")
             fields[f"km{hours}"] = p["km"]
-        fields["km3"] = ({"de":"unbegrenzten Kilometern","en":"unlimited kilometres","it":"chilometri illimitati"}[lang]
-                         if fields["km3"] == "Unlimited" else fields["km3"] + " km")
+        fields["km3"] = ({"de":"unbegrenzten Kilometern","en":"unlimited km","it":"km illimitati"}[lang]
+                         if fields["km3"] == "Unlimited" else fields["km3"] + " km")
         key, prefix = ("portofino", "pf") if model == "portofino" else ("italia", "it")
         entry_fields.update({key: fields["car"], prefix + "_price": fields["p3"], prefix + "_km": fields["km3"]})
         rows.append(f'<p data-only-model="{model}">{intro_templates[lang].format(**fields)}</p>')
@@ -555,8 +602,9 @@ for lang, model_file, pricing_file, *_ in pages:
                             lambda m:m[1]+"".join(rows)+m[2], path.read_text(), flags=re.S)
     if count != 1:
         raise ValueError(f"Missing price introduction in {path}")
+    lead = comparison[lang].format(**entry_fields)
     source, count = re.subn(r"(<!-- entry-comparison:start -->).*?(<!-- entry-comparison:end -->)",
-                            lambda m:m[1] + comparison[lang].format(**entry_fields) + m[2], source, flags=re.S)
+                            lambda m:m[1] + lead + m[2], source, flags=re.S)
     if count != 1:
         raise ValueError(f"Missing entry comparison in {path}")
     description = escape(descriptions[lang].format(italia=bounds["458"][0], portofino=bounds["portofino"][0]), quote=True)
@@ -569,7 +617,26 @@ for lang, model_file, pricing_file, *_ in pages:
             return f'<option value="{model}">{MODELS[model]}</option>'
         return re.sub(r'<option value="(458|portofino)">[^<]*</option>', option, match[0])
     source = re.sub(r'<select id="rateModel"[^>]*>.*?</select>', selector, source, flags=re.S)
+    if lang in ("en", "it"):
+        answers = {model: pricing_answers(lang, model) for model in MODELS}
+        for index in range(3):
+            content = " ".join(f'<span data-only-model="{model}">{escape(items[index])}</span>'
+                               for model, items in answers.items())
+            source, count = re.subn(
+                fr'(<p class="pricingFaqAnswer" id="pricingFaqA{index + 1}">).*?(</p>)',
+                lambda m:m[1] + content + m[2], source, flags=re.S)
+            if count != 1:
+                raise ValueError(f"Missing or duplicate FAQ answer {index + 1} in {path}")
     path.write_text(source)
+
+    # Direct visits replace this introduction with the two cards. Internal
+    # visits and clients without scripts keep the same comparison as text.
+    gift = ROOT / vouchers[lang]
+    source, count = re.subn(r"(<!-- voucher-comparison:start -->).*?(<!-- voucher-comparison:end -->)",
+                            lambda m:m[1] + lead + m[2], gift.read_text(), flags=re.S)
+    if count != 1:
+        raise ValueError(f"Missing or duplicate voucher comparison in {gift}")
+    gift.write_text(source)
 
 # The German FAQ has one canonical URL. Keep the visible answers and structured
 # data identical for both vehicle selections, including the no-JavaScript view.

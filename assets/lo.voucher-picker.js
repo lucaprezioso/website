@@ -6,7 +6,7 @@
   if (root.dataset.fleetPage !== 'gift' || window.LO_IS_ADS_LANDING) return;
   const words = {
     de: {
-      show: 'Modelldetails', close: 'Schliessen', hours: 'Stunden', unlimited: 'unbegrenzte km',
+      show: 'Modelldetails', close: 'Schliessen', unlimited: 'Ohne km-Limit',
       amount: 'Du kannst auch einen Gutschein über einen Wunschbetrag verschenken.',
       models: {
         '458': ['Mittelmotor-Coupé', 'Für jemanden, der den Klang des frei saugenden V8 direkt hinter den Sitzen erleben möchte.'],
@@ -14,7 +14,7 @@
       }
     },
     en: {
-      show: 'Model details', close: 'Close details', hours: 'hours', unlimited: 'unlimited km',
+      show: 'Model details', close: 'Close details', unlimited: 'Unlimited km',
       amount: 'You can also give a voucher for a custom amount.',
       models: {
         '458': ['Mid-engine supercar', 'For someone who would love to hear a naturally aspirated V8 just behind their seat.'],
@@ -22,7 +22,7 @@
       }
     },
     it: {
-      show: 'Dettagli del modello', close: 'Chiudi dettagli', hours: 'ore', unlimited: 'km illimitati',
+      show: 'Dettagli del modello', close: 'Chiudi dettagli', unlimited: 'Km illimitati',
       amount: 'Puoi anche regalare un buono di un importo a scelta.',
       models: {
         '458': ['V8 centrale aspirato', 'Per chi sogna di sentire il suono di un V8 aspirato proprio dietro le spalle.'],
@@ -141,9 +141,9 @@
     detail.id = 'vg-car-details';
     detail.hidden = true;
     const copy = create('p','vg-car-description');
-    const priceLine = create('p','vg-car-package');
+    const typeLine = create('p','vg-car-package');
     const amount = create('p','vg-car-amount',words.amount);
-    detail.append(copy,priceLine,amount);
+    detail.append(typeLine,copy,amount);
 
     const choice = new Map();
     for (const item of native.options) {
@@ -167,7 +167,7 @@
       shot.append(img,mark);
       const body = create('span','vg-car-summary');
       const name = create('span','vg-car-name',item.text);
-      const kind = create('span','vg-car-kind',words.models[model][0]);
+      const kind = create('span','vg-car-kind');
       const rate = create('span','vg-car-rate');
       body.append(name,kind,rate);
       frame.append(shot,body);
@@ -176,7 +176,7 @@
         if (radio.checked && window.LOFleet.current() !== model) window.LOFleet.selectModel(model);
       });
       cards.append(card);
-      choice.set(model,{radio,rate,card});
+      choice.set(model,{radio,kind,rate});
     }
     group.append(legend,cards);
     section.append(row,group,detail);
@@ -185,21 +185,21 @@
       const active = window.LOFleet.current();
       for (const [model, entry] of choice) {
         const packages = window.LOVehicleRates?.[model] || [];
-        const rate = packages.reduce((lowest,current) => current.price < (lowest?.price ?? Infinity) ? current : lowest, null);
+        const rate = packages.filter(p => p.duration === '3h')
+          .reduce((lowest,current) => current.price < (lowest?.price ?? Infinity) ? current : lowest, null);
         entry.radio.checked = model === active;
         entry.rate.hidden = !rate;
         if (rate) {
           const shortDuration = rate.duration.replace(/^(\d+)h$/, '$1 h');
-          entry.rate.replaceChildren(document.createTextNode(shortDuration + ' · '),create('strong','vg-car-money','CHF '+rate.price));
+          const km = rate.km === 'Unlimited' ? words.unlimited : rate.km + ' km';
+          entry.kind.textContent = shortDuration + ' · ' + km;
+          entry.rate.replaceChildren(create('strong','vg-car-money','CHF '+rate.price));
+        } else {
+          entry.kind.textContent = words.models[model][0];
         }
         if (model !== active) continue;
+        typeLine.textContent = words.models[model][0];
         copy.textContent = words.models[model][1];
-        if (rate) {
-          const duration = rate.duration.endsWith('h') ? rate.duration.slice(0,-1) + ' ' + words.hours : rate.duration;
-          const km = rate.km === 'Unlimited' ? words.unlimited : rate.km + ' km';
-          priceLine.textContent = [duration,km,'CHF '+rate.price].join(' · ');
-        }
-        priceLine.hidden = !rate;
       }
     }
     function setOpen(open) {
