@@ -177,16 +177,167 @@ class Page(HTMLParser):
             self.parts.append(data)
 
 
+
+# Publication history is independent of sitemap maintenance. Use the original
+# article release, even if a different landing page previously used that URL.
+MODEL_PREFIX = {'de': '', 'en': '/en', 'it': '/it'}
+PORTOFINO = {prefix + '/ferrari-portofino' for prefix in MODEL_PREFIX.values()}
+ITALIA = {prefix + '/ferrari-458-italia' for prefix in MODEL_PREFIX.values()}
+COMPARISONS = {f'/{lang}/ferrari-portofino-vs-{model}': prefix + '/ferrari-portofino'
+               for lang, prefix in MODEL_PREFIX.items() for model in ('roma', 'california-t')}
+FIRST_RELEASE = {
+    '/autostrecken-schweiz-ferrari-zuerich': '2026-06-04',
+    '/ferrari-mieten-zuerich-preise-anforderungen-ablauf': '2026-06-04',
+    **dict.fromkeys(ITALIA | GUIDES.keys(), '2026-09-29'),
+    **dict.fromkeys(PORTOFINO, '2026-12-01'),
+}
+JOURNALS = {'/journal', '/en/journal', '/it/blog'}
+DIRECTORIES = {'/standorte', '/en/locations', '/it/locations'}
+USTER = {'/ferrari-mieten-uster', '/en/ferrari-rental-naenikon', '/it/noleggio-ferrari-uster'}
+COUNTRY = {'/ferrari-mieten-schweiz': 'Schweiz', '/en/ferrari-rental-switzerland': 'Switzerland',
+           '/it/noleggio-ferrari-svizzera': 'Svizzera'}
+BUSINESS = DOMAIN + '/#business'
+
+
+class EditorialMarkup(HTMLParser):
+    """Cross-check structured data against original, localized HTML."""
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.cards = []
+        self.notes = {}
+        self.times = {}
+        self.when = self.previous = None
+        self.main = self.heading = False
+        self.note = self.card = None
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'main':
+            self.main = True
+        if not self.main:
+            return
+        if tag == 'a':
+            self.links.append(a.get('href'))
+            if 'blogCard' in a.get('class', '').split():
+                self.card = {'url': DOMAIN + a['href'], 'title': '', 'label': a.get('aria-label')}
+        if tag == 'time':
+            self.when = a.get('datetime')
+            self.times[self.when] = [self.previous, '']
+        if self.card and tag == 'h2':
+            self.heading = True
+        if self.card and tag == 'img':
+            self.card['alt'] = a.get('alt')
+        if tag == 'span' and a.get('id') in ('andermattNote', 'davosNote'):
+            self.note = a['id'][:-4].capitalize()
+            self.notes[self.note] = ''
+
+    def handle_data(self, value):
+        if self.when:
+            self.times[self.when][1] += value
+        if value.strip():
+            self.previous = value.strip()
+        if self.card and self.heading:
+            self.card['title'] += value
+        if self.note:
+            self.notes[self.note] += value
+
+    def handle_endtag(self, tag):
+        if tag == 'time':
+            self.when = None
+        if tag == 'a' and self.card:
+            self.cards.append(self.card)
+            self.card = None
+        if tag == 'h2':
+            self.heading = False
+        if tag == 'span':
+            self.note = None
+        if tag == 'main':
+            self.main = False
+
+
+def check_editorial(page, url, stamp, source):
+    path = url[len(DOMAIN):]
+    services = [n for n in page.items if n.get('@type') == 'Service']
+    for service in services:
+        if service.get('provider', {}).get('@id') != BUSINESS:
+            raise ValueError(f'Incorrect Service provider on {url}')
+    if path in USTER or path in COUNTRY:
+        expected = ([{'@type': 'City', 'name': 'Uster'}, {'@type': 'Place', 'name': 'Nänikon'}]
+                    if path in USTER else {'@type': 'Country', 'name': COUNTRY[path]})
+        if len(services) != 1 or services[0].get('areaServed') != expected:
+            raise ValueError(f'Check service area on {url}')
+
+    articles = [n for n in page.items if n.get('@type') in ('Article', 'BlogPosting')]
+    if path in FIRST_RELEASE and len(articles) != 1:
+        raise ValueError(f'Missing article on {url}')
+    for article in articles:
+        publisher = article.get('publisher', {})
+        if publisher.get('@id') != BUSINESS and publisher.get('name') != 'Luxury Obsession':
+            raise ValueError(f'Check publisher on {url}')
+        published, changed = article.get('datePublished'), article.get('dateModified')
+        try:
+            valid = (date.fromisoformat(published).isoformat() == published
+                     and date.fromisoformat(changed).isoformat() == changed
+                     and published <= changed <= stamp
+                     and FIRST_RELEASE.get(path, published) == published)
+        except (TypeError, ValueError):
+            valid = False
+        if not valid:
+            raise ValueError(f'Check article dates on {url}: {published}, {changed}, lastmod {stamp}')
+
+    if path not in JOURNALS | DIRECTORIES | ITALIA | PORTOFINO | COMPARISONS.keys():
+        return
+    markup = EditorialMarkup(source)
+    if path in COMPARISONS and markup.links.count(COMPARISONS[path]) != 1:
+        raise ValueError(f'Check localized Portofino guide link on {url}')
+    if path in ITALIA | PORTOFINO:
+        article = articles[0]
+        day = date.fromisoformat(article['datePublished'])
+        label = {'de': 'Veröffentlicht', 'en': 'Published', 'it': 'Pubblicato'}[page.lang]
+        prefix, text = markup.times.get(article['datePublished'], (None, ''))
+        if prefix != label or text.strip() not in spellings(day, page.lang, False):
+            raise ValueError(f'Check displayed publication date on {url}')
+        if path in PORTOFINO:
+            pdfs = [link for link in markup.links if link and
+                    link.startswith('https://cdn.ferrari.com/') and link.endswith('.pdf')]
+            if (len(set(pdfs)) != 2 or article.get('citation') != pdfs
+                    or article.get('about', {}).get('@id') != DOMAIN + '/#portofino'
+                    or any(article.get(k, {}).get('@id') != BUSINESS for k in ('author', 'publisher'))):
+                raise ValueError(f'Check model attribution or technical sources on {url}')
+    if path in JOURNALS | DIRECTORIES:
+        lists = [n for n in page.items if n.get('@type') == 'ItemList']
+        if len(lists) != 1:
+            raise ValueError(f'Expected a single ItemList on {url}')
+        items = lists[0]['itemListElement']
+        if path in DIRECTORIES:
+            for city in ('Davos', 'Andermatt'):
+                names = [i['name'] for i in items if i['url'].endswith('-' + city.lower())]
+                if not markup.notes.get(city) or names != [city + ' ' + markup.notes[city].strip()]:
+                    raise ValueError(f'Check {city} pickup note on {url}')
+        else:
+            if not markup.cards or len(items) != len(markup.cards):
+                raise ValueError(f'Journal card count mismatch on {url}')
+            for pos, (item, card) in enumerate(zip(items, markup.cards), 1):
+                if (item['position'] != pos or item['url'] != card['url'] or card.get('alt') is None
+                        or item['name'] != card['title'].strip() or card['label'] != item['name']):
+                    raise ValueError(f'Check Journal card {pos} on {url}')
+
+
 def fingerprint(path, url, stamp):
     source = (ROOT / path).resolve()
     if ROOT not in source.parents or source.suffix != '.html' or not source.is_file():
         raise ValueError(f'Check sitemap destination for {url}')
     page = Page()
-    page.feed(source.read_text(encoding='utf-8'))
+    html = source.read_text(encoding='utf-8')
+    page.feed(html)
     page.close()
     if page.canonical != [url] or not page.main:
         raise ValueError(f'Check canonical or main content for {url} in {path}')
     check_updates(page, url, stamp)
+    check_editorial(page, url, stamp, html)
     copy = ' '.join(' '.join(page.parts).split())
     return hashlib.sha256(copy.encode('utf-8')).hexdigest()
 
