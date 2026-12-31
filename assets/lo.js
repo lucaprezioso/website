@@ -594,7 +594,7 @@ function loRewriteInternalLinks(effectiveLang){
     frame.referrerPolicy = "no-referrer";
     frame.loading = "eager";
     frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-top-navigation-by-user-activation");
-    frame.src = origin+"/member-menu?lang="+lang+"&v=8215";
+    frame.src = origin+"/member-menu?lang="+lang+"&v=8223";
     frame.style.cssText = "position:absolute;top:0;left:0;border:0;margin:0;padding:0;display:block;max-width:none;z-index:110;visibility:hidden";
     tools.style.position = "relative";
     let ready = false, open = false, pending = false, starting = true;
@@ -648,7 +648,16 @@ function loRewriteInternalLinks(effectiveLang){
         clipPath:open ? "polygon("+left+"px 0,"+(left+size)+"px 0,"+(left+size)+"px "+rect.height+"px,"+
           left+"px "+rect.height+"px,"+left+"px "+top+"px,100% "+top+"px,100% 100%,0 100%,0 "+top+"px,"+left+"px "+top+"px)" : "none"
       });
-      if(ready) send({loMenu:"layout",size,icon:Math.round(icon.getBoundingClientRect().width),left,top,open});
+      if(!ready) return;
+      const message = {loMenu:"layout",size,icon:Math.round(icon.getBoundingClientRect().width),left,top,open};
+      if(open){
+        // Read the current selection when the shortcuts appear. Shared pages
+        // publish it before painting the header. Model pages have a fixed icon.
+        const {regionModel,model} = document.documentElement.dataset;
+        const car = regionModel || model || link.closest("header").querySelector(".carToggle .carIcon")?.dataset.car;
+        if(car === "458" || car === "portofino") message.car = car;
+      }
+      send(message);
     }
     function close(focus = false){
       if(!open && !pending) return;
@@ -686,6 +695,7 @@ function loRewriteInternalLinks(effectiveLang){
     const dismiss = event => { if(event.target!==frame && !link.contains(event.target)) close(); };
     for(const type of ["pointerdown","focusin","click"]) document.addEventListener(type,dismiss,true);
     document.addEventListener("keydown",event=>{ if(event.key==="Escape") close(true); });
+    document.addEventListener("lo:modelchange",()=>{ if(open) layout(); });
     window.addEventListener("pagehide",()=>close());
     window.addEventListener("pageshow",event=>{
       if(event.persisted && ready){layout();send({loMenu:"refresh"});}
