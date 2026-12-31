@@ -487,6 +487,52 @@ def sync_ranges(node, canonical):
 
 # Journal cards quote the entry offer on both phone and desktop.
 journal_entries = {model: min(rates, key=lambda p: p["price"]) for model, rates in catalogues.items()}
+
+# The route advice compares actual trip lengths to specific packages. A change
+# to the included distances or hours needs new advice, not a number swap.
+drive_terms = {
+    # ID          hours    458 Italia   Portofino
+    "P3_U":     ("3h",   "Unlimited", "100"),
+    "P6_L":     ("6h",   "200",       "150"),
+    "P6_U":     ("6h",   "Unlimited", "Unlimited"),
+    "P12_L":    ("12h",  "300",       "200"),
+    "P12_L500": ("12h",  "500",       "500"),
+    "P12_U":    ("12h",  "Unlimited", "Unlimited"),
+}
+for key, (duration, italia, portofino) in drive_terms.items():
+    for model, mileage in (("458", italia), ("portofino", portofino)):
+        package = by_model[model][key]
+        if (package["duration"], package["km"]) != (duration, mileage):
+            raise ValueError(f"Review the scenic guides and three-hour copy for {model} {key}: terms changed")
+
+
+def sync_drive_prices(path, lang, models):
+    source = path.read_text()
+    for model in models:
+        amount = regional_amount(by_model[model]["P3_U"]["price"], lang).replace(" ", "\u00a0")
+        source, count = re.subn(
+            fr'(<span data-drive-price="{model}">)[^<]*(</span>)',
+            lambda match: match[1] + amount + match[2], source
+        )
+        if count != 1:
+            raise ValueError(f"Missing or duplicate three-hour price for {model} in {path.name}")
+    if path.name == "ferrari-rental-zurich.html" and lang == "en":
+        start = regional_amount(journal_entries["458"]["price"], lang)
+        source, count = re.subn(
+            r'(<meta content="Ferrari 458 Italia rental from )CHF\s[\d,’]+(?=:)',
+            lambda match: match[1] + start, source
+        )
+        if count != 3:
+            raise ValueError("Check the English 458 search and social starting prices")
+    if source != path.read_text():
+        path.write_text(source)
+
+
+for lang, folder in (("de", "de"), ("en", ""), ("it", "it")):
+    sync_drive_prices(ROOT / "pages" / folder / "scenic_switzerland_drives_from_zurich.html", lang, MODELS)
+sync_drive_prices(ROOT / "pages/de/ferrari-mieten-zuerich.html", "de", ("458",))
+sync_drive_prices(ROOT / "pages/ferrari-rental-zurich.html", "en", ("458",))
+
 journal_field = re.compile(
     r'(<span\b[^>]*\bdata-journal-(?P<field>from|terms)="(?P<model>458|portofino)"[^>]*>)[^<]*(</span>)'
 )
